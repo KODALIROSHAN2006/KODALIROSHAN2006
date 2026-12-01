@@ -9,7 +9,7 @@
 
 ## 📊 GitHub Stats
 <p align="center">
-  <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=kodaliroshan2006"><img src="https://www.gitskins.com/api/section/stats?username=kodaliroshan2006&theme=github-dark&mode=dark" alt="kodaliroshan2006's GitHub Stats" width="49%" /></a>
+  <img src="https://www.gitskins.com/api/section/stats?username=kodaliroshan2006&theme=github-dark&mode=dark" alt="kodaliroshan2006's GitHub Stats" width="49%" />
   <img src="https://streak-stats.demolab.com/?user=kodaliroshan2006&theme=nightowl&hide_border=true&cache_seconds=86400" alt="kodaliroshan2006's GitHub Streak" width="49%" />
 </p>
 
@@ -42,5 +42,3 @@
 
 ## 🔗 Connect with Me
 <p align="center"><a href="https://www.linkedin.com/in/kodali-roshan-b3066640a" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" alt="LinkedIn" width="40" height="40" style="margin: 0 8px;"/></a> <a href="mailto:kodaliroshan06@gmail.com" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" alt="Gmail" width="40" height="40" style="margin: 0 8px;"/></a></p>
-
-<p align="center"><sub>Kodali Roshan · <a href="https://www.gitskins.com/readme-generator?template=community-creative-dev-rt3x">creative dev</a> template by <a href="https://www.gitskins.com/creators/himanshu201031">@himanshu201031</a> · generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=kodaliroshan2006">GitSkins</a></sub></p>
