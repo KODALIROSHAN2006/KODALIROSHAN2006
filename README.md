@@ -1,44 +1,31 @@
-<h1 align="center">Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30px" width="30px"> I'm Kodali Roshan</h1>
+# Kodali Roshan
 
-<img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
+I build Python desktop tools and interactive websites. I’m studying Computer Science and Engineering with a specialization in AI and Machine Learning at Mohan Babu University.
 
-## 📌 About Me
-- 🎓 B.Tech CSE (AI & ML) student at Mohan Babu University, Tirupati, based in Vijayawada, India
-- 💻 Aspiring full-stack developer building web apps with React, Next.js, Node.js and Express
-- 🚀 Looking for internship opportunities in web development
+**Open to internships in machine learning and Python engineering** · [LinkedIn](https://www.linkedin.com/in/kodali-roshan-b3066640a/) · [Email](mailto:kodaliroshan06@gmail.com)
 
-## 📊 GitHub Stats
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/stats?username=kodaliroshan2006&theme=github-dark&mode=dark" alt="kodaliroshan2006's GitHub Stats" width="49%" />
-  <img src="https://streak-stats.demolab.com/?user=kodaliroshan2006&theme=nightowl&hide_border=true&cache_seconds=86400" alt="kodaliroshan2006's GitHub Streak" width="49%" />
-</p>
+## [Dynamic Island for Windows](https://github.com/KODALIROSHAN2006/Dynamic_Island)
 
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/stack?username=kodaliroshan2006&theme=github-dark&mode=dark" alt="Top Languages" />
-</p>
-<p align="center">
-  <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=kodaliroshan2006&theme=github-dark&mode=dark" alt="kodaliroshan2006's Activity Graph" />
-</p>
+I wanted to change tracks, start a focus timer and check device alerts without switching windows. I built a compact Windows 11 overlay in Python and PySide6 and packaged it as a standalone executable.
 
-## 🛠️ Languages & Tools
+<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island#4-explore-the-screen-gallery"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/main/docs/images/v1.0/preview-compact.png" width="300" alt="Dynamic Island showing album art, track information and an equalizer"></a>
 
-> ## Programming Languages
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="PHP" width="48" height="48" style="margin: 4px;" /></p>
+The desktop controls work without an API key. Users can optionally connect Gemini or OpenRouter to use the built-in AI assistant.
 
-> ## Frontend
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="48" height="48" style="margin: 4px;" /> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="Next.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind CSS" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain.svg" alt="Bootstrap" width="48" height="48" style="margin: 4px;" /></p>
+[Source code](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Screenshots and demos](https://github.com/KODALIROSHAN2006/Dynamic_Island#4-explore-the-screen-gallery) · [Windows release](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0)
 
-> ## Backend
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" alt="Express.js" width="48" height="48" style="margin: 4px;" /></p>
+## [BLOCKHAUS](https://github.com/KODALIROSHAN2006/blockhaus-creative-studio)
 
-> ## Database
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" alt="Redis" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="SQLite" width="48" height="48" style="margin: 4px;" /></p>
+An experimental website for a fictional creative studio. I explored how interactive 3D visuals and scroll-driven animation can guide visitors through a portfolio.
 
-> ## DevOps & Cloud
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="Kubernetes" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="Google Cloud" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="Azure" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="Jenkins" width="48" height="48" style="margin: 4px;" /></p>
+[View the website](https://blockhaus-creative-studio.24102a010229.workers.dev/) · [Explore the repository](https://github.com/KODALIROSHAN2006/blockhaus-creative-studio)
 
-> ## Tools
-<p align="center"><img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" alt="VS Code" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="Figma" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/webpack/webpack-original.svg" alt="Webpack" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/vitejsdev/vitejsdev-icon.svg" alt="Vite" width="48" height="48" style="margin: 4px;" /></p>
+## Technical interests
 
-## 🔗 Connect with Me
-<p align="center"><a href="https://www.linkedin.com/in/kodali-roshan-b3066640a" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" alt="LinkedIn" width="40" height="40" style="margin: 0 8px;"/></a> <a href="mailto:kodaliroshan06@gmail.com" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" alt="Gmail" width="40" height="40" style="margin: 0 8px;"/></a></p>
+- **Machine learning** — PyTorch, deep learning and natural language processing
+- **Software development** — Python, PySide6, FastAPI, SQL and Git
+- **Web interfaces** — TypeScript, React and Next.js
+
+## Beyond code
+
+I serve as Road Safety Chairperson for CII Young Indians (Yi) YUVA. I’ve helped organize six events with The Coding Club and contributed to four as an ISTE coordinator. I also participated in Sensor(a) 2.0 at VIT Vellore’s graVITas 2026.
