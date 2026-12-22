@@ -1,0 +1,6 @@
+# Local visual checks and editor artifacts
+.preview/
+preview/
+.DS_Store
+Thumbs.db
+*.tmp
