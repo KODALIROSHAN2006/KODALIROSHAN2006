@@ -1,130 +1,62 @@
 <div align="center">
-<img src="assets/banners/hero.svg" width="100%" alt="Kodali Roshan — AI/ML engineering student, Python developer, creative technologist at Mohan Babu University."><br>
-<sub><a href="assets/banners/hero-static.png">Static banner</a> · <a href="assets/branding/kr-logo.svg">KR signature</a></sub>
 
-### Building intelligent applications, practical tools and thoughtful digital experiences.
+<img src="https://avatars.githubusercontent.com/u/283757636?v=4&amp;s=280" width="124" height="124" alt="Kodali Roshan">
 
-I'm Kodali Roshan, a B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Mohan Babu University. I build Python desktop tools and interactive web experiences, and I'm developing deeper skills in machine learning, NLP and language models.
+# Kodali Roshan
 
-**Open to AI/ML and Python engineering internships · Technical collaborations · Hackathons**
+**Python developer · AI & ML student at Mohan Babu University**
 
-<a href="https://www.linkedin.com/in/kodali-roshan-b3066640a/"><img src="assets/social/linkedin.svg" width="170" alt="Connect on LinkedIn"></a>
-<a href="mailto:kodaliroshan06@gmail.com"><img src="assets/social/email.svg" width="170" alt="Contact by email"></a>
-<a href="https://github.com/KODALIROSHAN2006?tab=repositories"><img src="assets/social/github.svg" width="170" alt="Browse GitHub repositories"></a>
+I build Windows tools that keep everyday controls close at hand.  
+I’m pursuing a B.Tech in Computer Science and Engineering with a focus on AI and machine learning.
 
-[Overview](#about-me) · [Project](#featured-project) · [Technology](#technical-expertise) · [Experience](#leadership-and-experience) · [Activity](#github-activity) · [Connect](#collaboration-opportunities)
+**Open to internships in machine learning and Python engineering**
 
-</div>
-
-## About me
-
-<table>
-<tr><td width="50%"><strong>CURRENT FOCUS</strong><br>Machine Learning &amp; Python Engineering</td><td width="50%"><strong>EDUCATION</strong><br>B.Tech CSE · AI &amp; ML</td></tr>
-<tr><td><strong>UNIVERSITY</strong><br>Mohan Babu University</td><td><strong>PRIMARY LANGUAGE</strong><br>Python</td></tr>
-<tr><td><strong>INTERESTS</strong><br>AI · NLP · Desktop Engineering</td><td><strong>AVAILABILITY</strong><br>Open to internships and collaborations</td></tr>
-</table>
-
-I enjoy thoughtful product design and reliable software. I learn through real projects, focused testing and clear documentation.
-
-## Featured project
-
-<div align="center">
-
-<h3>Dynamic Island for Windows</h3>
-
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/fd1bffb6990c8391d30c2dbf3904c81d5073c1db/docs/branding/hero-banner.gif" width="100%" alt="Actual full-colour Windows app renders showing music playback, privacy indicators, Bluetooth status, timer and charging"></a>
-
-<strong>Python · PySide6 / Qt · Native Windows APIs</strong>
-
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island">Explore the project</a> · <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase">Full-colour gallery</a> · <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0">Download v1.0</a>
+<a href="https://www.linkedin.com/in/kodali-roshan-b3066640a/"><img src="assets/social/linkedin.svg" width="138" alt="Connect on LinkedIn"></a>
+<a href="mailto:kodaliroshan06@gmail.com"><img src="assets/social/email.svg" width="138" alt="Email Kodali Roshan"></a>
 
 </div>
 
-**The problem:** switching between apps breaks focus for simple tasks like changing tracks, checking Bluetooth status or starting a timer.
+## [Dynamic Island for Windows](https://github.com/KODALIROSHAN2006/Dynamic_Island)
 
-**The product:** a compact Windows 11 companion that brings together music and lyrics when available, Bluetooth alerts, timers and Pomodoro, volume and brightness, weather, clipboard history, privacy indicators and optional AI. The interface uses native Windows reporting and stays out of the way of other applications.
+I wanted to skip a song, start a focus timer or check which headphones just connected without leaving my editor. I built a compact Windows 11 overlay that puts all three within reach.
 
-**Engineering:** a Python/PySide6 desktop overlay with device adapters, service workers, UI modules and automated baseline tests.
+<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/fd1bffb6990c8391d30c2dbf3904c81d5073c1db/docs/branding/hero-banner.gif" width="100%" alt="Animated demo of Dynamic Island showing the music player, device alerts, timer and charging status on Windows 11"></a>
 
-**Status:** v1.0 is available as an unsigned test build. Exact source-to-binary reproduction, signing and independent physical-device validation remain outstanding.
+<p align="center">
+  <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><strong>Explore the code</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md">Engineering case study</a> &nbsp; · &nbsp;
+  <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0">v1.0 · Unsigned test build</a>
+</p>
 
-[Read the engineering case study](docs/case-studies/dynamic-island.md)
+### How it works
 
-## Technical expertise
+- **One control, two gestures.** Scroll over the left half to adjust brightness on supported displays, or the right half to change volume.
+- **Desktop integration.** I used Python and PySide6 for the overlay. Separate Windows adapters read media, audio and device state so the interface can respond to changes.
+- **Optional AI.** The desktop controls work without an API key. Users can connect their own AI provider for assistant features.
 
-**Used in project code or development**
+<details>
+<summary>Build status and testing</summary>
 
-<div align="center">
+The repository includes automated tests for the Python baseline. Reproducing the exact v1.0 executable from the published source, code signing and independent hardware testing are still open tasks.
 
-<img src="assets/icons/python.svg" width="166" alt="Python">
-<img src="assets/icons/typescript.svg" width="166" alt="TypeScript">
-<img src="assets/icons/javascript.svg" width="166" alt="JavaScript">
-<img src="assets/icons/html5.svg" width="166" alt="HTML5">
-<img src="assets/icons/css.svg" width="166" alt="CSS">
-<img src="assets/icons/qt.svg" width="166" alt="Qt and PySide6">
-<img src="assets/icons/threedotjs.svg" width="166" alt="Three.js">
-<img src="assets/icons/vite.svg" width="166" alt="Vite">
-<img src="assets/icons/git.svg" width="166" alt="Git">
-<img src="assets/icons/github.svg" width="166" alt="GitHub">
+[Architecture](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/architecture.md) · [Developer guide](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/development.md) · [Feature gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase)
 
-</div>
+</details>
 
-Python desktop application development, browser-based 3D and responsive interface engineering, software testing, Git workflow and optional AI API integration.
+## Tools and learning
 
-**Learning and exploring**
+<img src="assets/icons/python.svg" width="136" alt="Python">
+<img src="assets/icons/qt.svg" width="136" alt="PySide6 and Qt">
+<img src="assets/icons/typescript.svg" width="136" alt="TypeScript">
+<img src="assets/icons/threedotjs.svg" width="136" alt="Three.js">
+<img src="assets/icons/git.svg" width="136" alt="Git">
 
-<div align="center">
+I’m learning how to evaluate machine learning models. My next goal is to train a simple baseline on public data, compare it with a more complex model and document where each one makes mistakes.
 
-<img src="assets/icons/pytorch.svg" width="166" alt="PyTorch">
-<img src="assets/icons/react.svg" width="166" alt="React">
-<img src="assets/icons/fastapi.svg" width="166" alt="FastAPI">
-<img src="assets/icons/nodedotjs.svg" width="166" alt="Node.js">
-<img src="assets/icons/postgresql.svg" width="166" alt="PostgreSQL">
-<img src="assets/icons/docker.svg" width="166" alt="Docker">
-<img src="assets/icons/figma.svg" width="166" alt="Figma">
+## On campus
 
-</div>
+I chair road safety for **CII Young Indians (Yi) YUVA**. I’ve helped organize **six events** with The Coding Club and contributed to **four** as an ISTE coordinator. I also participated in Sensor(a) 2.0 at VIT Vellore’s graVITas 2026.
 
-Machine learning · Deep learning · NLP · LLMs · SQL · REST API design · UI/UX design. These are learning interests, not claimed professional specializations or proficiency ratings.
+---
 
-## Currently building
-
-I am refining Dynamic Island's reliability and developer experience while working toward an AI/ML portfolio with reproducible experiments, documented baselines and honest results. I prefer a few well-tested projects over an overcrowded showcase.
-
-## AI/ML learning journey
-
-My current focus is to move from fundamentals to reproducible experiments: problem framing, dataset quality, feature preparation, baseline models, evaluation and clear reporting. I am also exploring NLP and LLM application engineering through optional AI integrations.
-
-<img src="assets/roadmap/learning.svg" width="100%" alt="Learning roadmap: Python engineering is demonstrated; data analysis and ML are being explored; deep learning, NLP and LLMs, deployment and MLOps are future learning goals.">
-
-**Next step:** complete an ML experiment with a public dataset, transparent evaluation and a reproducible baseline before claiming model results.
-
-## Leadership and experience
-
-| Period | Role and contribution |
-| --- | --- |
-| Nov 2026 – Present | **CII Young Indians (Yi) YUVA — Road Safety Chairperson** |
-| Sep 2026 – Present | **The Coding Club — Core Team Member** · Helped organize six events. |
-| Jan 2026 – Aug 2026 | **ISTE — Former Coordinator** · Contributed to four events. |
-| 2026 | **VIT Vellore — Hackathon Participant** · Sensor(a) 2.0, graVITas 2026. |
-
-These experiences strengthened teamwork, communication, event organization and technical collaboration.
-
-## GitHub activity
-
-Explore my [public contribution activity](https://github.com/KODALIROSHAN2006?tab=overview), [repositories](https://github.com/KODALIROSHAN2006?tab=repositories) and the [Dynamic Island releases](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases). GitHub's native activity graph provides the current contribution record; no artificial statistics or automated contribution commits are used.
-
-## Collaboration opportunities
-
-I’m interested in AI/ML and Python engineering internships, open-source projects, hackathons, desktop applications and collaborative learning. If you are building something relevant, reach me through [LinkedIn](https://www.linkedin.com/in/kodali-roshan-b3066640a/) or [email](mailto:kodaliroshan06@gmail.com).
-
-<div align="center">
-
-<img src="assets/footer/signature.svg" width="100%" alt="Let's build something meaningful. Kodali Roshan. Veni. Vidi. Vici.">
-<a href="https://www.linkedin.com/in/kodali-roshan-b3066640a/"><img src="assets/social/linkedin.svg" width="170" alt="LinkedIn"></a>
-<a href="mailto:kodaliroshan06@gmail.com"><img src="assets/social/email.svg" width="170" alt="Email"></a>
-
-<sub>[Design system](docs/branding.md) · [Visual credits](assets/branding/CREDITS.md)</sub>
-
-</div>
-
+<p align="center"><em>Veni. Vidi. Vici.</em></p>
