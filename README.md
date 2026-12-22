@@ -4,11 +4,11 @@
 
   **B.Tech CSE (AI & ML) · Mohan Babu University**
 
-  [**Explore my work**](#featured-project) · [**Get in touch**](#connect) · [**GitHub**](https://github.com/KODALIROSHAN2006)
+  [**Explore my work**](#user-content-featured-project) · [**Get in touch**](#user-content-connect) · [**GitHub**](https://github.com/KODALIROSHAN2006)
 
   <a href="https://kodaliroshan2006.github.io/KODALIROSHAN2006/"><img src="assets/social/website.svg" width="210" alt="Explore Roshan's interactive portfolio"></a>
 
-  [About](#about-me) · [Skills](#my-skills) · [Journey](#aiml-journey) · [Experience](#experience) · [Activity](#activity)
+  [About](#user-content-about-me) · [Skills](#user-content-my-skills) · [Journey](#user-content-aiml-journey) · [Experience](#user-content-experience) · [Activity](#user-content-activity)
 </div>
 
 ## About me
@@ -208,7 +208,7 @@ I’m open to AI/ML and Python engineering opportunities, technical collaboratio
 
 <img src="assets/footer/horizon.svg" width="100%" alt="Let's build something extraordinary. Kodali Roshan. Veni. Vidi. Vici.">
 
-[Back to top](#top) · [Visual credits](assets/branding/CREDITS.md)
+[Back to top](#user-content-top) · [Visual credits](assets/branding/CREDITS.md)
 
 </div>
 
