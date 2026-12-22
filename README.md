@@ -4,23 +4,17 @@ I build Python desktop tools and interactive websites. I’m studying Computer S
 
 **Open to internships in machine learning and Python engineering** · [LinkedIn](https://www.linkedin.com/in/kodali-roshan-b3066640a/) · [Email](mailto:kodaliroshan06@gmail.com)
 
-## 01 &nbsp; [Dynamic Island for Windows](https://github.com/KODALIROSHAN2006/Dynamic_Island)
+## Featured project · [Dynamic Island for Windows](https://github.com/KODALIROSHAN2006/Dynamic_Island)
 
-I wanted to change tracks, start a focus timer and check device alerts without switching windows. I built a compact Windows 11 overlay in Python and PySide6 and packaged it as a standalone executable.
+A compact Windows 11 desktop companion built with Python, PySide6 and native Windows integrations. Access music controls, Bluetooth notifications, timer and Pomodoro, volume and brightness, clipboard history, weather, and optional AI without switching apps.
 
-<table><tr><td width="50%" align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/main/docs/images/v1.0/music-transparent.gif" width="90%" alt="music in action"><br><b>Media controls</b></td><td width="50%" align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/main/docs/images/v1.0/timer-transparent.gif" width="90%" alt="timer in action"><br><b>Focus timer</b></td></tr></table>
+<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/fd1bffb6990c8391d30c2dbf3904c81d5073c1db/docs/branding/hero-banner.gif" width="100%" alt="Dynamic Island's actual full-colour app previews, including media playback, privacy indicators, timer, Bluetooth and charging."></a>
 
-The desktop controls work without an API key. Users can optionally connect Gemini or OpenRouter to use the built-in AI assistant.
+**Python · PySide6 / Qt · Windows APIs**
 
-[Source code](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Screenshots and demos](https://github.com/KODALIROSHAN2006/Dynamic_Island#4-explore-the-screen-gallery) · [Windows release](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0)
+The desktop features work without an AI key. Users can optionally configure Gemini, Groq or OpenRouter. v1.0 is an unsigned test build; source and rebuild limitations are documented in the project repository.
 
-## 02 &nbsp; [BLOCKHAUS](https://github.com/KODALIROSHAN2006/blockhaus-creative-studio)
-
-<a href="https://blockhaus-creative-studio.24102a010229.workers.dev/"><img width="100%" src="https://raw.githubusercontent.com/KODALIROSHAN2006/blockhaus-creative-studio/main/docs/studio.svg" alt="Visit the interactive 3D studio"></a>
-
-An experimental website for a fictional creative studio. I used React, TypeScript and Three.js to guide visitors from an interactive toybox to a house that assembles as they scroll.
-
-[View the website](https://blockhaus-creative-studio.24102a010229.workers.dev/) · [Explore the repository](https://github.com/KODALIROSHAN2006/blockhaus-creative-studio)
+[Source code](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Screenshots and demos](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase) · [Windows release](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0)
 
 ## Technical interests
 
