@@ -1,21 +1,27 @@
-# Profile design system
+# Immersive profile design system
 
-## Visual identity
+## Identity and visual language
 
-- Midnight black #050505 and carbon #0D1117 create a calm, dark canvas.
-- Deep emerald #064E3B, mint #34D399 and pale mint #A7F3D0 provide structural accents and the neural-network motion.
-- Platinum white #F5F5F7 and soft neutral gray maintain readable type.
-- The KR monogram uses geometric strokes and a fine signature underline. Transparent, light, dark, animated and raster variants are stored under `assets/branding/`.
-- Inter, Geist, Arial and monospace are system-font fallbacks; no font binaries are embedded.
+Roshan’s public GitHub avatar is the original, unchanged JPEG from [GitHub](https://avatars.githubusercontent.com/u/283757636?v=4). The portrait is framed by vector orbital rings in the hero; the raster picture itself is not synthesized or retouched. No monogram is used.
 
-## Asset usage
+The midnight and emerald palette uses #030504, #0D1117, #064E3B, #00E5A0 and #64FFDA, with cyan and violet accents. The graphics use Inter/Arial/monospace system fallbacks and accessible native Markdown text. SVG animations are CSS-only, with reduced-motion conditions and readable first frames.
 
-- Use `assets/banners/hero.svg` on the profile. `hero-static.png` is the 1800 × 600 static fallback, and `hero-static.svg` is its editable vector counterpart.
-- Use the footer signature and the locally stored contact buttons and technology icons.
-- SVG motion uses CSS only, has a reduced-motion condition, and leaves essential content visible without animation.
-- Use native Markdown headings, text and links for readability on small screens.
-- Product previews reference verified project artifacts rather than fabricated interfaces. Dynamic Island's GIF is pinned to the commit containing the full-colour version; change the reference deliberately when publishing a new approved preview.
+## Artwork and provenance
 
-Do not add fabricated activity, empty sections, private information, or automated commits. Keep source and release status accurate. See [asset credits](../assets/branding/CREDITS.md).
+- `assets/hero/`: 1800×650 animated portrait hero, editable static SVG and raster fallback.
+- `assets/dashboard/`, `assets/navigation/`, `assets/animations/`, `assets/roadmap/` and `assets/footer/`: original layered vector artwork. These are illustrative 2.5D graphics, not claims about live UI behavior.
+- `assets/projects/laptop.jpg`: procedural Blender laptop render. The screen uses an illustrative composite of the existing Dynamic Island desktop wallpaper and a genuine popup frame; the Windows app itself was not changed. `assets/projects/screen-texture.png` preserves the source composite.
+- `assets/contribution/city.svg`: original isometric visualization of the public contribution calendar. Exact daily counts are included in `assets/contribution/data.json`; snapshot through 22 Dec 2026 (UTC). Source: [GitHub contributions](https://github.com/users/KODALIROSHAN2006/contributions?from=2026-07-01&to=2026-12-22). This is a dated snapshot, not a daily automation or performance rating.
+- `assets/icons/` and `assets/social/`: consistent glass-inspired tiles and buttons. See [credits](../assets/branding/CREDITS.md).
+
+## Maintenance
+
+`scripts/render_profile.py` regenerates the original vector composition from data and the unchanged portrait. Social buttons and technology tiles are editable SVGs. `scripts/render_laptop.py` generates the procedural 3D laptop in Blender 4.x; run from the repo root with:
+
+```bash
+blender -b -t 4 -P scripts/render_laptop.py -- assets/projects/screen-texture.png assets/projects/laptop.png
+```
+
+Export a compressed JPEG for the README. Product GIFs and screenshots link to the verified original Dynamic Island revision; do not replace with conceptual interfaces. New visuals should use a tested, versioned URL where caching matters.
 
 [Profile README](../README.md)

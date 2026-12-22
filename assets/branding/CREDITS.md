@@ -1,7 +1,7 @@
-# Branding and icon credits
+# Visual credits
 
-The KR monogram, hero banners, footer, layout and social button designs are original profile artwork. SVGs use system font fallbacks; no third-party font binaries are distributed.
-
-Technology symbols are from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480) (CC0 repository dedication; individual marks remain subject to their rights and guidelines). The Git logo is by Jason Long, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); see [source](https://git-scm.com/community/logos). It is scaled and presented in its brand colour. The JavaScript tile uses text styling rather than a copied logo.
-
-Marks identify technologies only and do not imply endorsement. Project previews link to their respective repositories.
+- The profile portrait is the unchanged public GitHub avatar of Kodali Roshan. The original image is stored at `assets/portrait/github-avatar.jpg`. It is only framed and cropped by SVG for composition.
+- The orbit, cards, terminal, contribution city, roadmap, Blender laptop, navigation, and footer are original profile artwork. SVGs use system font fallbacks; no external fonts or JavaScript are embedded.
+- Technology symbols are sourced from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480). Its repository dedication is CC0; specific marks are governed by their respective rights and guidelines. The Git logo by Jason Long is [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [source](https://git-scm.com/community/logos). It is scaled and shown in its brand colour. The JavaScript icon is an original text tile.
+- Dynamic Island project artwork comes from the [original repository](https://github.com/KODALIROSHAN2006/Dynamic_Island). The laptop screen uses actual demo artwork on the pre-existing illustrative desktop background. No real application appearance was changed.
+- No title, mark, visual or data implies endorsement by an external organization.
