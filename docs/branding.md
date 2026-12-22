@@ -1,27 +1,30 @@
-# Immersive profile design system
+# Spectrum identity
 
-## Identity and visual language
+The personal profile uses a primarily obsidian and midnight base, paired with platinum white typography. Each section has its own accent family: electric blue and lavender for identity, ice blue for engineering, violet/magenta for AI, champagne gold for education, ocean blue for location, mint for availability and silver for the motto. The product studio uses blue and violet light, while the original Dynamic Island interface textures and animations retain their source colours.
 
-Roshan’s public GitHub avatar is the original, unchanged JPEG from [GitHub](https://avatars.githubusercontent.com/u/283757636?v=4). The portrait is framed by vector orbital rings in the hero; the raster picture itself is not synthesized or retouched. No monogram is used.
+The compact GitHub layout uses native Markdown, HTML image elements, links and disclosure sections. No JavaScript runs inside the README. Complex interactions are confined to the companion portfolio.
 
-The midnight and emerald palette uses #030504, #0D1117, #064E3B, #00E5A0 and #64FFDA, with cyan and violet accents. The graphics use Inter/Arial/monospace system fallbacks and accessible native Markdown text. SVG animations are CSS-only, with reduced-motion conditions and readable first frames.
+## Artwork
 
-## Artwork and provenance
+- `assets/hero/`: 1800 × 650 animated SVG and matching static SVG and PNG. This embeds the unchanged, publicly available [GitHub avatar](https://avatars.githubusercontent.com/u/283757636?v=4), clipped to a circle; facial features and identity are not modified.
+- `assets/dashboard/bento.svg`: six asymmetrical cards with distinct artwork and colour.
+- `assets/animations/terminal.svg`: illustrated terminal with colour-coded responses and reduced-motion-aware cursor.
+- `assets/icons/`: recognisable technology glyphs, original glass tile treatment and machine-readable source glyphs; see [visual credits](../assets/branding/CREDITS.md).
+- `assets/projects/laptop.jpg`: a procedural Blender laptop. The screen uses the original app artwork; the surrounding studio lighting is illustrative.
+- `assets/roadmap/platforms.svg` and `assets/experience/timeline.svg`: illustrated learning path and leadership record.
+- `assets/contribution/city.svg`: real public contribution snapshot from 1 January to 22 December 2026 UTC; documented in `assets/contribution/data.json`. Column height represents daily count.
+- `assets/footer/horizon.svg`: animated multicolour aurora.
 
-- `assets/hero/`: 1800×650 animated portrait hero, editable static SVG and raster fallback.
-- `assets/dashboard/`, `assets/navigation/`, `assets/animations/`, `assets/roadmap/` and `assets/footer/`: original layered vector artwork. These are illustrative 2.5D graphics, not claims about live UI behavior.
-- `assets/projects/laptop.jpg`: procedural Blender laptop render. The screen uses an illustrative composite of the existing Dynamic Island desktop wallpaper and a genuine popup frame; the Windows app itself was not changed. `assets/projects/screen-texture.png` preserves the source composite.
-- `assets/contribution/city.svg`: original isometric visualization of the public contribution calendar. Exact daily counts are included in `assets/contribution/data.json`; snapshot through 22 Dec 2026 (UTC). Source: [GitHub contributions](https://github.com/users/KODALIROSHAN2006/contributions?from=2026-07-01&to=2026-12-22). This is a dated snapshot, not a daily automation or performance rating.
-- `assets/icons/` and `assets/social/`: consistent glass-inspired tiles and buttons. See [credits](../assets/branding/CREDITS.md).
+All SVG motion respects reduced-motion preferences and provides meaningful static first frames. Art is illustrative unless specifically labelled an application render. The portfolio preview uses the existing unsigned v1.0 app assets without modifying the app, executable or release.
 
-## Maintenance
+## Render
 
-`scripts/render_profile.py` regenerates the original vector composition from data and the unchanged portrait. Social buttons and technology tiles are editable SVGs. `scripts/render_laptop.py` generates the procedural 3D laptop in Blender 4.x; run from the repo root with:
+From repository root, run:
 
-```bash
-blender -b -t 4 -P scripts/render_laptop.py -- assets/projects/screen-texture.png assets/projects/laptop.png
+```sh
+python scripts/render_spectrum.py
+inkscape assets/hero/portrait-hero-static.svg --export-filename=assets/hero/portrait-hero-static.png --export-width=1800
+blender -b -t 6 -P scripts/render_laptop.py -- "$PWD/assets/projects/screen-texture.png" /tmp/laptop-spectrum.png
 ```
 
-Export a compressed JPEG for the README. Product GIFs and screenshots link to the verified original Dynamic Island revision; do not replace with conceptual interfaces. New visuals should use a tested, versioned URL where caching matters.
-
-[Profile README](../README.md)
+Convert the Blender result to JPEG with standard image encoding. The actual UI texture is not altered by the render script.

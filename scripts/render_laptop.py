@@ -13,7 +13,7 @@ def mat(name,col,metal=0,rough=.35,emission=None):
  m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes.get('Principled BSDF');n.inputs['Base Color'].default_value=(*col,1);n.inputs['Metallic'].default_value=metal;n.inputs['Roughness'].default_value=rough
  if emission:n.inputs['Emission Color'].default_value=(*emission,1);n.inputs['Emission Strength'].default_value=.3
  return m
-graphite=mat('Obsidian anodized aluminium',(.045,.057,.061),.78,.28);silver=mat('Brushed titanium',(.21,.27,.28),.7,.3);black=mat('Glass bezel',(.004,.009,.008),.2,.24);key=mat('Graphite keys',(.018,.025,.023),.15,.42);floor=mat('Studio graphite',(.013,.026,.023),.15,.32)
+graphite=mat('Obsidian anodized aluminium',(.045,.052,.083),.78,.28);silver=mat('Brushed titanium',(.28,.31,.44),.7,.3);black=mat('Glass bezel',(.004,.009,.008),.2,.24);key=mat('Graphite keys',(.018,.025,.023),.15,.42);floor=mat('Studio graphite',(.012,.014,.034),.15,.32)
 def box(name,loc,dim,material,bevel=.03,rot=(0,0,0),parent=None):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.dimensions=dim;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.rotation_euler=rot;o.data.materials.append(material);m=o.modifiers.new('Soft machined edge','BEVEL');m.width=bevel;m.segments=4;o.modifiers.new('Weighted normals','WEIGHTED_NORMAL')
  if parent:o.parent=parent
@@ -37,6 +37,6 @@ sm=bpy.data.materials.new('Original display texture');sm.use_nodes=True;nodes=sm
 box('Studio floor',(0,0,-.11),(200,200,.2),floor,.0)
 def area(name,loc,power,color,size,target):
  bpy.ops.object.light_add(type='AREA',location=loc);l=bpy.context.object;l.name=name;l.data.energy=power;l.data.color=color;l.data.shape='DISK';l.data.size=size;l.rotation_euler=(Vector(target)-l.location).to_track_quat('-Z','Y').to_euler()
-area('Soft key',(-5,-5,9),1150,(.68,.92,1),8,(0,0,1.5));area('Emerald rim',(5,5,6),1700,(.08,1,.55),7,(0,1,2));area('Warm fill',(6,-4,5),550,(.85,.95,.9),5,(0,0,0));area('Blue rim',(-6,4,5),800,(.2,.5,1),4,(0,2,2))
-bpy.ops.object.camera_add(location=(9,-13,8.0));cam=bpy.context.object;cam.rotation_euler=(Vector((0,.45,2.0))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=14.5
-scene=bpy.context.scene;scene.camera=cam;scene.render.engine='CYCLES';scene.cycles.samples=64;scene.cycles.use_denoising=False;scene.render.resolution_x=1000;scene.render.resolution_y=563;scene.render.resolution_percentage=100;scene.world.color=(.02,.03,.025);scene.view_settings.view_transform='Standard';scene.render.image_settings.file_format='PNG';scene.render.filepath=str(output);bpy.ops.render.render(write_still=True)
+area('Soft key',(-5,-5,9),1150,(.68,.82,1),8,(0,0,1.5));area('Violet rim',(5,5,6),1800,(.48,.20,1),7,(0,1,2));area('Warm fill',(6,-4,5),550,(1,.58,.81),5,(0,0,0));area('Blue rim',(-6,4,5),800,(.2,.5,1),4,(0,2,2))
+bpy.ops.object.camera_add(location=(9,-13,8.0));cam=bpy.context.object;cam.rotation_euler=(Vector((0,.45,2.1))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=15.1
+scene=bpy.context.scene;scene.camera=cam;scene.render.engine='CYCLES';scene.cycles.samples=96;scene.cycles.use_denoising=False;scene.render.resolution_x=1000;scene.render.resolution_y=563;scene.render.resolution_percentage=100;scene.world.color=(.02,.025,.055);scene.view_settings.view_transform='Standard';scene.render.image_settings.file_format='PNG';scene.render.filepath=str(output);bpy.ops.render.render(write_still=True)

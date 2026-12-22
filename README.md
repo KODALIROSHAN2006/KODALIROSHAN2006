@@ -1,51 +1,36 @@
 <a id="top"></a>
 <div align="center">
+  <img src="assets/hero/portrait-hero.svg" width="100%" alt="Kodali Roshan, AI/ML engineering student and Python developer. Original GitHub portrait framed by blue, violet and cyan orbits.">
 
-<img src="assets/hero/portrait-hero.svg" width="100%" alt="Kodali Roshan, AI/ML engineering student and Python developer at Mohan Babu University, original GitHub portrait in an orbital emerald frame.">
-<br><sub><a href="assets/hero/portrait-hero-static.png">Static portrait banner</a></sub>
+  **B.Tech CSE (AI & ML) · Mohan Babu University**
 
-### Python developer · AI & ML student at Mohan Babu University
+  [**Explore my work**](#featured-project) · [**Get in touch**](#connect) · [**GitHub**](https://github.com/KODALIROSHAN2006)
 
-I build Windows tools that keep everyday controls close at hand. I’m pursuing a B.Tech in Computer Science and Engineering with a focus on AI and machine learning.
+  <a href="https://kodaliroshan2006.github.io/KODALIROSHAN2006/"><img src="assets/social/website.svg" width="210" alt="Explore Roshan's interactive portfolio"></a>
 
-**Open to internships in machine learning and Python engineering · Technical collaborations · Hackathons**
-
-<a href="https://www.linkedin.com/in/kodali-roshan-b3066640a/"><img src="assets/social/linkedin.svg" width="173" alt="LinkedIn"></a>
-<a href="mailto:kodaliroshan06@gmail.com"><img src="assets/social/email.svg" width="173" alt="Email"></a>
-<a href="https://github.com/KODALIROSHAN2006?tab=repositories"><img src="assets/social/github.svg" width="173" alt="GitHub"></a>
-
-<a href="https://kodaliroshan2006.github.io/KODALIROSHAN2006/"><img src="assets/social/website.svg" width="210" alt="Enter my 3D portfolio"></a>
-
-**[Enter my 3D portfolio](https://kodaliroshan2006.github.io/KODALIROSHAN2006/)**
-
-<a href="#about-me"><img src="assets/navigation/about.svg" width="132" alt="About me"></a>
-<a href="#featured-project"><img src="assets/navigation/project.svg" width="132" alt="Featured project"></a>
-<a href="#my-skills"><img src="assets/navigation/skills.svg" width="132" alt="My skills"></a>
-<a href="#experience"><img src="assets/navigation/experience.svg" width="132" alt="Experience"></a>
-<a href="#activity"><img src="assets/navigation/activity.svg" width="132" alt="Activity"></a>
-<a href="#connect"><img src="assets/navigation/connect.svg" width="132" alt="Connect"></a>
-
+  [About](#about-me) · [Skills](#my-skills) · [Journey](#aiml-journey) · [Experience](#experience) · [Activity](#activity)
 </div>
 
 ## About me
 
 <div align="center">
-
-<img src="assets/dashboard/about.svg" width="275" alt="Kodali Roshan · B.Tech CSE AI & ML · Mohan Babu University">
-<img src="assets/dashboard/focus.svg" width="275" alt="Current focus: AI, machine learning and Python engineering">
-<img src="assets/dashboard/location.svg" width="275" alt="India">
-<img src="assets/dashboard/availability.svg" width="275" alt="Open to internships, open-source collaboration and hackathons">
-<img src="assets/dashboard/exploring.svg" width="275" alt="Exploring deep learning, NLP and LLMs">
-<img src="assets/dashboard/philosophy.svg" width="275" alt="Veni. Vidi. Vici.">
-
+  <img src="assets/dashboard/bento.svg" width="100%" alt="About, AI focus, Mohan Babu University, India, availability and Veni. Vidi. Vici. in six individually designed cards.">
 </div>
 
-I am developing practical desktop engineering skills and learning how to evaluate machine learning models. My approach is to make focused changes, test them, and communicate the limitations honestly.
+I'm pursuing a B.Tech in Computer Science and Engineering (Artificial Intelligence & Machine Learning) at Mohan Babu University. I enjoy building Windows tools, exploring applied AI and combining careful engineering with thoughtful interaction design.
 
 <details>
 <summary><strong>Open developer terminal</strong></summary>
 
 <img src="assets/animations/terminal.svg" width="100%" alt="Developer terminal showing my identity, education, technical interests, Dynamic Island, internship availability and personal motto.">
+
+```text
+whoami       Kodali Roshan
+education    B.Tech CSE (AI & ML) · Mohan Babu University
+project      Dynamic Island for Windows
+availability AI/ML and Python engineering internships
+motto        Veni. Vidi. Vici.
+```
 
 </details>
 
@@ -59,7 +44,7 @@ I am developing practical desktop engineering skills and learning how to evaluat
 
 <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/projects/laptop.jpg" width="100%" alt="Procedural Blender laptop with the original full-colour Dynamic Island music popup composited onto the existing desktop backdrop."></a>
 
-<sub>Original 3D product visualization using the genuine application render. The laptop and desktop composition are illustrative.</sub>
+<sub>3D product visualization using the original, full-colour application render.</sub>
 
 <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/social/source.svg" width="165" alt="Explore source code"></a>
 <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase"><img src="assets/social/demo.svg" width="165" alt="View demonstration"></a>
@@ -72,12 +57,14 @@ I wanted to skip a song, start a focus timer or check which headphones just conn
 
 **v1.0 · Unsigned test build.** Exact source-to-binary reproduction, trusted signing and independent real-device testing are still open.
 
-<details>
-<summary><strong>Watch the full-colour application demo</strong></summary>
+<div align="center">
+
+**See the island in motion**
 
 <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/fd1bffb6990c8391d30c2dbf3904c81d5073c1db/docs/branding/hero-banner.gif" width="100%" alt="Original Dynamic Island full-colour rendered media, privacy, Bluetooth, timer and charging states"></a>
+<br><sub>Application renders with simulated data; actual UI colours preserved.</sub>
 
-</details>
+</div>
 
 <details>
 <summary><strong>Music and Lyrics</strong></summary>
@@ -148,16 +135,16 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 <div align="center">
 
-<img src="assets/icons/python.svg" width="162" alt="Python">
-<img src="assets/icons/qt.svg" width="162" alt="PySide6 and Qt">
-<img src="assets/icons/typescript.svg" width="162" alt="TypeScript">
-<img src="assets/icons/javascript.svg" width="162" alt="JavaScript">
-<img src="assets/icons/html5.svg" width="162" alt="HTML5">
-<img src="assets/icons/css.svg" width="162" alt="CSS">
-<img src="assets/icons/threedotjs.svg" width="162" alt="Three.js">
-<img src="assets/icons/vite.svg" width="162" alt="Vite">
-<img src="assets/icons/git.svg" width="162" alt="Git">
-<img src="assets/icons/github.svg" width="162" alt="GitHub">
+<img src="assets/icons/python.svg" width="128" alt="Python">
+<img src="assets/icons/qt.svg" width="128" alt="PySide6 and Qt">
+<img src="assets/icons/typescript.svg" width="128" alt="TypeScript">
+<img src="assets/icons/javascript.svg" width="128" alt="JavaScript">
+<img src="assets/icons/html5.svg" width="128" alt="HTML5">
+<img src="assets/icons/css.svg" width="128" alt="CSS">
+<img src="assets/icons/vite.svg" width="128" alt="Vite">
+<img src="assets/icons/react.svg" width="128" alt="React">
+<img src="assets/icons/git.svg" width="128" alt="Git">
+<img src="assets/icons/github.svg" width="128" alt="GitHub">
 
 </div>
 
@@ -165,17 +152,17 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 <div align="center">
 
-<img src="assets/icons/pytorch.svg" width="162" alt="PyTorch">
-<img src="assets/icons/react.svg" width="162" alt="React">
-<img src="assets/icons/fastapi.svg" width="162" alt="FastAPI">
-<img src="assets/icons/nodedotjs.svg" width="162" alt="Node.js">
-<img src="assets/icons/postgresql.svg" width="162" alt="PostgreSQL">
-<img src="assets/icons/docker.svg" width="162" alt="Docker">
-<img src="assets/icons/figma.svg" width="162" alt="Figma">
+<img src="assets/icons/pytorch.svg" width="128" alt="PyTorch">
+<img src="assets/icons/threedotjs.svg" width="128" alt="Three.js">
+<img src="assets/icons/fastapi.svg" width="128" alt="FastAPI">
+<img src="assets/icons/nodedotjs.svg" width="128" alt="Node.js">
+<img src="assets/icons/postgresql.svg" width="128" alt="PostgreSQL">
+<img src="assets/icons/docker.svg" width="128" alt="Docker">
+<img src="assets/icons/figma.svg" width="128" alt="Figma">
 
 </div>
 
-Machine Learning · Deep Learning · NLP · LLMs · SQL · REST APIs · UI/UX Design. These are learning interests, not claimed professional expertise or arbitrary percentages.
+Learning interests also include machine learning, deep learning, natural language processing, LLMs, SQL, REST APIs and UI/UX design.
 
 ## AI/ML journey
 
@@ -184,11 +171,13 @@ Machine Learning · Deep Learning · NLP · LLMs · SQL · REST APIs · UI/UX De
 <details>
 <summary><strong>What I’m working toward</strong></summary>
 
-Build a reproducible pipeline on public data, compare models against a meaningful baseline, evaluate held-out results, examine errors and document limitations. No unverified model results or certifications are presented here.
+My next goal is to build an end-to-end ML workflow on public data, compare models against a meaningful baseline and carry a well-evaluated model into a useful application.
 
 </details>
 
 ## Experience
+
+<img src="assets/experience/timeline.svg" width="100%" alt="Leadership timeline: CII Young Indians YUVA, Coding Club, ISTE and VIT Vellore.">
 
 | Period | Role and contribution |
 | --- | --- |
@@ -201,13 +190,15 @@ Build a reproducible pipeline on public data, compare models against a meaningfu
 
 <img src="assets/contribution/city.svg" width="100%" alt="Isometric city using 104 genuine public GitHub contributions during 1 January–22 December 2026, UTC snapshot. Each day's building height represents its real count.">
 
-<sub>Verified dated public-calendar snapshot; not a live counter.</sub>
+<sub>Public GitHub calendar snapshot, 1 January–22 December 2026 UTC.</sub>
 
 [View actual GitHub contributions](https://github.com/KODALIROSHAN2006?tab=overview) · [Repositories](https://github.com/KODALIROSHAN2006?tab=repositories) · [Dynamic Island releases](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases)
 
 ## Connect
 
-I’m open to AI/ML internships, Python engineering opportunities, technical collaborations and hackathons.
+**Let’s build something extraordinary.**
+
+I’m open to AI/ML and Python engineering opportunities, technical collaborations and hackathons.
 
 <div align="center">
 
@@ -217,7 +208,7 @@ I’m open to AI/ML internships, Python engineering opportunities, technical col
 
 <img src="assets/footer/horizon.svg" width="100%" alt="Let's build something extraordinary. Kodali Roshan. Veni. Vidi. Vici.">
 
-[Back to top](#top) · [Design system](docs/branding.md) · [Visual credits](assets/branding/CREDITS.md)
+[Back to top](#top) · [Visual credits](assets/branding/CREDITS.md)
 
 </div>
 
