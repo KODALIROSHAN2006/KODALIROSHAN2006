@@ -1,16 +1,16 @@
 <a id="start"></a>
 
-<p align="center"><img src="assets/obsidian-gold/01-developer.svg" width="100%" alt="Kodali Roshan — AI/ML engineering student and web developer at Mohan Babu University. Open to internships. Building intelligent digital experiences."></p>
+<p align="center"><img src="assets/obsidian-gold/01-developer.svg?v=2" width="100%" alt="Kodali Roshan — AI/ML engineering student and web developer at Mohan Babu University. Open to internships. Building intelligent digital experiences."></p>
 
 <div align="center">
 
-[Portfolio ↗](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [About](#about-me) · [Work](#dynamic-island-for-windows) · [Toolkit](#technical-toolkit) · [Leadership](#leadership) · [Activity](#github-activity) · [Contact](#contact)
+[Portfolio ↗](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [About](#user-content-about-me) · [Work](#user-content-dynamic-island-for-windows) · [Toolkit](#user-content-technical-toolkit) · [Leadership](#user-content-leadership) · [Activity](#user-content-github-activity) · [Contact](#user-content-contact)
 
 </div>
 
 <a id="about-me"></a>
 
-<p align="center"><img src="assets/obsidian-gold/02-about.svg" width="100%" alt="About me: B.Tech CSE (AI & ML) at Mohan Babu University. I build useful digital products and learn intelligent systems while developing modern web skills. Interests: AI and machine learning, web development."></p>
+<p align="center"><img src="assets/obsidian-gold/02-about.svg?v=2" width="100%" alt="About me: B.Tech CSE (AI & ML) at Mohan Babu University. I build useful digital products and learn intelligent systems while developing modern web skills. Interests: AI and machine learning, web development."></p>
 
 <a id="dynamic-island-for-windows"></a>
 
@@ -106,7 +106,7 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 <div align="center">
 
-[**View current GitHub activity ↗**](https://github.com/KODALIROSHAN2006?tab=overview) · [Daily snapshot data](assets/obsidian-gold/contribution-snapshot.json)
+[**View current GitHub activity ↗**](https://github.com/KODALIROSHAN2006?tab=overview#js-contribution-activity-description) · [Daily snapshot data](assets/obsidian-gold/contribution-snapshot.json)
 
 <sub>The illustrated contribution atlas is a dated public snapshot; GitHub’s native contributions graph below the README updates independently.</sub>
 
@@ -118,7 +118,7 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 <div align="center">
 
-[**Portfolio ↗**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [LinkedIn ↗](https://www.linkedin.com/in/kodali-roshan-b3066640a/) · [Email ↗](mailto:kodaliroshan06@gmail.com) · [GitHub ↗](https://github.com/KODALIROSHAN2006) · [Back to top ↑](#start)
+[**Portfolio ↗**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [LinkedIn ↗](https://www.linkedin.com/in/kodali-roshan-b3066640a/) · [Email ↗](mailto:kodaliroshan06@gmail.com) · [GitHub ↗](https://github.com/KODALIROSHAN2006) · [Back to top ↑](#user-content-start)
 
 </div>
 
