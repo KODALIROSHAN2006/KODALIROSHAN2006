@@ -1,56 +1,31 @@
 <a id="start"></a>
 
-<p align="center">
-  <img src="assets/editorial-readme/dark-editorial/cover.gif" width="100%" alt="Kodali Roshan — AI/ML engineering student and web developer. Open to internships.">
-</p>
+<p align="center"><img src="assets/obsidian-gold/01-developer.svg" width="100%" alt="Kodali Roshan — AI/ML engineering student and web developer at Mohan Babu University. Open to internships. Building intelligent digital experiences."></p>
 
 <div align="center">
 
-[**Portfolio ↗**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/)　·　[Featured project](#dynamic-island-for-windows)　·　[Toolkit](#technical-toolkit)　·　[Leadership](#leadership)　·　[Contact](#contact)
+[Portfolio ↗](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [About](#about-me) · [Work](#dynamic-island-for-windows) · [Toolkit](#technical-toolkit) · [Leadership](#leadership) · [Activity](#github-activity) · [Contact](#contact)
 
 </div>
 
-## Professional overview
+<a id="about-me"></a>
 
-I’m **Kodali Roshan**, a B.Tech Computer Science and Engineering student specializing in AI/ML at Mohan Babu University. I build Python tools and interactive websites. I’m open to **AI/ML and web development internships**.
+<p align="center"><img src="assets/obsidian-gold/02-about.svg" width="100%" alt="About me: B.Tech CSE (AI & ML) at Mohan Babu University. I build useful digital products and learn intelligent systems while developing modern web skills. Interests: AI and machine learning, web development."></p>
 
-## Areas of interest
+<a id="dynamic-island-for-windows"></a>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="assets/editorial-readme/dark-editorial/network.svg" width="100%" alt="Signals moving between the layers of a neural network">
-<h3>AI &amp; Machine Learning</h3>
-I’m interested in how language models interpret text and where their predictions go wrong.
-</td>
-<td width="50%" valign="top">
-<img src="assets/editorial-readme/dark-editorial/browser.svg" width="100%" alt="A code editor alongside a responsive web preview">
-<h3>Web Development</h3>
-I build interfaces with TypeScript and Three.js, exploring how motion can make controls easier to understand.
-</td>
-</tr>
-</table>
-
-## Dynamic Island for Windows
-
-**Featured project**　·　Python / PySide6 / Windows APIs
-
-I built this Windows 11 overlay so I could change tracks, check my headphones and start a focus timer without leaving my editor.
-
-<p align="center">
-  <a href="https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/music-falling-stars.gif" width="460" alt="Dynamic Island music player with album art, playback controls and synchronized lyrics"></a><br>
-  <sub>Music and lyrics · Animated app preview with demo data</sub>
-</p>
+<p align="center"><img src="assets/obsidian-gold/03-featured-project.svg" width="100%" alt="Dynamic Islands: Windows 11 desktop companion. Actual rendered app snapshots cycle through weather, clock, music, and timer. Python, PySide6 and Windows APIs. One island, everything within reach."></p>
 
 <div align="center">
 
-[**Source code ↗**](https://github.com/KODALIROSHAN2006/Dynamic_Island)　·　[Case study](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md)　·　[All demos](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase)　·　[v1.0 release](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0)
+[**Download v1.0**](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/download/v1.0/Dynamic.Island-v1.0.exe) · [Source code ↗](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Case study ↗](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md) · [All demos](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase)
+
+<sub>Rendered desktop composition with actual app UI and demo data. v1.0 is an unsigned test build; see [release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md) before installing.</sub>
 
 </div>
 
-**Two controls in one.** Scroll on the left to change brightness on supported displays, or on the right to adjust volume.
-
-**Explore the app** · Select a feature to see its preview or implementation details.
+<details>
+<summary><strong>Explore application features, controls and engineering architecture</strong></summary>
 
 <details>
 <summary><strong>Bluetooth Experience</strong></summary>
@@ -115,34 +90,36 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 </details>
 
-<sub>v1.0 is an unsigned test build. See [release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md) before installing.</sub>
+</details>
 
-## Technical toolkit
+<a id="technical-toolkit"></a>
 
-| Area | Technologies |
-| :--- | :--- |
-| Languages | Python · JavaScript · TypeScript |
-| Web | HTML5 · CSS3 · Three.js · Vite |
-| Tools | Git · GitHub · Qt / PySide6 |
-| Learning | PyTorch · React · FastAPI · SQL · Docker |
+<p align="center"><img src="assets/obsidian-gold/04-toolkit.svg" width="100%" alt="Technical toolkit and areas of learning: Python, PyTorch, machine learning, deep learning, NLP and LLMs; HTML5, CSS3, JavaScript, TypeScript, React, Three.js; FastAPI, Node.js, REST APIs; SQL, PostgreSQL; Git, GitHub, Docker, Vite and Figma."></p>
 
-## Currently exploring
+<a id="leadership"></a>
 
-- **AI/ML** — How does a neural model compare with a simple baseline on the same text classification task?
-- **Web development** — How can a React interface stay useful while a REST API is slow or unavailable?
+<p align="center"><img src="assets/obsidian-gold/05-leadership.svg" width="100%" alt="Leadership and experience: CII Yi YUVA Road Safety Chairperson, November 2026 to present; Coding Club core team, September 2026 to present; ISTE former coordinator, January to August 2026."></p>
 
-## Leadership
+<a id="github-activity"></a>
 
-| Organization | Role and contribution | Dates |
-| :--- | :--- | :--- |
-| **CII Young Indians (Yi) YUVA** | Road Safety Chairperson | Nov 2026 – present |
-| **The Coding Club** | Core team member · Helped organize 6 events | Sep 2026 – present |
-| **ISTE** | Coordinator · Contributed to 4 events | Jan – Aug 2026 |
+<p align="center"><img src="assets/obsidian-gold/06-github-activity.svg" width="100%" alt="Obsidian Gold contribution atlas. Dated public contribution snapshot, December 23, 2026: 124 contributions, six public repositories, ten active days, four-day current streak at the time of the snapshot and 115 December contributions. Gold city is an illustrative design."></p>
 
-## Contact
+<div align="center">
 
-Have an internship opportunity or an idea for a collaboration? [Email me](mailto:kodaliroshan06@gmail.com) or [connect on LinkedIn](https://www.linkedin.com/in/kodali-roshan-b3066640a/).
+[**View current GitHub activity ↗**](https://github.com/KODALIROSHAN2006?tab=overview) · [Daily snapshot data](assets/obsidian-gold/contribution-snapshot.json)
 
-[Portfolio ↗](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [GitHub ↗](https://github.com/KODALIROSHAN2006) · [Static poster](assets/editorial-readme/dark-editorial/profile.png) · [Credits](assets/editorial-readme/source/CREDITS.md) · [Back to top](#start)
+<sub>The illustrated contribution atlas is a dated public snapshot; GitHub’s native contributions graph below the README updates independently.</sub>
 
-*Veni. Vidi. Vici.*
+</div>
+
+<a id="contact"></a>
+
+<p align="center"><img src="assets/obsidian-gold/07-contact.svg" width="100%" alt="Let's connect. Portfolio, LinkedIn, email, GitHub. Veni. Vidi. Vici."></p>
+
+<div align="center">
+
+[**Portfolio ↗**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [LinkedIn ↗](https://www.linkedin.com/in/kodali-roshan-b3066640a/) · [Email ↗](mailto:kodaliroshan06@gmail.com) · [GitHub ↗](https://github.com/KODALIROSHAN2006) · [Back to top ↑](#start)
+
+</div>
+
+<!-- Obsidian Gold: seven independently animated SVG panels, with a reduced-motion static fallback. No JavaScript in the README. -->
