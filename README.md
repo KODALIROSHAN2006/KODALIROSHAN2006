@@ -1,6 +1,6 @@
 <a id="top"></a>
 
-<a href="https://raw.githubusercontent.com/KODALIROSHAN2006/KODALIROSHAN2006/main/assets/editorial-readme/dark-editorial/profile.png"><img src="assets/editorial-readme/dark-editorial/profile.png" width="100%" alt="Kodali Roshan · AI/ML Engineering Student and Web Developer at Mohan Babu University. Open to internships. Featured project: Dynamic Island for Windows. Open the full-size poster or use the links and text below."></a>
+<a href="https://raw.githubusercontent.com/KODALIROSHAN2006/KODALIROSHAN2006/main/assets/editorial-readme/dark-editorial/profile.gif"><img src="assets/editorial-readme/dark-editorial/profile.gif" width="100%" alt="Kodali Roshan · AI/ML Engineering Student and Web Developer at Mohan Babu University. Open to internships. Featured project: Dynamic Island for Windows. Open the full-size poster or use the links and text below."></a>
 
 <div align="center">
 
@@ -116,4 +116,4 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 </details>
 
-[Back to top](#top) · [Full-size poster](https://raw.githubusercontent.com/KODALIROSHAN2006/KODALIROSHAN2006/main/assets/editorial-readme/dark-editorial/profile.png) · [Demo credits](assets/editorial-readme/source/CREDITS.md)
+[Back to top](#top) · [Static poster](https://raw.githubusercontent.com/KODALIROSHAN2006/KODALIROSHAN2006/main/assets/editorial-readme/dark-editorial/profile.png) · [Demo credits](assets/editorial-readme/source/CREDITS.md)
