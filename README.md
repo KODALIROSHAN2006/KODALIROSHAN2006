@@ -56,6 +56,12 @@ Python · PySide6 · Windows APIs
 
 </div>
 
+**Engineering highlights**
+
+- **206 automated tests passed** and the repository baseline built successfully in [Windows CI](https://github.com/KODALIROSHAN2006/Dynamic_Island/actions/runs/51145019580); [documentation and Python quality checks](https://github.com/KODALIROSHAN2006/Dynamic_Island/actions/runs/51145019611) also passed.
+- **Modular architecture:** PySide6 UI, background service workers, shared state and native Windows adapters keep interface rendering separate from device and network logic. [Architecture](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/architecture.md)
+- **Release verification:** 123 source tests, local extraction and clean-profile smoke checks passed for the published v1.0 build. [Release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md)
+
 **v1.0 · Unsigned test build.** Exact source-to-binary reproduction, trusted signing and independent real-device testing are still open. Review the official release instructions before installing.
 
 <details>
