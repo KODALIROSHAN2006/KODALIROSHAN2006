@@ -1,76 +1,68 @@
 <a id="top"></a>
-<div align="center">
-  <img src="assets/hero/portrait-hero.svg" width="100%" alt="Kodali Roshan, AI/ML engineering student and Python developer. Original GitHub portrait framed by blue, violet and cyan orbits.">
-
-  **B.Tech CSE (AI & ML) · Mohan Babu University**
-
-  [**Explore my work**](#user-content-featured-project) · [**Get in touch**](#user-content-connect) · [**GitHub**](https://github.com/KODALIROSHAN2006)
-
-  <a href="https://kodaliroshan2006.github.io/KODALIROSHAN2006/"><img src="assets/social/website.svg" width="210" alt="Explore Roshan's interactive portfolio"></a>
-
-  [About](#user-content-about-me) · [Skills](#user-content-my-skills) · [Journey](#user-content-aiml-journey) · [Experience](#user-content-experience) · [Activity](#user-content-activity)
-</div>
-
-## About me
 
 <div align="center">
-  <img src="assets/dashboard/bento.svg" width="100%" alt="About, AI focus, Mohan Babu University, India, availability and Veni. Vidi. Vici. in six individually designed cards.">
+
+[**PORTFOLIO**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) &nbsp; · &nbsp; [Work](#user-content-featured-work) &nbsp; · &nbsp; [Skills](#user-content-technical-toolkit) &nbsp; · &nbsp; [Leadership](#user-content-leadership-experience) &nbsp; · &nbsp; [Contact](#user-content-lets-connect)
+
+<img src="assets/editorial-readme/hero/hero-animated.gif" width="100%" alt="Kodali Roshan. AI/ML Student &amp; Web Developer. Open to internships. Python, JavaScript and TypeScript. Original GitHub portrait with cobalt torn paper, orange halftones and a chrome orbit.">
+
+**AI/ML Student &amp; Web Developer** · Open to internships
+
+<sub>[Static hero](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/assets/editorial-readme/hero/hero-static.png) · B.Tech CSE (AI &amp; ML) · Mohan Babu University</sub>
+
 </div>
 
-I'm pursuing a B.Tech in Computer Science and Engineering (Artificial Intelligence & Machine Learning) at Mohan Babu University. I enjoy building Windows tools, exploring applied AI and combining careful engineering with thoughtful interaction design.
+<a id="professional-overview"></a>
+
+## 01 — Professional Overview
+
+I'm Kodali Roshan, a Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning at Mohan Babu University.
+
+I develop Python applications and interactive web experiences, with a growing focus on intelligent systems, natural language processing and full-stack development.
+
+<img src="assets/editorial-readme/overview/underline.gif" width="100%" alt="">
+
+<a id="areas-of-interest"></a>
+
+## 02 — Areas of Interest
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><img src="assets/editorial-readme/interests/neural-network.gif" width="100%" alt="Rotating purple three-dimensional neural network with traveling connections"><br><strong>Artificial Intelligence &amp;<br>Machine Learning</strong></td>
+<td align="center" valign="top" width="50%"><img src="assets/editorial-readme/interests/web-development.gif" width="100%" alt="Cyan three-dimensional browser window with animated code symbol"><br><strong>Web<br>Development</strong></td>
+</tr>
+</table>
+
+<a id="featured-work"></a>
+
+## 03 — Featured Work
+
+<div align="center">
+
+<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/editorial-readme/project/dynamic-island-laptop.gif" width="100%" alt="Dynamic Island for Windows: a rendered silver laptop on cobalt blue, displaying actual full-colour application preview states on an orange illustrative desktop."></a>
+
+**Dynamic Island for Windows**
+
+I built a Windows 11 overlay that brings music playback, Bluetooth notifications and focus timers together in a compact, interactive interface.
+
+Python · PySide6 · Windows APIs
+
+<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/editorial-readme/project/source-code.png" width="175" alt="Source Code"></a>
+<a href="docs/case-studies/dynamic-island.md"><img src="assets/editorial-readme/project/case-study.png" width="175" alt="Case Study"></a>
+<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-feature-showcase"><img src="assets/editorial-readme/project/view-demo.png" width="175" alt="View Demo"></a>
+<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0"><img src="assets/editorial-readme/project/release.png" width="175" alt="Release v1.0"></a>
+
+<sub>Blender laptop with original, full-colour application renders and synthetic demo data composited into the display. An illustrative presentation, not a live recording. [Static alternative](assets/editorial-readme/project/laptop-static.png).</sub>
+
+</div>
+
+**v1.0 · Unsigned test build.** Exact source-to-binary reproduction, trusted signing and independent real-device testing are still open. Review the official release instructions before installing.
 
 <details>
-<summary><strong>Open developer terminal</strong></summary>
-
-<img src="assets/animations/terminal.svg" width="100%" alt="Developer terminal showing my identity, education, technical interests, Dynamic Island, internship availability and personal motto.">
-
-```text
-whoami       Kodali Roshan
-education    B.Tech CSE (AI & ML) · Mohan Babu University
-project      Dynamic Island for Windows
-availability AI/ML and Python engineering internships
-motto        Veni. Vidi. Vici.
-```
-
-</details>
-
-## Featured project
-
-<div align="center">
-
-### Dynamic Island for Windows
-
-**Everything you need. One island away.**
-
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/projects/laptop.jpg" width="100%" alt="Procedural Blender laptop with the original full-colour Dynamic Island music popup composited onto the existing desktop backdrop."></a>
-
-<sub>3D product visualization using the original, full-colour application render.</sub>
-
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/social/source.svg" width="165" alt="Explore source code"></a>
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase"><img src="assets/social/demo.svg" width="165" alt="View demonstration"></a>
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0"><img src="assets/social/download.svg" width="165" alt="Download for Windows"></a>
-<a href="docs/case-studies/dynamic-island.md"><img src="assets/social/case-study.svg" width="165" alt="Engineering case study"></a>
-
-</div>
-
-I wanted to skip a song, start a focus timer or check which headphones just connected without leaving my editor. I built a compact Windows 11 overlay that puts those controls within reach. Python and PySide6 implement the overlay, native Windows adapters read media, audio and device state, and optional AI runs with a user-configured provider.
-
-**v1.0 · Unsigned test build.** Exact source-to-binary reproduction, trusted signing and independent real-device testing are still open.
-
-<div align="center">
-
-**See the island in motion**
-
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/fd1bffb6990c8391d30c2dbf3904c81d5073c1db/docs/branding/hero-banner.gif" width="100%" alt="Original Dynamic Island full-colour rendered media, privacy, Bluetooth, timer and charging states"></a>
-<br><sub>Application renders with simulated data; actual UI colours preserved.</sub>
-
-</div>
-
-<details>
-<summary><strong>Music and Lyrics</strong></summary>
+<summary><strong>Music &amp; Lyrics</strong></summary>
 
 <div align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/music-falling-stars.gif" width="420" alt="Actual music playback, artwork, equalizer and lyrics"></div>
-Media metadata and supported playback controls come from Windows media sessions. Lyrics are shown when available; the interface does not fabricate a lyric feed. [Feature gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase).
+Media metadata and supported playback controls come from Windows media sessions. Lyrics are shown when available; the interface does not fabricate a lyric feed. [Feature gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-feature-showcase).
 
 </details>
 
@@ -78,15 +70,15 @@ Media metadata and supported playback controls come from Windows media sessions.
 <summary><strong>Bluetooth Experience</strong></summary>
 
 <div align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/Headset.png" width="310" alt="Headset connected notification"> <img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/Disconnected.png" width="310" alt="Headset disconnected notification"></div>
-Windows device adapters report connect and disconnect state. Battery data is displayed only when reported by the device. [Bluetooth gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#bluetooth-experience).
+Windows device adapters report connect and disconnect state. Battery data is displayed only when reported by the device. [Bluetooth gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-bluetooth-experience).
 
 </details>
 
 <details>
-<summary><strong>Timer and Pomodoro</strong></summary>
+<summary><strong>Timer &amp; Pomodoro</strong></summary>
 
 <div align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/Timer-Current.gif" width="260" alt="Gold hourglass countdown using actual timer render"></div>
-The timer tracks time remaining, including pause and resume; the demo is accelerated. [Timer gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#compact-island).
+The timer tracks time remaining, including pause and resume. The original golden hourglass shows proportional progress; the demo is accelerated. [Timer gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-compact-island).
 
 </details>
 
@@ -94,15 +86,15 @@ The timer tracks time remaining, including pause and resume; the demo is acceler
 <summary><strong>System Controls</strong></summary>
 
 <div align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/Volume.png" width="270" alt="Volume control"> <img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/Brightness.png" width="270" alt="Brightness control"> <img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/Charging-Current.png" width="270" alt="Charging status"></div>
-Scroll over the left half for supported display brightness and over the right half for system volume. Charging state is reported by Windows. [Controls](https://github.com/KODALIROSHAN2006/Dynamic_Island#learn-the-controls).
+Scroll over the left half for supported display brightness and over the right half for system volume. Charging state is reported by Windows. [Controls](https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-learn-the-controls).
 
 </details>
 
 <details>
-<summary><strong>Weather and Productivity</strong></summary>
+<summary><strong>Weather &amp; Productivity</strong></summary>
 
 <div align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/Weather.png" width="280" alt="Weather sample location"> <img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/StudyHub.png" width="280" alt="Study Hub"></div>
-Users choose their own weather location; Study Hub organizes tasks, notes, reminders and calendar entries. [System tools](https://github.com/KODALIROSHAN2006/Dynamic_Island#system-tools).
+Users choose their own weather location; Study Hub organizes tasks, notes, reminders and calendar entries. [System tools](https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-system-tools).
 
 </details>
 
@@ -110,105 +102,82 @@ Users choose their own weather location; Study Hub organizes tasks, notes, remin
 <summary><strong>AI Integration</strong></summary>
 
 <div align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/AiSearch.png" width="300" alt="AI search"> <img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/AiSettings.png" width="230" alt="AI provider settings"></div>
-Optional AI uses the user's own Gemini, Groq or OpenRouter credentials; desktop controls work without an AI key. [AI integration](https://github.com/KODALIROSHAN2006/Dynamic_Island#ai-integration).
+Optional AI uses the user's own Gemini, Groq or OpenRouter credentials; desktop controls work without an AI key. [AI integration](https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-ai-integration).
 
 </details>
 
 <details>
-<summary><strong>Privacy and Security</strong></summary>
+<summary><strong>Privacy &amp; Security</strong></summary>
 
 <div align="center"><img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/privacy.gif" width="245" alt="Red microphone and green camera indicator"> <img src="https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/38d86b0421db5943be64c8fcd62590ffaa15b9c2/docs/images/current-v1.0/SettingsPrivacy.png" width="220" alt="Opt-in privacy settings"></div>
-Red and green dots indicate Windows-reported device activity. Clipboard history is opt-in. No private keys or personal demo data are embedded. [Privacy and security](https://github.com/KODALIROSHAN2006/Dynamic_Island#privacy-and-security).
+Red and green dots indicate Windows-reported device activity. Clipboard history is opt-in. No private keys or personal demo data are embedded. [Privacy and security](https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-privacy-and-security).
 
 </details>
 
 <details>
 <summary><strong>Engineering Architecture</strong></summary>
 
+```mermaid
+flowchart TD
+    UI["PySide6 overlay · IslandWindow"] --> Core["Shared state · timer · preferences"]
+    UI --> Services["Service coordinator · workers"]
+    Services --> Windows["Windows adapters · media · audio · system"]
+    Services --> Optional["Optional network services · weather · AI"]
+```
+
 The baseline separates the PySide6 overlay, shared state, service workers and Windows adapters. The published v1.0 EXE is an unsigned test build; reproducible packaging, signing and real hardware review remain open. [Architecture](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/architecture.md) · [Release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md).
 
 </details>
 
-## My skills
+<a id="technical-toolkit"></a>
 
-**Used in project development**
+## 04 — Technical Toolkit
 
-<div align="center">
+<img src="assets/editorial-readme/toolkit/toolkit.gif" width="100%" alt="Animated technology showcase, categorized into Languages, Web, Tools and Currently Exploring.">
 
-<img src="assets/icons/python.svg" width="128" alt="Python">
-<img src="assets/icons/qt.svg" width="128" alt="PySide6 and Qt">
-<img src="assets/icons/typescript.svg" width="128" alt="TypeScript">
-<img src="assets/icons/javascript.svg" width="128" alt="JavaScript">
-<img src="assets/icons/html5.svg" width="128" alt="HTML5">
-<img src="assets/icons/css.svg" width="128" alt="CSS">
-<img src="assets/icons/vite.svg" width="128" alt="Vite">
-<img src="assets/icons/react.svg" width="128" alt="React">
-<img src="assets/icons/git.svg" width="128" alt="Git">
-<img src="assets/icons/github.svg" width="128" alt="GitHub">
+| Category | Technologies |
+| :--- | :--- |
+| Programming languages | Python · JavaScript · TypeScript |
+| Web technologies | HTML5 · CSS3 · Three.js · Vite |
+| Development tools | Git · GitHub |
+| Currently exploring | PyTorch · React · FastAPI · SQL · Docker |
 
-</div>
+<a id="currently-exploring"></a>
 
-**Exploring and learning**
+## 05 — Currently Exploring
 
-<div align="center">
+<table>
+<tr>
+<td valign="top" width="50%"><img src="assets/editorial-readme/exploring/ai-ml.gif" width="100%" alt="Purple ascending three-dimensional chart blocks"><br><strong>AI/ML</strong><br>Exploring intelligent systems, natural language processing and techniques for evaluating machine learning models.</td>
+<td valign="top" width="50%"><img src="assets/editorial-readme/exploring/web-development.gif" width="100%" alt="Layered blue three-dimensional browser windows"><br><strong>Web Development</strong><br>Developing responsive interfaces with React and exploring backend integration through REST APIs.</td>
+</tr>
+</table>
 
-<img src="assets/icons/pytorch.svg" width="128" alt="PyTorch">
-<img src="assets/icons/threedotjs.svg" width="128" alt="Three.js">
-<img src="assets/icons/fastapi.svg" width="128" alt="FastAPI">
-<img src="assets/icons/nodedotjs.svg" width="128" alt="Node.js">
-<img src="assets/icons/postgresql.svg" width="128" alt="PostgreSQL">
-<img src="assets/icons/docker.svg" width="128" alt="Docker">
-<img src="assets/icons/figma.svg" width="128" alt="Figma">
+<a id="leadership-experience"></a>
 
-</div>
+## 06 — Leadership &amp; Experience
 
-Learning interests also include machine learning, deep learning, natural language processing, LLMs, SQL, REST APIs and UI/UX design.
+<img src="assets/editorial-readme/leadership/timeline.gif" width="100%" alt="">
 
-## AI/ML journey
+| Organization | Position &amp; contribution | Dates |
+| :--- | :--- | ---: |
+| **CII Young Indians (Yi) YUVA** | Road Safety Chairperson | Nov 2026 – Present |
+| **The Coding Club** | Core Team Member · Helped organize six events. | Sep 2026 – Present |
+| **ISTE** | Former Coordinator · Contributed to four events. | Jan – Aug 2026 |
 
-<img src="assets/roadmap/platforms.svg" width="100%" alt="Seven connected learning platforms: demonstrated Python, exploring data analysis, machine learning and NLP/LLMs, future deep learning, generative AI experiments and deployment.">
+<a id="lets-connect"></a>
 
-<details>
-<summary><strong>What I’m working toward</strong></summary>
-
-My next goal is to build an end-to-end ML workflow on public data, compare models against a meaningful baseline and carry a well-evaluated model into a useful application.
-
-</details>
-
-## Experience
-
-<img src="assets/experience/timeline.svg" width="100%" alt="Leadership timeline: CII Young Indians YUVA, Coding Club, ISTE and VIT Vellore.">
-
-| Period | Role and contribution |
-| --- | --- |
-| Nov 2026 – Present | **CII Young Indians (Yi) YUVA** · Road Safety Chairperson |
-| Sep 2026 – Present | **The Coding Club** · Core Team Member · Helped organize six events |
-| Jan 2026 – Aug 2026 | **ISTE** · Former Coordinator · Contributed to four events |
-| 2026 | **VIT Vellore** · Sensor(a) 2.0 hackathon participant, graVITas 2026 |
-
-## Activity
-
-<img src="assets/contribution/city.svg" width="100%" alt="Isometric city using 104 genuine public GitHub contributions during 1 January–22 December 2026, UTC snapshot. Each day's building height represents its real count.">
-
-<sub>Public GitHub calendar snapshot, 1 January–22 December 2026 UTC.</sub>
-
-[View actual GitHub contributions](https://github.com/KODALIROSHAN2006?tab=overview) · [Repositories](https://github.com/KODALIROSHAN2006?tab=repositories) · [Dynamic Island releases](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases)
-
-## Connect
-
-**Let’s build something extraordinary.**
-
-I’m open to AI/ML and Python engineering opportunities, technical collaborations and hackathons.
+## 07 — Let's Connect
 
 <div align="center">
 
-<a href="https://www.linkedin.com/in/kodali-roshan-b3066640a/"><img src="assets/social/linkedin.svg" width="173" alt="LinkedIn"></a>
-<a href="mailto:kodaliroshan06@gmail.com"><img src="assets/social/email.svg" width="173" alt="Email"></a>
-<a href="https://github.com/KODALIROSHAN2006"><img src="assets/social/github.svg" width="173" alt="GitHub"></a>
+<img src="assets/editorial-readme/contact/footer.gif" width="100%" alt="Let's Connect. Veni. Vidi. Vici.">
 
-<img src="assets/footer/horizon.svg" width="100%" alt="Let's build something extraordinary. Kodali Roshan. Veni. Vidi. Vici.">
+<a href="https://kodaliroshan2006.github.io/KODALIROSHAN2006/"><img src="assets/editorial-readme/contact/portfolio.png" width="175" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/kodali-roshan-b3066640a/"><img src="assets/editorial-readme/contact/linkedin.png" width="175" alt="LinkedIn"></a>
+<a href="mailto:kodaliroshan06@gmail.com"><img src="assets/editorial-readme/contact/email.png" width="175" alt="Email"></a>
+<a href="https://github.com/KODALIROSHAN2006"><img src="assets/editorial-readme/contact/github.png" width="175" alt="GitHub"></a>
 
-[Back to top](#user-content-top) · [Visual credits](assets/branding/CREDITS.md)
+**[Back to Top](#user-content-top)** · [Artwork and animation credits](assets/editorial-readme/source/CREDITS.md)
 
 </div>
-
