@@ -1,38 +1,47 @@
 <a id="top"></a>
 
-<img src="assets/editorial-readme/nocturne/portrait.svg" width="100%" alt="Kodali Roshan — AI/ML student and web developer open to internships. Python, JavaScript and TypeScript.">
+<a href="https://raw.githubusercontent.com/KODALIROSHAN2006/KODALIROSHAN2006/main/assets/editorial-readme/dark-editorial/profile.png"><img src="assets/editorial-readme/dark-editorial/profile.png" width="100%" alt="Kodali Roshan · AI/ML Engineering Student and Web Developer at Mohan Babu University. Open to internships. Featured project: Dynamic Island for Windows. Open the full-size poster or use the links and text below."></a>
 
 <div align="center">
 
-[**Portfolio ↗**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) &nbsp; · &nbsp; [Work](#work) &nbsp; · &nbsp; [Toolkit](#toolkit) &nbsp; · &nbsp; [Leadership](#leadership) &nbsp; · &nbsp; [Contact](#contact)
+[**Portfolio ↗**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) &nbsp; · &nbsp; [**LinkedIn ↗**](https://www.linkedin.com/in/kodali-roshan-b3066640a/) &nbsp; · &nbsp; [**Email ↗**](mailto:kodaliroshan06@gmail.com) &nbsp; · &nbsp; [**GitHub ↗**](https://github.com/KODALIROSHAN2006)
+
+[Source code](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Case study](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md) · [App gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase) · [v1.0 · Unsigned test build](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0)
 
 </div>
 
-## 01 · Professional Overview
+<details>
+<summary><strong>Read the profile in plain text</strong></summary>
 
-I’m **Kodali Roshan**, a B.Tech Computer Science and Engineering student specializing in **Artificial Intelligence and Machine Learning** at Mohan Babu University. I build Python applications and interactive websites. I’m looking for internships in AI/ML and web development.
+### Kodali Roshan · AI/ML Engineering Student & Web Developer
 
-## 02 · Areas of Interest
+I’m a B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Mohan Babu University. I build interactive web applications and Python software, with a growing focus on intelligent systems, natural language processing and full-stack development.
 
-<img src="assets/editorial-readme/nocturne/focus.svg" width="100%" alt="Artificial intelligence and machine learning — NLP and model evaluation. Web development — interfaces and APIs.">
+**Featured project** · [Dynamic Island for Windows](https://github.com/KODALIROSHAN2006/Dynamic_Island) brings music playback, Bluetooth alerts and focus timers into one Windows 11 overlay built with Python, PySide6 and Windows APIs.
 
-<a id="work"></a>
+**Technical toolkit**
 
-## 03 · Featured Work
+- **Languages** · Python, JavaScript, TypeScript
+- **Web** · HTML5, CSS3, Three.js, Vite
+- **Tools** · Git, GitHub
+- **Exploring** · PyTorch, React, FastAPI, SQL, Docker
 
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/editorial-readme/nocturne/island.svg" width="100%" alt="Dynamic Island for Windows — Python, PySide6 and Windows APIs. View source."></a>
+**Currently exploring** · Deep learning, natural language processing and large language models in AI/ML, alongside responsive web applications with React, TypeScript and REST APIs.
 
-I built **Dynamic Island for Windows** so I could skip a song, check a Bluetooth connection or start a focus timer without switching away from my editor.
+**Leadership & experience**
 
-The overlay uses PySide6 for rendering. Windows adapters handle device events, and background workers handle online services.
+- **CII Yi YUVA** · Road Safety Chairperson, November 2026 – present
+- **The Coding Club** · Core team, six events, September 2026 – present
+- **ISTE** · Former coordinator, four events, January – August 2026
 
-[**Source code ↗**](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Case study](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md) · [Demo gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase) · [Windows release](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0)
+*Veni. Vidi. Vici.*
 
-**v1.0 is an unsigned test build.** Signing, exact source-to-binary reproduction and independent hardware testing are pending. [Release notes and checks](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md)
+</details>
 
-### Explore the app
+<details>
+<summary><strong>Explore Dynamic Island · Demos and architecture</strong></summary>
 
-Open a feature to see how it works. The previews use demo data.
+The poster shows a design concept. The app previews below use demonstration data.
 
 <details>
 <summary><strong>Music &amp; Lyrics</strong></summary>
@@ -105,39 +114,6 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 </details>
 
-<a id="toolkit"></a>
+</details>
 
-## 04 · Technical Toolkit
-
-| Area | Technologies |
-| :--- | :--- |
-| Languages | Python · JavaScript · TypeScript |
-| Web | HTML5 · CSS3 · Three.js · Vite |
-| Tools | Git · GitHub · Qt / PySide6 |
-| Exploring | PyTorch · React · FastAPI · SQL · Docker |
-
-## 05 · Currently Exploring
-
-**AI/ML**　I’m studying how language models interpret text and how to compare their predictions against a simple baseline.
-
-**Web development**　I’m learning how to connect React interfaces to REST APIs and handle slow responses, missing data and errors.
-
-<a id="leadership"></a>
-
-## 06 · Leadership & Experience
-
-| Organization | Role | Period |
-| :--- | :--- | :--- |
-| **CII Young Indians (Yi) YUVA** | Road Safety Chairperson | Nov 2026 – present |
-| **The Coding Club** | Core team member · 6 events | Sep 2026 – present |
-| **ISTE** | Coordinator · 4 events | Jan – Aug 2026 |
-
-<a id="contact"></a>
-
-## 07 · Let’s Connect
-
-[Portfolio](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [LinkedIn](https://www.linkedin.com/in/kodali-roshan-b3066640a/) · [Email](mailto:kodaliroshan06@gmail.com) · [GitHub](https://github.com/KODALIROSHAN2006)
-
-<img src="assets/editorial-readme/nocturne/signature.svg" width="100%" alt="Veni. Vidi. Vici.">
-
-[Back to top](#top) · [Artwork credits](assets/editorial-readme/source/CREDITS.md)
+[Back to top](#top) · [Full-size poster](https://raw.githubusercontent.com/KODALIROSHAN2006/KODALIROSHAN2006/main/assets/editorial-readme/dark-editorial/profile.png) · [Demo credits](assets/editorial-readme/source/CREDITS.md)
