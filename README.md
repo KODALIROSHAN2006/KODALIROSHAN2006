@@ -1,68 +1,38 @@
 <a id="top"></a>
 
-<div align="center">
-
-[**PORTFOLIO**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) &nbsp; · &nbsp; [Work](#user-content-featured-work) &nbsp; · &nbsp; [Skills](#user-content-technical-toolkit) &nbsp; · &nbsp; [Leadership](#user-content-leadership-experience) &nbsp; · &nbsp; [Contact](#user-content-lets-connect)
-
-<img src="assets/editorial-readme/hero/hero-animated.gif" width="100%" alt="Kodali Roshan. AI/ML Student &amp; Web Developer. Open to internships. Python, JavaScript and TypeScript. Original GitHub portrait with cobalt torn paper, orange halftones and a chrome orbit.">
-
-**AI/ML Student &amp; Web Developer** · Open to internships
-
-<sub>[Static hero](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/assets/editorial-readme/hero/hero-static.png) · B.Tech CSE (AI &amp; ML) · Mohan Babu University</sub>
-
-</div>
-
-<a id="professional-overview"></a>
-
-## 01 — Professional Overview
-
-I'm Kodali Roshan, a Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning at Mohan Babu University.
-
-I develop Python applications and interactive web experiences, with a growing focus on intelligent systems, natural language processing and full-stack development.
-
-<img src="assets/editorial-readme/overview/underline.gif" width="100%" alt="">
-
-<a id="areas-of-interest"></a>
-
-## 02 — Areas of Interest
-
-<table>
-<tr>
-<td align="center" valign="top" width="50%"><img src="assets/editorial-readme/interests/neural-network.gif" width="100%" alt="Rotating purple three-dimensional neural network with traveling connections"><br><strong>Artificial Intelligence &amp;<br>Machine Learning</strong></td>
-<td align="center" valign="top" width="50%"><img src="assets/editorial-readme/interests/web-development.gif" width="100%" alt="Cyan three-dimensional browser window with animated code symbol"><br><strong>Web<br>Development</strong></td>
-</tr>
-</table>
-
-<a id="featured-work"></a>
-
-## 03 — Featured Work
+<img src="assets/editorial-readme/nocturne/portrait.svg" width="100%" alt="Kodali Roshan — AI/ML student and web developer open to internships. Python, JavaScript and TypeScript.">
 
 <div align="center">
 
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/editorial-readme/project/dynamic-island-laptop.gif" width="100%" alt="Dynamic Island for Windows: a rendered silver laptop on cobalt blue, displaying actual full-colour application preview states on an orange illustrative desktop."></a>
-
-**Dynamic Island for Windows**
-
-I built a Windows 11 overlay that brings music playback, Bluetooth notifications and focus timers together in a compact, interactive interface.
-
-Python · PySide6 · Windows APIs
-
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/editorial-readme/project/source-code.png" width="175" alt="Source Code"></a>
-<a href="docs/case-studies/dynamic-island.md"><img src="assets/editorial-readme/project/case-study.png" width="175" alt="Case Study"></a>
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island#user-content-feature-showcase"><img src="assets/editorial-readme/project/view-demo.png" width="175" alt="View Demo"></a>
-<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0"><img src="assets/editorial-readme/project/release.png" width="175" alt="Release v1.0"></a>
-
-<sub>Blender laptop with original, full-colour application renders and synthetic demo data composited into the display. An illustrative presentation, not a live recording. [Static alternative](assets/editorial-readme/project/laptop-static.png).</sub>
+[**Portfolio ↗**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) &nbsp; · &nbsp; [Work](#work) &nbsp; · &nbsp; [Toolkit](#toolkit) &nbsp; · &nbsp; [Leadership](#leadership) &nbsp; · &nbsp; [Contact](#contact)
 
 </div>
 
-**Engineering highlights**
+## 01 · Professional Overview
 
-- **206 automated tests passed** and the repository baseline built successfully in [Windows CI](https://github.com/KODALIROSHAN2006/Dynamic_Island/actions/runs/51145019580); [documentation and Python quality checks](https://github.com/KODALIROSHAN2006/Dynamic_Island/actions/runs/51145019611) also passed.
-- **Modular architecture:** PySide6 UI, background service workers, shared state and native Windows adapters keep interface rendering separate from device and network logic. [Architecture](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/architecture.md)
-- **Release verification:** 123 source tests, local extraction and clean-profile smoke checks passed for the published v1.0 build. [Release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md)
+I’m **Kodali Roshan**, a B.Tech Computer Science and Engineering student specializing in **Artificial Intelligence and Machine Learning** at Mohan Babu University. I build Python applications and interactive websites. I’m looking for internships in AI/ML and web development.
 
-**v1.0 · Unsigned test build.** Exact source-to-binary reproduction, trusted signing and independent real-device testing are still open. Review the official release instructions before installing.
+## 02 · Areas of Interest
+
+<img src="assets/editorial-readme/nocturne/focus.svg" width="100%" alt="Artificial intelligence and machine learning — NLP and model evaluation. Web development — interfaces and APIs.">
+
+<a id="work"></a>
+
+## 03 · Featured Work
+
+<a href="https://github.com/KODALIROSHAN2006/Dynamic_Island"><img src="assets/editorial-readme/nocturne/island.svg" width="100%" alt="Dynamic Island for Windows — Python, PySide6 and Windows APIs. View source."></a>
+
+I built **Dynamic Island for Windows** so I could skip a song, check a Bluetooth connection or start a focus timer without switching away from my editor.
+
+The overlay uses PySide6 for rendering. Windows adapters handle device events, and background workers handle online services.
+
+[**Source code ↗**](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Case study](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md) · [Demo gallery](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase) · [Windows release](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0)
+
+**v1.0 is an unsigned test build.** Signing, exact source-to-binary reproduction and independent hardware testing are pending. [Release notes and checks](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md)
+
+### Explore the app
+
+Open a feature to see how it works. The previews use demo data.
 
 <details>
 <summary><strong>Music &amp; Lyrics</strong></summary>
@@ -135,55 +105,39 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 </details>
 
-<a id="technical-toolkit"></a>
+<a id="toolkit"></a>
 
-## 04 — Technical Toolkit
+## 04 · Technical Toolkit
 
-<img src="assets/editorial-readme/toolkit/toolkit.gif" width="100%" alt="Animated technology showcase, categorized into Languages, Web, Tools and Currently Exploring.">
-
-| Category | Technologies |
+| Area | Technologies |
 | :--- | :--- |
-| Programming languages | Python · JavaScript · TypeScript |
-| Web technologies | HTML5 · CSS3 · Three.js · Vite |
-| Development tools | Git · GitHub |
-| Currently exploring | PyTorch · React · FastAPI · SQL · Docker |
+| Languages | Python · JavaScript · TypeScript |
+| Web | HTML5 · CSS3 · Three.js · Vite |
+| Tools | Git · GitHub · Qt / PySide6 |
+| Exploring | PyTorch · React · FastAPI · SQL · Docker |
 
-<a id="currently-exploring"></a>
+## 05 · Currently Exploring
 
-## 05 — Currently Exploring
+**AI/ML**　I’m studying how language models interpret text and how to compare their predictions against a simple baseline.
 
-<table>
-<tr>
-<td valign="top" width="50%"><img src="assets/editorial-readme/exploring/ai-ml.gif" width="100%" alt="Purple ascending three-dimensional chart blocks"><br><strong>AI/ML</strong><br>Exploring intelligent systems, natural language processing and techniques for evaluating machine learning models.</td>
-<td valign="top" width="50%"><img src="assets/editorial-readme/exploring/web-development.gif" width="100%" alt="Layered blue three-dimensional browser windows"><br><strong>Web Development</strong><br>Developing responsive interfaces with React and exploring backend integration through REST APIs.</td>
-</tr>
-</table>
+**Web development**　I’m learning how to connect React interfaces to REST APIs and handle slow responses, missing data and errors.
 
-<a id="leadership-experience"></a>
+<a id="leadership"></a>
 
-## 06 — Leadership &amp; Experience
+## 06 · Leadership & Experience
 
-<img src="assets/editorial-readme/leadership/timeline.gif" width="100%" alt="">
+| Organization | Role | Period |
+| :--- | :--- | :--- |
+| **CII Young Indians (Yi) YUVA** | Road Safety Chairperson | Nov 2026 – present |
+| **The Coding Club** | Core team member · 6 events | Sep 2026 – present |
+| **ISTE** | Coordinator · 4 events | Jan – Aug 2026 |
 
-| Organization | Position &amp; contribution | Dates |
-| :--- | :--- | ---: |
-| **CII Young Indians (Yi) YUVA** | Road Safety Chairperson | Nov 2026 – Present |
-| **The Coding Club** | Core Team Member · Helped organize six events. | Sep 2026 – Present |
-| **ISTE** | Former Coordinator · Contributed to four events. | Jan – Aug 2026 |
+<a id="contact"></a>
 
-<a id="lets-connect"></a>
+## 07 · Let’s Connect
 
-## 07 — Let's Connect
+[Portfolio](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [LinkedIn](https://www.linkedin.com/in/kodali-roshan-b3066640a/) · [Email](mailto:kodaliroshan06@gmail.com) · [GitHub](https://github.com/KODALIROSHAN2006)
 
-<div align="center">
+<img src="assets/editorial-readme/nocturne/signature.svg" width="100%" alt="Veni. Vidi. Vici.">
 
-<img src="assets/editorial-readme/contact/footer.gif" width="100%" alt="Let's Connect. Veni. Vidi. Vici.">
-
-<a href="https://kodaliroshan2006.github.io/KODALIROSHAN2006/"><img src="assets/editorial-readme/contact/portfolio.png" width="175" alt="Portfolio"></a>
-<a href="https://www.linkedin.com/in/kodali-roshan-b3066640a/"><img src="assets/editorial-readme/contact/linkedin.png" width="175" alt="LinkedIn"></a>
-<a href="mailto:kodaliroshan06@gmail.com"><img src="assets/editorial-readme/contact/email.png" width="175" alt="Email"></a>
-<a href="https://github.com/KODALIROSHAN2006"><img src="assets/editorial-readme/contact/github.png" width="175" alt="GitHub"></a>
-
-**[Back to Top](#user-content-top)** · [Artwork and animation credits](assets/editorial-readme/source/CREDITS.md)
-
-</div>
+[Back to top](#top) · [Artwork credits](assets/editorial-readme/source/CREDITS.md)
