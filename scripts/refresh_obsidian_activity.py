@@ -91,11 +91,11 @@ def svg(days, repos, texture, top_repo=None):
  out=['<svg xmlns="http://www.w3.org/2000/svg" width="1003" height="360" viewBox="0 0 1003 360" role="img">',f'<title>Public GitHub contribution atlas. Through {last}: {total} contributions, {active} active days, {streak}-day current streak. Daily pillar height represents real activity.</title>',
  '''<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6deb0"/><stop offset=".44" stop-color="#b68432"/><stop offset="1" stop-color="#6c4a24"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#322516"/><stop offset=".55" stop-color="#aa7939"/><stop offset="1" stop-color="#e8bc73"/></linearGradient><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#21211f"/><stop offset="1" stop-color="#0a0a09"/></linearGradient><clipPath id="p"><rect x="24" y="26" width="956" height="271" rx="17"/></clipPath></defs>
 <style>@keyframes rise{0%{transform:scaleY(.08);opacity:.3}28%,83%{transform:scaleY(1);opacity:1}100%{opacity:.8}}.pillar,.bar{transform-box:fill-box;transform-origin:bottom;animation:rise 6s ease-in-out infinite}@keyframes shimmer{0%,100%{opacity:.28}50%{opacity:.8}}.shine{animation:shimmer 4s ease-in-out infinite}.count-step{opacity:0}.count-final{animation:countFinal 14s linear infinite}.step0{animation:c0 14s linear infinite}.step1{animation:c1 14s linear infinite}.step2{animation:c2 14s linear infinite}@keyframes c0{0%,2%{opacity:1}2.01%,100%{opacity:0}}@keyframes c1{0%,2%{opacity:0}2.01%,4%{opacity:1}4.01%,100%{opacity:0}}@keyframes c2{0%,4%{opacity:0}4.01%,6%{opacity:1}6.01%,100%{opacity:0}}@keyframes countFinal{0%,6%{opacity:0}6.01%,100%{opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}.count-step{opacity:0}.count-final{opacity:1}}</style><rect width="1003" height="360" fill="#111110"/>''',
- f'<image href="{tex}" x="0" y="0" width="1003" height="306" preserveAspectRatio="xMidYMid slice" opacity=".72"/>',
+ f'<defs><symbol id="rockTexture" viewBox="0 0 780 344" preserveAspectRatio="xMidYMid slice"><image href="{tex}" width="780" height="344" preserveAspectRatio="xMidYMid slice"/></symbol><pattern id="plinthStone" patternUnits="userSpaceOnUse" width="235" height="104"><use href="#rockTexture" width="235" height="104"/><rect width="235" height="104" fill="#0a0a09" opacity=".38"/></pattern></defs><use href="#rockTexture" x="0" y="0" width="1003" height="306" opacity=".72"/>',
  '<path d="M29 0H307L290 22H10Z" fill="url(#gold)" stroke="#b38a51"/><path d="M50 0H307L290 22H29Z" fill="#151412" opacity=".72"/>',
  t(47,15,'06 / GITHUB ACTIVITY',15,'#f6e4bd',700,'letter-spacing="2"'),
  '<rect x="24" y="26" width="956" height="271" rx="17" fill="url(#panel)" stroke="#c69a50" stroke-width="1.3"/>',
- f'<g clip-path="url(#p)"><image href="{tex}" x="24" y="26" width="956" height="271" preserveAspectRatio="xMidYMid slice" opacity=".30"/></g>',
+ '<g clip-path="url(#p)"><use href="#rockTexture" x="24" y="26" width="956" height="271" opacity=".30"/></g>',
  '<rect x="28" y="30" width="948" height="263" rx="14" fill="none" stroke="#9e742f" opacity=".62" class="shine"/>',
  t(47,55,'CONTRIBUTION ATLAS / PUBLIC ACTIVITY',11,'#e2c18a',700,'letter-spacing="1.5"'),
  t(957,55,last.strftime('%d %b %Y').upper()+' · GITHUB DATA',10,'#c4b79e',400,'text-anchor="end"'),
@@ -106,7 +106,13 @@ def svg(days, repos, texture, top_repo=None):
  t(650,102,'MONTHLY CONTRIBUTIONS',12,'#e8cc94',700,'letter-spacing=".5"')]
  # Dark marble slab with dimensional gold seam. One cell per calendar day, same scale across all dates.
  # Render frontmost last so pillar sides are not hidden by back tiles.
- out.extend([poly([(43,203),(529,180),(600,218),(111,245)],'#141512','#866238'),poly([(43,203),(111,245),(111,261),(43,220)],'#564326','#9d783b'),poly([(111,245),(600,218),(600,234),(111,261)],'url(#gold)','#9d783b'),poly([(43,203),(529,180),(600,218),(111,245)],'#0b0b0b','#a77d40')])
+ out.extend(['<ellipse cx="319" cy="260" rx="275" ry="12" fill="#020202" opacity=".5"/>',
+ poly([(43,203),(529,180),(600,218),(111,245)],'url(#plinthStone)','#866238'),
+ poly([(43,203),(111,245),(111,261),(43,220)],'url(#plinthStone)','#96703c'),
+ poly([(111,245),(600,218),(600,234),(111,261)],'url(#plinthStone)','#ae8545'),
+ poly([(43,203),(529,180),(600,218),(111,245)],'url(#plinthStone)','#c29a55'),
+ '<path d="M43 203L111 245L600 218M111 245V261" fill="none" stroke="#d6ad68" stroke-width="1.4" opacity=".84"/>',
+ '<path d="M122 250L191 244L210 249L300 240L382 241L406 234L480 237L540 229L596 223" fill="none" stroke="#d1a35b" stroke-width=".65" class="shine" opacity=".65"/>'])
  a=date.fromisoformat(keys[0]); offset=(a.weekday()+1)%7; maxn=max(days.values(),default=1) or 1
  entries=[]
  for k,(d,n) in enumerate(days.items()):

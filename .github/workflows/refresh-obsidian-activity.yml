@@ -1,7 +1,7 @@
 name: Refresh Obsidian Gold activity
 on:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
