@@ -46,7 +46,23 @@ def repo_count():
  try:
   return int(json.loads(fetch(f'https://api.github.com/users/{USER}'))['public_repos'])
  except Exception:return None
-def svg(days, repos, texture):
+def longest_and_peak(days):
+ longest=run=0
+ for n in days.values():
+  run=run+1 if n>0 else 0;longest=max(longest,run)
+ peak=max(days.values(),default=0)
+ peak_day=next((d for d,n in reversed(list(days.items())) if n==peak),None) if peak else None
+ return longest,peak,peak_day
+def most_starred():
+ try:
+  result=json.loads(fetch(f'https://api.github.com/users/{USER}/repos?type=owner&per_page=100&sort=updated'))
+  if not isinstance(result,list):return None
+  candidates=[(x.get('stargazers_count',0),x['name']) for x in result if not x.get('private') and not x.get('archived') and x.get('owner',{}).get('login','').lower()==USER.lower() and x.get('stargazers_count',0)>0]
+  if not candidates:return None
+  stars,name=sorted(candidates,key=lambda a:(-a[0],a[1].lower()))[0]
+  return {'name':name,'stars':stars}
+ except Exception:return None
+def svg(days, repos, texture, top_repo=None):
  keys=list(days); first=date.fromisoformat(keys[0]); last=date.fromisoformat(keys[-1]); total=sum(days.values());active=sum(n>0 for n in days.values())
  streak=0
  # The current day may still be in progress.
@@ -58,15 +74,23 @@ def svg(days, repos, texture):
   m=d[:7];months[m]=months.get(m,0)+n
  # Most recent 12 distinct calendar months, with any partial oldest month omitted from bars; all calendar days stay in city.
  months=list(months.items())[-12:]
+ longest,peak,peak_day=longest_and_peak(days)
  recent=months[-1][1]; mon=date.fromisoformat(months[-1][0]+'-01').strftime('%b').upper()
  tex='data:image/jpeg;base64,'+base64.b64encode(texture).decode()
  def t(x,y,s,size=12,fill='#ded1bc',weight=400,extra=''):
   return f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{escape(str(s))}</text>'
  def poly(ps,fill,stroke='',extra=''):
   return '<polygon points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in ps)+f'" fill="{fill}" '+(f'stroke="{stroke}" stroke-width=".5" ' if stroke else '')+extra+'/>'
- out=['<svg xmlns="http://www.w3.org/2000/svg" width="1003" height="306" viewBox="0 0 1003 306" role="img">',f'<title>Public GitHub contribution atlas. Through {last}: {total} contributions, {active} active days, {streak}-day current streak. Daily pillar height represents real activity.</title>',
+ def count(x,y,value,size):
+  # The final value is present and accessible; transient numbers are presentation only.
+  result=t(x,y,value,size,'#f5dba1',700,'class="count-final"')
+  steps=[round(value*.28),round(value*.6),round(value*.84)]
+  for i,n in enumerate(steps):
+   result+=t(x,y,n,size,'#f5dba1',700,f'class="count-step step{i}" aria-hidden="true"')
+  return result
+ out=['<svg xmlns="http://www.w3.org/2000/svg" width="1003" height="360" viewBox="0 0 1003 360" role="img">',f'<title>Public GitHub contribution atlas. Through {last}: {total} contributions, {active} active days, {streak}-day current streak. Daily pillar height represents real activity.</title>',
  '''<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6deb0"/><stop offset=".44" stop-color="#b68432"/><stop offset="1" stop-color="#6c4a24"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#322516"/><stop offset=".55" stop-color="#aa7939"/><stop offset="1" stop-color="#e8bc73"/></linearGradient><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#21211f"/><stop offset="1" stop-color="#0a0a09"/></linearGradient><clipPath id="p"><rect x="24" y="26" width="956" height="271" rx="17"/></clipPath></defs>
-<style>@keyframes rise{0%{transform:scaleY(.08);opacity:.3}28%,83%{transform:scaleY(1);opacity:1}100%{opacity:.8}}.pillar,.bar{transform-box:fill-box;transform-origin:bottom;animation:rise 6s ease-in-out infinite}@keyframes shimmer{0%,100%{opacity:.28}50%{opacity:.8}}.shine{animation:shimmer 4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width="1003" height="306" fill="#111110"/>''',
+<style>@keyframes rise{0%{transform:scaleY(.08);opacity:.3}28%,83%{transform:scaleY(1);opacity:1}100%{opacity:.8}}.pillar,.bar{transform-box:fill-box;transform-origin:bottom;animation:rise 6s ease-in-out infinite}@keyframes shimmer{0%,100%{opacity:.28}50%{opacity:.8}}.shine{animation:shimmer 4s ease-in-out infinite}.count-step{opacity:0}.count-final{animation:countFinal 14s linear infinite}.step0{animation:c0 14s linear infinite}.step1{animation:c1 14s linear infinite}.step2{animation:c2 14s linear infinite}@keyframes c0{0%,2%{opacity:1}2.01%,100%{opacity:0}}@keyframes c1{0%,2%{opacity:0}2.01%,4%{opacity:1}4.01%,100%{opacity:0}}@keyframes c2{0%,4%{opacity:0}4.01%,6%{opacity:1}6.01%,100%{opacity:0}}@keyframes countFinal{0%,6%{opacity:0}6.01%,100%{opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}.count-step{opacity:0}.count-final{opacity:1}}</style><rect width="1003" height="360" fill="#111110"/>''',
  f'<image href="{tex}" x="0" y="0" width="1003" height="306" preserveAspectRatio="xMidYMid slice" opacity=".72"/>',
  '<path d="M29 0H307L290 22H10Z" fill="url(#gold)" stroke="#b38a51"/><path d="M50 0H307L290 22H29Z" fill="#151412" opacity=".72"/>',
  t(47,15,'06 / GITHUB ACTIVITY',15,'#f6e4bd',700,'letter-spacing="2"'),
@@ -75,8 +99,8 @@ def svg(days, repos, texture):
  '<rect x="28" y="30" width="948" height="263" rx="14" fill="none" stroke="#9e742f" opacity=".62" class="shine"/>',
  t(47,55,'CONTRIBUTION ATLAS / PUBLIC ACTIVITY',11,'#e2c18a',700,'letter-spacing="1.5"'),
  t(957,55,last.strftime('%d %b %Y').upper()+' · GITHUB DATA',10,'#c4b79e',400,'text-anchor="end"'),
- t(47,100,total,43,'#f5dba1',700),t(47+len(str(total))*25+13,98,'contributions',15),t(417,85,active,27,'#ecd2a0',700),
- t(417,101,'active days',12),t(530,85,streak,27,'#ecd2a0',700),t(530,101,'day streak',12),
+ count(47,100,total,43),t(47+len(str(total))*25+13,98,'contributions',15),count(417,85,active,27),
+ t(417,101,'active days',12),count(530,85,streak,27),t(530,101,'day streak',12),
  '<path d="M623 66V275" stroke="#a08352" stroke-width=".7" opacity=".6"/>',
  t(650,79,f'{mon}: {recent} CONTRIBUTIONS' + (f'  ·  {repos} REPOS' if repos is not None else ''),12,'#e8cc94',700),
  t(650,102,'MONTHLY CONTRIBUTIONS',12,'#e8cc94',700,'letter-spacing=".5"')]
@@ -101,17 +125,29 @@ def svg(days, repos, texture):
   out.append(f'<rect class="bar" style="animation-delay:{j*.09:.2f}s" x="{x:.2f}" y="{220-h:.2f}" width="12" height="{h:.2f}" rx="1.5" fill="'+('url(#gold)' if n else '#3d3e39')+'"/>')
   if n:out.append(t(x+6,217-h,n,10,'#ead8b6',500,'text-anchor="middle"'))
   out.append(t(x+6,234,date.fromisoformat(m+'-01').strftime('%b')[0],10,'#cbbb9e',400,'text-anchor="middle"'))
- out += [t(47,280,'Daily pillar heights follow verified public contribution counts',11,'#ddc9a7'),t(650,254,'Rolling public calendar · scheduled refresh',11),t(650,277,'View current activity and exact counts ↗',12,'#efd49b',700),'</svg>']
+ out += [t(47,280,'Daily pillar heights follow verified public contribution counts',11,'#ddc9a7'),t(650,254,'Rolling public calendar · scheduled refresh',11),t(650,277,'View current activity and exact counts ↗',12,'#efd49b',700),
+ '<rect x="24" y="304" width="956" height="49" rx="10" fill="#151412" stroke="#89673b" stroke-width=".8"/>',
+ '<path d="M340 313V345M660 313V345" stroke="#765934" opacity=".75"/>',
+ t(47,321,'LONGEST STREAK',10,'#c5a778',700,'letter-spacing="1"'),
+ t(47,342,f'{longest} days',17,'#f3deb6',700),
+ t(366,321,'MOST ACTIVE DAY',10,'#c5a778',700,'letter-spacing="1"'),
+ t(366,342,f'{peak} · '+(date.fromisoformat(peak_day).strftime('%d %b %Y') if peak_day else 'No contributions'),16,'#f3deb6',700),
+ t(686,321,'TOP STARRED REPOSITORY',10,'#c5a778',700,'letter-spacing="1"'),
+ t(686,342,(top_repo['name'][:25]+' · '+str(top_repo['stars'])+' ★') if top_repo else 'No verified star data',15,'#f3deb6',700),'</svg>']
  return ''.join(out)
 def main():
- p=argparse.ArgumentParser();p.add_argument('--html',type=Path);p.add_argument('--out',type=Path,default=Path('assets/obsidian-gold'));p.add_argument('--texture',type=Path);p.add_argument('--repos',type=int);args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--html',type=Path);p.add_argument('--out',type=Path,default=Path('assets/obsidian-gold'));p.add_argument('--texture',type=Path);p.add_argument('--repos',type=int);p.add_argument('--top-repo');args=p.parse_args()
  days=parse(args.html.read_text() if args.html else fetch(URL).decode())
  repos=args.repos if args.repos is not None else repo_count()
  # Never display stale or guessed repo counts; omit the optional figure if API is unavailable.
+ top_repo=None if args.top_repo else most_starred()
+ if args.top_repo:
+  name,stars=args.top_repo.rsplit(':',1);top_repo={'name':name,'stars':int(stars)}
  args.out.mkdir(parents=True,exist_ok=True)
  texture=(args.texture or args.out/'atlas-rock.jpg').read_bytes()
- (args.out/'06-github-activity.svg').write_text(svg(days,repos,texture))
- info={'source':URL,'through':max(days),'total':sum(days.values()),'public_repositories':repos,'daily_counts':days}
+ (args.out/'06-github-activity.svg').write_text(svg(days,repos,texture,top_repo))
+ longest,peak,peak_day=longest_and_peak(days)
+ info={'longest_streak':longest,'most_active_day':peak_day,'most_active_day_count':peak,'top_starred_repository':top_repo,'source':URL,'through':max(days),'total':sum(days.values()),'public_repositories':repos,'daily_counts':days}
  (args.out/'contribution-snapshot.json').write_text(json.dumps(info,indent=2)+'\n')
  print('Verified',len(days),'days;',sum(days.values()),'public contributions through',max(days))
 if __name__=='__main__':main()

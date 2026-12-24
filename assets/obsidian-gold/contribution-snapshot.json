@@ -1,4 +1,11 @@
 {
+  "longest_streak": 5,
+  "most_active_day": "2026-12-22",
+  "most_active_day_count": 44,
+  "top_starred_repository": {
+    "name": "Dynamic_Island",
+    "stars": 3
+  },
   "source": "https://github.com/users/KODALIROSHAN2006/contributions",
   "through": "2026-12-24",
   "total": 127,

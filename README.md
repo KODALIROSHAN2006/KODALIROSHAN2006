@@ -1,6 +1,6 @@
 <a id="start"></a>
 
-<p align="center"><img src="assets/obsidian-gold/01-developer.svg?v=3" width="100%" alt="Kodali Roshan — AI/ML engineering student and web developer at Mohan Babu University. Open to internships. Building intelligent digital experiences."></p>
+<p align="center"><img src="assets/obsidian-gold/01-developer.svg?v=4" width="100%" alt="Kodali Roshan — AI/ML engineering student and web developer at Mohan Babu University. Open to internships. Building intelligent digital experiences."></p>
 
 <div align="center">
 
@@ -8,19 +8,39 @@
 
 </div>
 
+<details>
+<summary><strong>Read my profile · mobile-friendly text</strong></summary>
+
+### Kodali Roshan
+
+AI/ML Engineering Student · Web Developer · Open to internships
+
+B.Tech in Computer Science and Engineering (AI & ML) at Mohan Babu University. I build useful Python desktop products and responsive web experiences while exploring intelligent systems.
+
+**Featured project: [Dynamic Islands for Windows](https://github.com/KODALIROSHAN2006/Dynamic_Island)**  
+A Windows 11 desktop companion for quick system controls, media, timers, Bluetooth notifications, weather, productivity and optional AI integration. [Download v1.0](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/download/v1.0/Dynamic.Island-v1.0.exe) · [Interactive demo](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [Release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md).
+
+**Skills and areas of learning:** Python, PyTorch, machine learning, deep learning, NLP/LLMs; HTML/CSS, JavaScript, TypeScript, React, Three.js; FastAPI, Node.js, REST APIs; SQL, PostgreSQL; Git, GitHub, Docker, Vite and Figma.
+
+**Leadership:** CII Yi YUVA Road Safety Chairperson; Coding Club core team; former ISTE coordinator.
+
+[Public GitHub activity](https://github.com/KODALIROSHAN2006?tab=overview#js-contribution-activity-description) · [Portfolio](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [LinkedIn](https://www.linkedin.com/in/kodali-roshan-b3066640a/)
+
+</details>
+
 <a id="about-me"></a>
 
-<p align="center"><img src="assets/obsidian-gold/02-about.svg?v=3" width="100%" alt="About me: B.Tech CSE (AI & ML) at Mohan Babu University. I build useful digital products and learn intelligent systems while developing modern web skills. Interests: AI and machine learning, web development."></p>
+<p align="center"><img src="assets/obsidian-gold/02-about.svg?v=4" width="100%" alt="About me: B.Tech CSE (AI & ML) at Mohan Babu University. I build useful digital products and learn intelligent systems while developing modern web skills. Interests: AI and machine learning, web development."></p>
 
 <a id="dynamic-island-for-windows"></a>
 
-<p align="center"><img src="assets/obsidian-gold/03-featured-project.svg?v=3" width="100%" alt="Dynamic Islands: Windows 11 desktop companion. Actual rendered app snapshots cycle through weather, clock, music, and timer. Python, PySide6 and Windows APIs. One island, everything within reach."></p>
+<p align="center"><img src="assets/obsidian-gold/03-featured-project.svg?v=4" width="100%" alt="Dynamic Islands: Windows 11 desktop companion. Actual rendered app snapshots cycle through compact clock, weather, Bluetooth connected and disconnected notifications, music and a timer countdown. Python, PySide6 and Windows APIs. One island, everything within reach."></p>
 
 <div align="center">
 
 [**Download v1.0**](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/download/v1.0/Dynamic.Island-v1.0.exe) · [Source code ↗](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Case study ↗](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md) · [All demos](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase) · [Interactive portfolio demo ↗](https://kodaliroshan2006.github.io/KODALIROSHAN2006/)
 
-<sub>Rendered desktop composition with actual app UI and demo data. v1.0 is an unsigned test build; see [release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md) before installing.</sub>
+<sub>26-second automatic product showcase: compact clock, weather, Bluetooth connect/disconnect, music and timer. Rendered desktop composition with actual app UI and demo data. v1.0 is an unsigned test build; see [release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md) before installing.</sub>
 
 </div>
 
@@ -102,7 +122,7 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 <a id="github-activity"></a>
 
-<p align="center"><img src="assets/obsidian-gold/06-github-activity.svg?v=3" width="100%" alt="Obsidian Gold public contribution atlas showing current counts and streak from GitHub's public calendar, with animated proportionate daily pillars and monthly bars. Scheduled refresh, exact date shown on chart."></p>
+<p align="center"><img src="assets/obsidian-gold/06-github-activity.svg?v=4" width="100%" alt="Obsidian Gold public contribution atlas showing current counts and streak from GitHub's public calendar, with animated count-up metrics, proportional daily pillars, monthly bars, longest streak, most active day and top starred repository. Scheduled refresh, exact date shown on chart."></p>
 
 <div align="center">
 
