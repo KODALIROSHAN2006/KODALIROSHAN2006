@@ -1,9 +1,10 @@
-import {StrictMode,useEffect,useState,useRef,lazy,Suspense} from 'react';
+import {StrictMode,useEffect,useState,useRef,useCallback,lazy,Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
 import type {Day} from './Scene';
 import {skills,categories} from './skills';
 import {icons} from './icons';
-import {contributions} from './contributions';
+import snapshotData from '../../assets/obsidian-gold/contribution-snapshot.json';
+import {activityFeed,parseActivitySnapshot} from './activity';
 import './styles.css';
 const Scene=lazy(()=>import('./Scene'));
 const github='https://github.com/KODALIROSHAN2006';
@@ -14,7 +15,7 @@ const email='kodaliroshan06@gmail.com';
 const caseStudy=github+'/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md';
 const avatar=import.meta.env.BASE_URL+'avatar.jpg';
 const asset='https://raw.githubusercontent.com/KODALIROSHAN2006/Dynamic_Island/fd1bffb6990c8391d30c2dbf3904c81d5073c1db/docs/';
-const nav=[['Home','top','⌂'],['About','about','◇'],['Project','project','◈'],['Skills','skills','⌘'],['Journey','journey','↗'],['Experience','experience','◉'],['Contact','contact','✉']] as const;
+const nav=[['Home','top','⌂'],['About','about','◇'],['Project','project','◈'],['Skills','skills','⌘'],['Journey','journey','↗'],['Experience','experience','◉'],['Activity','activity','▦'],['Contact','contact','✉']] as const;
 const demo=[
  ['Music','music-falling-stars.gif','preview-now-playing.png','🎵','#f472b6','Playback, album artwork and lyrics when available.'],
  ['Bluetooth','Headset.png','preview-headset-connected.png','◉','#22d3ee','Device connection and battery status.'],
@@ -56,7 +57,41 @@ function Terminal({toggleTheme}:{toggleTheme:()=>void}){
 function Demo({motion}:{motion:boolean}){const laptop=useRef<HTMLDivElement>(null);useEffect(()=>{const update=()=>{if(!motion||!laptop.current)return;const b=laptop.current.getBoundingClientRect();const tilt=Math.max(-5,Math.min(5,(b.top+b.height/2-innerHeight/2)/95));laptop.current.style.setProperty('--rx',tilt+'deg')};addEventListener('scroll',update,{passive:true});update();return()=>removeEventListener('scroll',update)},[motion]);const [active,setActive]=useState(0);const item=demo[active];const [failed,setFailed]=useState(false);const [media,setMedia]=useState<{index:number;src:string;motion:boolean}|null>(null);useEffect(()=>{let live=true;setFailed(false);demoModules['./demoMedia/'+active+'.ts']?.().then(m=>{if(live)setMedia({index:active,src:motion?m.default.motion:m.default.still,motion})}).catch(()=>{if(live)setFailed(true)});return()=>{live=false}},[active,motion]);return <div className="product"><div className="laptop-wrap" ref={laptop}><div className="laptop"><div className="screen"><div className="desktop"><span>Windows 11</span><span>6:32 PM</span></div><div className="preview-stage" key={active}>{failed?<a className="preview-loading" href={asset+'images/current-v1.0/'+item[1]}>View original {item[0]} artwork ↗</a>:media&&media.index===active&&media.motion===motion?<img onError={()=>setFailed(true)} src={media.src} alt={item[0]+' — actual Dynamic Island app preview with simulated data'} loading="lazy"/>:<p role="status" className="preview-loading">Loading {item[0]}…</p>}</div><div className="taskbar"><span>▦</span><span>⌕</span><span>◉</span><span>▱</span></div></div></div><div className="laptop-base"/><p className="small-note">INTERACTIVE DEMO · SIMULATED DEVICE DATA · VERIFIED APP ARTWORK</p></div><div className="demo-controls" aria-label="Select application demo">{demo.map((d,i)=><button key={d[0]} aria-pressed={active===i} onClick={()=>setActive(i)} style={{'--tone':d[4]} as React.CSSProperties}><span aria-hidden="true">{d[3]}</span>{d[0]}</button>)}</div><div className="demo-description" aria-live="polite"><strong>{item[0]}</strong><span>{item[5]}</span></div></div>}
 function SkillGrid(){const [filter,setFilter]=useState<typeof categories[number]>('All');const [stage,setStage]=useState<'All'|'Demonstrated'|'Learning'>('All');const filtered=skills.filter(s=>(filter==='All'||filter===s[1])&&(stage==='All'||stage===s[2]));return <><div className="filters"><div aria-label="Technology categories">{categories.map(c=><button aria-pressed={filter===c} key={c} onClick={()=>setFilter(c)}>{c}</button>)}</div><div aria-label="Experience filters">{(['All','Demonstrated','Learning'] as const).map(c=><button aria-pressed={stage===c} key={c} onClick={()=>setStage(c)}>{c}</button>)}</div></div><p className="sr-only" role="status">{filtered.length} technologies shown</p><div className="skill-grid">{filtered.map(s=><article key={s[0]} className="skill" style={{'--tone':s[4]} as React.CSSProperties}><div className="skill-icon"><img src={'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icons[s[3]]??'')} alt="" width="36" height="36"/></div><strong>{s[0]}</strong><small>{s[2]}</small></article>)}</div>{filtered.length===0&&<p>No technology in this filter.</p>}</>}
 function Journey(){const [selected,setSelected]=useState(0);return <div className="journey-panel">{art('journey')}<div className="roadmap-controls">{roadmap.map((r,i)=><button key={r[0]} style={{'--tone':r[2]} as React.CSSProperties} aria-pressed={selected===i} onClick={()=>setSelected(i)}><span>{String(i+1).padStart(2,'0')}</span>{r[0]}<small>{r[1]}</small></button>)}</div><div className="journey-detail" role="status" style={{'--tone':roadmap[selected][2]} as React.CSSProperties}><p className="eyebrow">{roadmap[selected][1]}</p><h3>{roadmap[selected][0]}</h3><p>{roadmap[selected][3]}</p></div></div>}
-function City(){const [selected,setSelected]=useState<Day>(contributions[contributions.length-1]);const [reset,setReset]=useState(0);const total=contributions.reduce((sum,d)=>sum+d.count,0);return <div className="city"><div className="city-head"><div><span className="city-number">{total}</span><p>public contributions · 2026 snapshot</p></div><button type="button" className="secondary" onClick={()=>setReset(r=>r+1)}>Reset view</button></div><div className="city-stage">{art('city',{days:contributions,onDay:setSelected,reset})}<div className="city-tooltip" aria-hidden="true">{selected.date} · {selected.count} contributions</div></div><p className="small-note">Drag to rotate · hover a building to inspect a day · contribution data through Dec 22, 2026.</p><div className="city-controls"><label htmlFor="activity-date">Inspect a date</label><input id="activity-date" type="range" min="0" max={contributions.length-1} value={contributions.findIndex(d=>d.date===selected.date)} onChange={e=>setSelected(contributions[Number(e.target.value)])}/><output>{selected.date}: {selected.count} contributions</output></div><a className="text-link" href={github+'?tab=overview'}>View native GitHub activity ↗</a></div>}
+function City(){
+ const [snapshot,setSnapshot]=useState(()=>parseActivitySnapshot(snapshotData));
+ const [selectedDate,setSelectedDate]=useState<string|null>(null);
+ const [reset,setReset]=useState(0);
+ const [status,setStatus]=useState<'checking'|'current'|'fallback'>('checking');
+ const [checkedAt,setCheckedAt]=useState<string|null>(null);
+ const request=useRef<AbortController|null>(null);
+ const refresh=useCallback(async()=>{
+  request.current?.abort();
+  const controller=new AbortController();request.current=controller;setStatus('checking');
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch(activityFeed,{cache:'no-store',signal:controller.signal});
+   if(!response.ok)throw new Error('Contribution feed unavailable');
+   const incoming=parseActivitySnapshot(await response.json());
+   if(request.current!==controller)return;
+   setSnapshot(previous=>incoming.through<previous.through?previous:(JSON.stringify(incoming)===JSON.stringify(previous)?previous:incoming));
+   setCheckedAt(new Date().toISOString());setStatus('current');
+  }catch{
+   if(request.current===controller)setStatus('fallback');
+  }finally{clearTimeout(timeout)}
+ },[]);
+ useEffect(()=>{
+  void refresh();const interval=window.setInterval(()=>void refresh(),5*60*1000);
+  return()=>{window.clearInterval(interval);const controller=request.current;request.current=null;controller?.abort()};
+ },[refresh]);
+ const {days,through,total}=snapshot;
+ const selected=days.find(d=>d.date===selectedDate)??days[days.length-1];
+ return <div className="city">
+  <div className="city-head"><div><span className="city-number">{total}</span><p>public contributions · data through {through}</p></div><div className="actions"><button type="button" className="secondary" onClick={()=>setReset(r=>r+1)}>Reset view</button><button type="button" className="secondary" disabled={status==='checking'} onClick={()=>void refresh()}>{status==='checking'?'Checking…':'Refresh data'}</button></div></div>
+  <div className="city-stage">{art('city',{days,onDay:d=>setSelectedDate(d.date),reset})}<div className="city-tooltip" aria-hidden="true">{selected.date} · {selected.count} contributions</div></div>
+  <p className="small-note" role="status">{status==='fallback'?'Showing the last verified snapshot; refresh unavailable.':status==='checking'?'Checking the public contribution feed…':'Synced with the public README data feed.'}{checkedAt&&<> Last successful check: <time dateTime={checkedAt}>{new Date(checkedAt).toLocaleString()}</time>.</>}</p>
+  <p className="small-note">Drag to rotate · hover a building to inspect a day · GitHub and image caching may delay updates.</p><div className="city-controls"><label htmlFor="activity-date">Inspect a date</label><input id="activity-date" type="range" min="0" max={days.length-1} value={days.findIndex(d=>d.date===selected.date)} onChange={e=>setSelectedDate(days[Number(e.target.value)].date)}/><output>{selected.date}: {selected.count} contributions</output></div><a className="text-link" href={github+'?tab=overview'}>View native GitHub activity ↗</a> · <a className="text-link" href={activityFeed}>Public data ↗</a></div>
+}
+
 function App(){
 const [theme,setTheme]=useState<'dark'|'light'>(()=>{try{return localStorage.getItem('roshan-theme')==='light'?'light':'dark'}catch{return 'dark'}});
 const [motion,setMotion]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches);const [active,setActive]=useState('top');const [progress,setProgress]=useState(0);const [copied,setCopied]=useState(false);const toggleTheme=()=>setTheme(t=>t==='dark'?'light':'dark');

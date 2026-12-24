@@ -4,6 +4,10 @@
 
 <div align="center">
 
+**Kodali Roshan** · AI/ML Engineering Student · Python & Web Developer
+
+**Featured project:** [Dynamic Islands for Windows](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Try the interactive showcase ↗](https://kodaliroshan2006.github.io/KODALIROSHAN2006/#project)
+
 [Portfolio ↗](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [About](#user-content-about-me) · [Work](#user-content-dynamic-island-for-windows) · [Toolkit](#user-content-technical-toolkit) · [Leadership](#user-content-leadership) · [Activity](#user-content-github-activity) · [Contact](#user-content-contact)
 
 </div>
@@ -126,9 +130,9 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 <div align="center">
 
-[**View current GitHub activity ↗**](https://github.com/KODALIROSHAN2006?tab=overview#js-contribution-activity-description) · [Public contribution data](assets/obsidian-gold/contribution-snapshot.json)
+[**Explore the interactive 3D contribution city ↗**](https://kodaliroshan2006.github.io/KODALIROSHAN2006/#activity) · [View current GitHub activity ↗](https://github.com/KODALIROSHAN2006?tab=overview#js-contribution-activity-description) · [Public contribution data](assets/obsidian-gold/contribution-snapshot.json)
 
-<sub>The custom atlas refreshes on an hourly GitHub Actions schedule when public data changes. GitHub’s native contribution graph below the README is the live source of truth; image caching and scheduled runs can delay updates.</sub>
+<sub>The custom atlas and interactive portfolio city use the same public contribution snapshot. The workflow is scheduled hourly; the city checks the feed every five minutes while open. GitHub’s native contribution graph is the source of truth; scheduled runs and caches can delay updates.</sub>
 
 </div>
 
