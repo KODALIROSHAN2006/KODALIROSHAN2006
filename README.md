@@ -1,6 +1,6 @@
 <a id="start"></a>
 
-<p align="center"><img src="assets/obsidian-gold/01-developer.svg?v=2" width="100%" alt="Kodali Roshan — AI/ML engineering student and web developer at Mohan Babu University. Open to internships. Building intelligent digital experiences."></p>
+<p align="center"><img src="assets/obsidian-gold/01-developer.svg?v=3" width="100%" alt="Kodali Roshan — AI/ML engineering student and web developer at Mohan Babu University. Open to internships. Building intelligent digital experiences."></p>
 
 <div align="center">
 
@@ -10,15 +10,15 @@
 
 <a id="about-me"></a>
 
-<p align="center"><img src="assets/obsidian-gold/02-about.svg?v=2" width="100%" alt="About me: B.Tech CSE (AI & ML) at Mohan Babu University. I build useful digital products and learn intelligent systems while developing modern web skills. Interests: AI and machine learning, web development."></p>
+<p align="center"><img src="assets/obsidian-gold/02-about.svg?v=3" width="100%" alt="About me: B.Tech CSE (AI & ML) at Mohan Babu University. I build useful digital products and learn intelligent systems while developing modern web skills. Interests: AI and machine learning, web development."></p>
 
 <a id="dynamic-island-for-windows"></a>
 
-<p align="center"><img src="assets/obsidian-gold/03-featured-project.svg" width="100%" alt="Dynamic Islands: Windows 11 desktop companion. Actual rendered app snapshots cycle through weather, clock, music, and timer. Python, PySide6 and Windows APIs. One island, everything within reach."></p>
+<p align="center"><img src="assets/obsidian-gold/03-featured-project.svg?v=3" width="100%" alt="Dynamic Islands: Windows 11 desktop companion. Actual rendered app snapshots cycle through weather, clock, music, and timer. Python, PySide6 and Windows APIs. One island, everything within reach."></p>
 
 <div align="center">
 
-[**Download v1.0**](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/download/v1.0/Dynamic.Island-v1.0.exe) · [Source code ↗](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Case study ↗](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md) · [All demos](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase)
+[**Download v1.0**](https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/download/v1.0/Dynamic.Island-v1.0.exe) · [Source code ↗](https://github.com/KODALIROSHAN2006/Dynamic_Island) · [Case study ↗](https://github.com/KODALIROSHAN2006/KODALIROSHAN2006/blob/main/docs/case-studies/dynamic-island.md) · [All demos](https://github.com/KODALIROSHAN2006/Dynamic_Island#feature-showcase) · [Interactive portfolio demo ↗](https://kodaliroshan2006.github.io/KODALIROSHAN2006/)
 
 <sub>Rendered desktop composition with actual app UI and demo data. v1.0 is an unsigned test build; see [release readiness](https://github.com/KODALIROSHAN2006/Dynamic_Island/blob/main/docs/RELEASE-READINESS.md) before installing.</sub>
 
@@ -94,27 +94,27 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 <a id="technical-toolkit"></a>
 
-<p align="center"><img src="assets/obsidian-gold/04-toolkit.svg" width="100%" alt="Technical toolkit and areas of learning: Python, PyTorch, machine learning, deep learning, NLP and LLMs; HTML5, CSS3, JavaScript, TypeScript, React, Three.js; FastAPI, Node.js, REST APIs; SQL, PostgreSQL; Git, GitHub, Docker, Vite and Figma."></p>
+<p align="center"><img src="assets/obsidian-gold/04-toolkit.svg?v=3" width="100%" alt="Technical toolkit and areas of learning: Python, PyTorch, machine learning, deep learning, NLP and LLMs; HTML5, CSS3, JavaScript, TypeScript, React, Three.js; FastAPI, Node.js, REST APIs; SQL, PostgreSQL; Git, GitHub, Docker, Vite and Figma."></p>
 
 <a id="leadership"></a>
 
-<p align="center"><img src="assets/obsidian-gold/05-leadership.svg" width="100%" alt="Leadership and experience: CII Yi YUVA Road Safety Chairperson, November 2026 to present; Coding Club core team, September 2026 to present; ISTE former coordinator, January to August 2026."></p>
+<p align="center"><img src="assets/obsidian-gold/05-leadership.svg?v=3" width="100%" alt="Leadership and experience: CII Yi YUVA Road Safety Chairperson, November 2026 to present; Coding Club core team, September 2026 to present; ISTE former coordinator, January to August 2026."></p>
 
 <a id="github-activity"></a>
 
-<p align="center"><img src="assets/obsidian-gold/06-github-activity.svg" width="100%" alt="Obsidian Gold contribution atlas. Dated public contribution snapshot, December 23, 2026: 124 contributions, six public repositories, ten active days, four-day current streak at the time of the snapshot and 115 December contributions. Gold city is an illustrative design."></p>
+<p align="center"><img src="assets/obsidian-gold/06-github-activity.svg?v=3" width="100%" alt="Obsidian Gold public contribution atlas showing current counts and streak from GitHub's public calendar, with animated proportionate daily pillars and monthly bars. Scheduled refresh, exact date shown on chart."></p>
 
 <div align="center">
 
-[**View current GitHub activity ↗**](https://github.com/KODALIROSHAN2006?tab=overview#js-contribution-activity-description) · [Daily snapshot data](assets/obsidian-gold/contribution-snapshot.json)
+[**View current GitHub activity ↗**](https://github.com/KODALIROSHAN2006?tab=overview#js-contribution-activity-description) · [Public contribution data](assets/obsidian-gold/contribution-snapshot.json)
 
-<sub>The illustrated contribution atlas is a dated public snapshot; GitHub’s native contributions graph below the README updates independently.</sub>
+<sub>The custom atlas refreshes on a six-hour GitHub Actions schedule when public data changes. GitHub’s native contribution graph below the README is the live source of truth; image caching and scheduled runs can delay updates.</sub>
 
 </div>
 
 <a id="contact"></a>
 
-<p align="center"><img src="assets/obsidian-gold/07-contact.svg" width="100%" alt="Let's connect. Portfolio, LinkedIn, email, GitHub. Veni. Vidi. Vici."></p>
+<p align="center"><img src="assets/obsidian-gold/07-contact.svg?v=3" width="100%" alt="Let's connect. Portfolio, LinkedIn, email, GitHub. Veni. Vidi. Vici."></p>
 
 <div align="center">
 
@@ -122,4 +122,4 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 </div>
 
-<!-- Obsidian Gold: seven independently animated SVG panels, with a reduced-motion static fallback. No JavaScript in the README. -->
+<!-- Obsidian Gold: seven independently animated SVG panels, native vector toolkit, and scheduled public contribution atlas. Reduced-motion fallback. No executable JavaScript in the README. -->

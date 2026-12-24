@@ -1,0 +1,38 @@
+name: Refresh Obsidian Gold activity
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-obsidian-activity.yml'
+      - 'scripts/refresh_obsidian_activity.py'
+      - 'assets/obsidian-gold/atlas-rock.jpg'
+permissions:
+  contents: write
+concurrency:
+  group: obsidian-activity-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Fetch and generate verified public contribution chart
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh_obsidian_activity.py
+      - name: Publish only changed data and chart
+        shell: bash
+        run: |
+          git add assets/obsidian-gold/06-github-activity.svg assets/obsidian-gold/contribution-snapshot.json
+          if git diff --cached --quiet; then
+            echo 'Nothing changed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(profile): refresh public activity data'
+          git push origin HEAD:main
