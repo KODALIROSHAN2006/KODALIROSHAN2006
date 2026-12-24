@@ -27,3 +27,7 @@ Production base path: `/KODALIROSHAN2006/`. GitHub Pages deploys the built artif
 - No analytics, API keys, external fonts, or paid APIs are required.
 
 The v1.0 Windows executable and release remain unchanged.
+
+## Editorial portfolio
+
+The public root uses a personalized editorial layout adapted from ECHO by Jishnu Mondal (see editorial/SOURCE-NOTICE.txt). The original React engineering studio remains available at /KODALIROSHAN2006/studio.html. The Pages build copies the editorial source to the deployed root after Vite builds the original studio, and copies the same verified calendar snapshot used by the profile into the fallback file. The editorial page requests the canonical public feed on opening and every five minutes and offers manual refresh. This data is periodically refreshed, not a real-time stream. Feature-selector artwork is from the existing verified demo; device data is simulated. The carousel has a non-WebGL fallback, and the project showcase has keyboard-accessible feature controls.
