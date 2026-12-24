@@ -82,15 +82,10 @@ def svg(days, repos, texture, top_repo=None):
  def poly(ps,fill,stroke='',extra=''):
   return '<polygon points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in ps)+f'" fill="{fill}" '+(f'stroke="{stroke}" stroke-width=".5" ' if stroke else '')+extra+'/>'
  def count(x,y,value,size):
-  # The final value is present and accessible; transient numbers are presentation only.
-  result=t(x,y,value,size,'#f5dba1',700,'class="count-final"')
-  steps=[round(value*.28),round(value*.6),round(value*.84)]
-  for i,n in enumerate(steps):
-   result+=t(x,y,n,size,'#f5dba1',700,f'class="count-step step{i}" aria-hidden="true"')
-  return result
+  return t(x,y,value,size,'#f5dba1',700)
  out=['<svg xmlns="http://www.w3.org/2000/svg" width="1003" height="360" viewBox="0 0 1003 360" role="img">',f'<title>Public GitHub contribution atlas. Through {last}: {total} contributions, {active} active days, {streak}-day current streak. Daily pillar height represents real activity.</title>',
  '''<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6deb0"/><stop offset=".44" stop-color="#b68432"/><stop offset="1" stop-color="#6c4a24"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#322516"/><stop offset=".55" stop-color="#aa7939"/><stop offset="1" stop-color="#e8bc73"/></linearGradient><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#21211f"/><stop offset="1" stop-color="#0a0a09"/></linearGradient><clipPath id="p"><rect x="24" y="26" width="956" height="271" rx="17"/></clipPath></defs>
-<style>@keyframes rise{0%{transform:scaleY(.08);opacity:.3}28%,83%{transform:scaleY(1);opacity:1}100%{opacity:.8}}.pillar,.bar{transform-box:fill-box;transform-origin:bottom;animation:rise 6s ease-in-out infinite}@keyframes shimmer{0%,100%{opacity:.28}50%{opacity:.8}}.shine{animation:shimmer 4s ease-in-out infinite}.count-step{opacity:0}.count-final{animation:countFinal 14s linear infinite}.step0{animation:c0 14s linear infinite}.step1{animation:c1 14s linear infinite}.step2{animation:c2 14s linear infinite}@keyframes c0{0%,2%{opacity:1}2.01%,100%{opacity:0}}@keyframes c1{0%,2%{opacity:0}2.01%,4%{opacity:1}4.01%,100%{opacity:0}}@keyframes c2{0%,4%{opacity:0}4.01%,6%{opacity:1}6.01%,100%{opacity:0}}@keyframes countFinal{0%,6%{opacity:0}6.01%,100%{opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}.count-step{opacity:0}.count-final{opacity:1}}</style><rect width="1003" height="360" fill="#111110"/>''',
+<style>@keyframes shimmer{0%,100%{opacity:.72}50%{opacity:1}}.shine,.pillar,.bar{opacity:.9}@media(prefers-reduced-motion:no-preference){.shine,.pillar,.bar{animation:shimmer 5.8s ease-in-out infinite}}</style><rect width="1003" height="360" fill="#111110"/>''',
  f'<defs><symbol id="rockTexture" viewBox="0 0 780 344" preserveAspectRatio="xMidYMid slice"><image href="{tex}" width="780" height="344" preserveAspectRatio="xMidYMid slice"/></symbol><pattern id="plinthStone" patternUnits="userSpaceOnUse" width="235" height="104"><use href="#rockTexture" width="235" height="104"/><rect width="235" height="104" fill="#0a0a09" opacity=".38"/></pattern></defs><use href="#rockTexture" x="0" y="0" width="1003" height="306" opacity=".72"/>',
  '<path d="M29 0H307L290 22H10Z" fill="url(#gold)" stroke="#b38a51"/><path d="M50 0H307L290 22H29Z" fill="#151412" opacity=".72"/>',
  t(47,15,'06 / GITHUB ACTIVITY',15,'#f6e4bd',700,'letter-spacing="2"'),
@@ -131,7 +126,7 @@ def svg(days, repos, texture, top_repo=None):
   out.append(f'<rect class="bar" style="animation-delay:{j*.09:.2f}s" x="{x:.2f}" y="{220-h:.2f}" width="12" height="{h:.2f}" rx="1.5" fill="'+('url(#gold)' if n else '#3d3e39')+'"/>')
   if n:out.append(t(x+6,217-h,n,10,'#ead8b6',500,'text-anchor="middle"'))
   out.append(t(x+6,234,date.fromisoformat(m+'-01').strftime('%b')[0],10,'#cbbb9e',400,'text-anchor="middle"'))
- out += [t(47,280,'Daily pillar heights follow verified public contribution counts',11,'#ddc9a7'),t(650,254,'Rolling public calendar · scheduled refresh',11),t(650,277,'View current activity and exact counts ↗',12,'#efd49b',700),
+ out += [t(47,280,'Daily pillar heights follow verified public contribution counts',11,'#ddc9a7'),t(650,254,'Rolling public calendar · scheduled refresh',11),t(650,277,'Actual activity · hourly refresh scheduled',12,'#efd49b',700),
  '<rect x="24" y="304" width="956" height="49" rx="10" fill="#151412" stroke="#89673b" stroke-width=".8"/>',
  '<path d="M340 313V345M660 313V345" stroke="#765934" opacity=".75"/>',
  t(47,321,'LONGEST STREAK',10,'#c5a778',700,'letter-spacing="1"'),
