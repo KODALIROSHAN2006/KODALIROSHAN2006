@@ -16,12 +16,6 @@ export function mountIslandDemo(host,item,{compact=false}={}){
  const img=document.createElement('img');img.className='island-original';img.alt=item.title+' — original v1.0 app popup';img.src=!reduced&&gif?gifBase+gif:originalAsset(item.title);img.decoding='async';img.draggable=false;stage.append(img);host.append(stage);
  let cycle=null,connected=true;
  if(!reduced&&!gif){img.classList.add('island-popup-motion');if(item.title==='Bluetooth'){cycle=setInterval(()=>{if(document.hidden||!host.isConnected)return;connected=!connected;img.src=connected?originalAsset(item.title):base+'bluetooth-disconnected.webp';},5800);}}
- if(!compact){
-  const links=document.createElement('div');links.className='island-actions';
-  const full=document.createElement('a');full.className='island-source-link';full.href=img.src;full.target='_blank';full.rel='noopener';full.textContent='View full-size screenshot ↗';links.append(full);
-  const extra={Bluetooth:['bluetooth-disconnected','Disconnected screenshot'],'AI Assistant':['ai-providers','AI providers screenshot']}[item.title];
-  if(extra){const a=document.createElement('a');a.className='island-source-link';a.href=base+extra[0]+'.webp';a.target='_blank';a.rel='noopener';a.textContent=extra[1]+' ↗';links.append(a);}
-  host.append(links);
- }
+ // Keep the original popup preview only; no extra screenshot links.
  return ()=>{clearInterval(cycle);host.replaceChildren();};
 }
