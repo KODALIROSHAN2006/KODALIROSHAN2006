@@ -307,7 +307,7 @@
   </style>
 <style>
 .hero-portrait-mask img{filter:grayscale(1) contrast(1.12) brightness(.84); object-fit:contain;  mask-image:linear-gradient(to bottom,black 0%,black 90%,transparent 100%)}
-#sem-bg-img img,#sem-media-img,#sem-media-blur{filter:grayscale(1)}#sem-media-blur{filter:grayscale(1) blur(18px)}
+#sem-bg-img img{filter:grayscale(1)}#sem-media-img{filter:none}#sem-media-blur{filter:blur(18px)}
 #hero-title{font-size:clamp(4rem,9.5vw,9.5rem)}.fallback-slider{height:100%;display:flex;align-items:center;gap:16px;padding:28px;overflow-x:auto;scroll-snap-type:x mandatory}.fallback-card{flex:0 0 min(74%,420px);background:#fff;padding:12px;border-radius:18px;scroll-snap-align:center;text-align:left;box-shadow:0 12px 24px #0002}.fallback-card img{width:100%;border-radius:10px;display:block}.fallback-card strong{display:block;padding:12px}
 .activity-grid{display:grid;grid-template-columns:repeat(53,minmax(5px,1fr));grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;margin:22px 0;overflow:auto}.activity-grid button{width:100%;min-width:5px;aspect-ratio:1;border-radius:2px;border:1px solid #ddd}.activity-grid button:focus-visible{outline:2px solid #000}.activity-grid button.selected{outline:2px solid #666}
 @media(max-width:767px){#hero-title{font-size:12vw}#flex-carousel-container{height:420px!important}.fallback-slider{padding:12px}.activity-grid{grid-template-columns:repeat(53,10px);grid-template-rows:repeat(7,10px)}#sem-media-content{padding:16px!important}#sem-media-content p{font-size:11px!important}#about{min-height:auto!important}#about>div{position:relative!important;height:auto!important;min-height:700px}#sem-media-container{width:94%!important;height:555px!important}#sem-media-content{opacity:1!important}#sem-title-first,#sem-title-rest,#sem-media-blur{display:none!important}#sem-media-content .flex-1{min-height:65px!important}#experience{height:auto!important}#exp-sticky-viewport{position:relative!important;height:auto!important;overflow:visible!important}#exp-horizontal-stage{flex-direction:column!important;width:100%!important;transform:none!important}#exp-horizontal-stage>.exp-panel{width:100%!important;min-height:420px;padding:45px 24px}#exp-sticky-viewport>footer{display:none}}
@@ -450,6 +450,7 @@
 #home .hero-project-action .hero-cta{white-space:normal;text-align:center;padding:10px 14px}
 }
 @media(prefers-reduced-motion:reduce){#home .hero-portfolio-word{transform:scaleY(1.62)!important;transition:none!important}}
+@media(max-width:767px),(prefers-reduced-motion:reduce){#sem-media-img{object-fit:contain!important}}
 </style><link rel="stylesheet" href="./island-simulator.css">
 </head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
@@ -795,15 +796,15 @@
               <!-- Crisp Base Image (GPU accelerated) -->
               <img
                 id="sem-media-img"
-                src="assets/echo-about-media.webp"
-                alt="ECHO floating light artwork"
+                src="assets/about-veni-gold.svg"
+                alt="Veni. Vidi. Vici. in golden gothic lettering above a blindfolded classical bust"
                 class="w-full h-full object-cover rounded-xl transition-none"
-                style="transform: scale(1.02) translateZ(0); transform-origin: center; backface-visibility: hidden;"
+                style="transform: translateZ(0); transform-origin: center; backface-visibility: hidden;"
               />
               <!-- Pre-blurred Layer for 120 FPS GPU-accelerated Unblur (fades out opacity smoothly on scroll) -->
               <img
                 id="sem-media-blur"
-                src="assets/echo-about-media.webp"
+                src="assets/about-veni-gold.svg"
                 alt=""
                 aria-hidden="true"
                 class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"

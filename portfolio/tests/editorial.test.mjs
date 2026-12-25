@@ -9,7 +9,7 @@ test('editorial root preserves entry points and confirmed social links',()=>{
  assert.doesNotMatch(page,/https?:\/\/(?:x|twitter)\.com\//);
  assert.doesNotMatch(page,/Adapted from/);assert.match(readFileSync("editorial/SOURCE-NOTICE.txt","utf8"),/Jishnu Mondal/);
  assert.doesNotMatch(page,/id="activity"|href="#activity"|hackathon/i);
- assert.match(page,/echo-about-background\.webp/);assert.match(page,/echo-about-media\.webp/);
+ assert.match(page,/echo-about-background\.webp/);assert.match(page,/about-veni-gold\.svg/);
 });
 test('nine features refer only to the sole project and existing image files',()=>{
  assert.equal(items.length,9);
@@ -53,3 +53,5 @@ test('shared nine-feature simulator, single project numbering and independently 
 test('desktop preview removed and popup showcase labels kept clean',()=>{assert.doesNotMatch(page,/readme-laptop-crop|DESKTOP PREVIEW|03-featured-project\.svg/);assert.match(page,/POPUP SHOWCASE/);assert.match(page,/aria-label="View Popup"/);});
 
 test("hero uses a locally hosted Barlow Condensed Medium display font and one project action",()=>{assert.match(page,/barlow-condensed-medium\.ttf/);assert.match(page,/class="hero-spacer/);assert.match(page,/<span class="hero-portfolio-word">ROSHAN<\/span>/);assert.doesNotMatch(page,/<div class="hero-identity/);assert.doesNotMatch(page,/CURRENT FOCUS/);assert.ok(existsSync("editorial/assets/fonts/barlow-condensed-medium.ttf"));});
+
+ test("approved gold artwork replaces only the expanding About Me media",()=>{assert.match(page,/id="sem-media-img"\s+src="assets\/about-veni-gold\.svg"/);assert.match(page,/src="assets\/echo-about-background\.webp"/);assert.match(page,/#sem-bg-img img\{filter:grayscale\(1\)\}#sem-media-img\{filter:none\}/);assert.ok(existsSync("editorial/assets/about-veni-gold.svg"));});

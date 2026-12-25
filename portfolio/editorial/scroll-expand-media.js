@@ -16,7 +16,7 @@ export function initScrollExpandMedia() {
   const scrollPrompt = document.getElementById('sem-scroll-prompt');
   const mediaContent = document.getElementById('sem-media-content');
 
-  const ASPECT_RATIO = 1024 / 546; // ≈ 1.875457875
+  const ASPECT_RATIO = 1200 / 675; // 16:9 approved artwork
 
   let isMobile = window.innerWidth < 768;
   window.addEventListener('resize', () => {
@@ -31,7 +31,7 @@ export function initScrollExpandMedia() {
     const startW = isMobile ? 280 : 300;
     const startH = isMobile ? 360 : 400;
 
-    // Fully expanded size matching the image aspect ratio (1024 / 546)
+    // Fully expanded size matching the image aspect ratio (1200 / 675)
     const maxWByViewport = window.innerWidth * 0.94;
     const maxWByHeight = (window.innerHeight * 0.86) * ASPECT_RATIO;
     const endW = Math.min(maxWByViewport, maxWByHeight);
