@@ -835,7 +835,7 @@
       <!-- Background Ambient with dynamic opacity: 1 - scrollProgress (Previous Starry Night Castle Background) -->
       <div id="sem-bg-img" class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out" style="will-change: opacity; transform: translateZ(0);">
         <img
-          src="assets/about-moon-background.webp" loading="lazy" decoding="async"
+          src="assets/about-moon-background.webp" loading="eager" fetchpriority="low" decoding="async"
           alt="Monochrome moonlit mountains, pagodas and a silhouetted tree"
           class="w-full h-full object-cover object-center"
         />
@@ -857,7 +857,7 @@
               <!-- Crisp Base Image (GPU accelerated) -->
               <img
                 id="sem-media-img"
-                src="assets/about-veni-gold.svg" loading="lazy" decoding="async"
+                src="assets/about-veni-gold.svg" loading="eager" fetchpriority="low" decoding="async"
                 alt="Veni. Vidi. Vici. in golden gothic lettering above a blindfolded classical bust"
                 class="w-full h-full object-cover rounded-xl transition-none"
                 style="transform: translateZ(0); transform-origin: center; backface-visibility: hidden;"
@@ -865,7 +865,7 @@
               <!-- Pre-blurred Layer for 120 FPS GPU-accelerated Unblur (fades out opacity smoothly on scroll) -->
               <img
                 id="sem-media-blur"
-                src="assets/about-veni-gold.svg" loading="lazy" decoding="async"
+                src="assets/about-veni-gold.svg" loading="eager" fetchpriority="low" decoding="async"
                 alt=""
                 aria-hidden="true"
                 class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"
@@ -3124,6 +3124,7 @@ void main() {
     t.addEventListener(`pointerdown`, Ve),
     t.addEventListener(`keydown`, He),
     t.addEventListener(`keyup`, Ue));
+  const aboutContent = t.closest('#sem-media-content');
   let We = !0,
     Ge = new IntersectionObserver(
       (e) => {
@@ -3163,6 +3164,13 @@ void main() {
     Ye = 0;
     if (c || !We || document.hidden) return;
     Ye = requestAnimationFrame(Qe);
+    // During the About card's expansion, its contact button is fully hidden.
+    // Don't rasterize its 3D canvas until it can actually be seen.
+    if (aboutContent && aboutContent.style.opacity !== '' && Number(aboutContent.style.opacity) < 0.01) {
+      qe = e;
+      lastDraw = -Infinity;
+      return;
+    }
     let t = (e - qe) / 1e3;
     ((qe = e), t > 0.1 && (t = 0.1), (Xe += (t - Xe) * 0.05), Fe(), (Je += t));
     let n = 0;
