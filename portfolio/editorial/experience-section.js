@@ -29,6 +29,7 @@ export async function initExperienceSection() {
   let currentProgress = 0;
   let targetProgress = 0;
   let isTicking = false;
+  let firstScroll = true;
 
   // Compute maximum horizontal travel based on canvas geometry
   function getDimensions() {
@@ -85,13 +86,8 @@ export async function initExperienceSection() {
 
     // 5. Update HUD Phase Title
     if (hudPhase) {
-      if (currentProgress < 0.30) {
-        hudPhase.textContent = "ORIGIN & FOUNDATIONS";
-      } else if (currentProgress < 0.65) {
-        hudPhase.textContent = "EDUCATION";
-      } else {
-        hudPhase.textContent = "LEADERSHIP";
-      }
+      const phase = currentProgress < 0.30 ? "ORIGIN & FOUNDATIONS" : currentProgress < 0.65 ? "EDUCATION" : "LEADERSHIP";
+      if (hudPhase.textContent !== phase) hudPhase.textContent = phase;
     }
 
     // 6. Highlight active bottom jump button
@@ -123,8 +119,12 @@ export async function initExperienceSection() {
 
     // Normalized progress within the section's vertical travel track
     const rawProgress = scrolled / totalDist;
-    targetProgress = Math.min(Math.max(rawProgress, 0), 1);
-    targetTranslateX = -targetProgress * maxTranslate;
+    const nextProgress = Math.min(Math.max(rawProgress, 0), 1);
+    const nextTranslateX = -nextProgress * maxTranslate;
+    if (!firstScroll && nextProgress === targetProgress && nextTranslateX === targetTranslateX) return;
+    firstScroll = false;
+    targetProgress = nextProgress;
+    targetTranslateX = nextTranslateX;
 
     if (!isTicking) {
       isTicking = true;
