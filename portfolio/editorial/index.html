@@ -1085,7 +1085,7 @@
       <article><span>THE APPROACH</span><h3>One compact space.</h3><p>A small overlay shows key details and controls. Your current app stays open.</p></article>
       <article><span>THE RESULT</span><h3>Practical interactions.</h3><p>Check weather, timers, music, Bluetooth, charging and privacy in one place. AI is optional.</p></article>
     </div>
-    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">POPUP SHOWCASE</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to see its original popup.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Original v1.0 app captures · Sample data · Original GIFs and popup entrance animations.</figcaption><img id="feature-image" src="assets/app-captures/weather.webp" alt="" hidden></figure></div>
+    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">POPUP SHOWCASE</p><h3 id="feature-title">Music</h3><p id="feature-description" aria-live="polite">Choose a feature to see its original popup.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Original v1.0 app captures · Sample data · Original GIFs and popup entrance animations.</figcaption><img id="feature-image" src="assets/app-captures/music.webp" alt="" hidden></figure></div>
   </section>
   <!-- END: Featured Project Section -->
 
@@ -1601,7 +1601,7 @@
   </script>
   <script type="module" src="./scroll-expand-media.js?v=1e2848ea"></script>
   <script type="module" src="./experience-section.js?v=43e2bb90"></script>
-<script type="module" src="./feature-demo.js"></script><script>
+<script type="module" src="./feature-demo.js?v=sequence2"></script><script>
 (function(){
  const header=document.querySelector('header[data-purpose="site-navigation"]');
  if(!header)return;
@@ -1612,7 +1612,7 @@
 })();
 </script><script type="module">
 import {items} from './island-items.js';
-import {originalAsset} from './island-simulator.js';
+import {originalAsset} from './island-simulator.js?v=popup2';
 const rail=document.querySelector('#mobile-experience-rail');if(rail)for(const item of items){const b=document.createElement('button');b.type='button';const img=document.createElement('img');img.src=originalAsset(item.title);img.className="wheel-original-media";img.alt=item.alt;img.loading='lazy';const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent='Tap to inspect';b.append(img,title,desc);b.addEventListener('click',()=>window.openProjectModal(item));rail.append(b);}
 if(typeof toggleService==='function'){toggleService(0,true);toggleService(1,false);}
 </script><script id="monochrome-interactions">
