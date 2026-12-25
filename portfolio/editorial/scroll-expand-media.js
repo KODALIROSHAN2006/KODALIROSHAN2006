@@ -25,8 +25,23 @@ export function initScrollExpandMedia() {
   }, { passive: true });
 
   let rafScheduled = false;
+  let inRange = true;
+  let lastFrameKey = '';
+  // Reuse normalized style values to avoid needless layout and paint invalidation.
+  const previousStyles = new WeakMap();
+  function setStyle(el, key, value) {
+    let cache = previousStyles.get(el);
+    if (!cache) previousStyles.set(el, cache = {});
+    if (cache[key] === value) return;
+    cache[key] = value;
+    el.style[key] = value;
+  }
+  if (mediaContainer) mediaContainer.style.contain = 'layout';
 
   function applyFrame(progress) {
+    const frameKey = `${progress.toFixed(5)}:${window.innerWidth}:${window.innerHeight}:${isMobile}`;
+    if (frameKey === lastFrameKey) return;
+    lastFrameKey = frameKey;
     // Initial closed shape: exact 300px x 400px as before
     const startW = isMobile ? 280 : 300;
     const startH = isMobile ? 360 : 400;
@@ -44,65 +59,65 @@ export function initScrollExpandMedia() {
     // Hardware accelerated unblur: smoothly fades out the pre-blurred layer
     if (mediaBlur) {
       if (progress < 0.45) {
-        mediaBlur.style.visibility = 'visible';
-        mediaBlur.style.opacity = Math.max(0, 1 - progress * 2.3).toFixed(3);
+        setStyle(mediaBlur, 'visibility', 'visible');
+        setStyle(mediaBlur, 'opacity', Math.max(0, 1 - progress * 2.3).toFixed(3));
       } else {
-        mediaBlur.style.opacity = '0';
-        mediaBlur.style.visibility = 'hidden';
+        setStyle(mediaBlur, 'opacity', '0');
+        setStyle(mediaBlur, 'visibility', 'hidden');
       }
     }
 
     // Media container sizing: direct 1:1 hardware composited size update
     if (mediaContainer) {
-      mediaContainer.style.width = `${currentW.toFixed(1)}px`;
-      mediaContainer.style.height = `${currentH.toFixed(1)}px`;
+      setStyle(mediaContainer, 'width', `${currentW.toFixed(1)}px`);
+      setStyle(mediaContainer, 'height', `${currentH.toFixed(1)}px`);
       const borderOpacity = (0.1 + (1 - progress) * 0.25).toFixed(2);
-      mediaContainer.style.borderColor = `rgba(255, 255, 255, ${borderOpacity})`;
+      setStyle(mediaContainer, 'borderColor', `rgba(255, 255, 255, ${borderOpacity})`);
     }
 
     // Background ambient image fade
     if (bgImg) {
-      bgImg.style.opacity = Math.max(0, 1 - progress * 1.3).toFixed(3);
+      setStyle(bgImg, 'opacity', Math.max(0, 1 - progress * 1.3).toFixed(3));
     }
 
     // Media overlay contrast
     if (mediaOverlay) {
-      mediaOverlay.style.opacity = Math.max(0.3, 0.8 - progress * 0.4).toFixed(3);
+      setStyle(mediaOverlay, 'opacity', Math.max(0.3, 0.8 - progress * 0.4).toFixed(3));
     }
 
     // Title words translate outward and fade
     const titleOpacity = Math.max(0, 1 - progress * 1.6).toFixed(3);
     if (titleFirst) {
-      titleFirst.style.transform = `translateX(-${textTranslateX}vw) translateZ(0)`;
-      titleFirst.style.opacity = titleOpacity;
+      setStyle(titleFirst, 'transform', `translateX(-${textTranslateX}vw) translateZ(0)`);
+      setStyle(titleFirst, 'opacity', titleOpacity);
     }
     if (titleRest) {
-      titleRest.style.transform = `translateX(${textTranslateX}vw) translateZ(0)`;
-      titleRest.style.opacity = titleOpacity;
+      setStyle(titleRest, 'transform', `translateX(${textTranslateX}vw) translateZ(0)`);
+      setStyle(titleRest, 'opacity', titleOpacity);
     }
 
     // Subtitles translate outward and fade quickly
     const subOpacity = Math.max(0, 1 - progress * 2.8).toFixed(3);
     if (dateTag) {
-      dateTag.style.transform = `translateX(-${textTranslateX}vw)`;
-      dateTag.style.opacity = subOpacity;
+      setStyle(dateTag, 'transform', `translateX(-${textTranslateX}vw)`);
+      setStyle(dateTag, 'opacity', subOpacity);
     }
     if (scrollPrompt) {
-      scrollPrompt.style.transform = `translateX(${textTranslateX}vw)`;
-      scrollPrompt.style.opacity = subOpacity;
+      setStyle(scrollPrompt, 'transform', `translateX(${textTranslateX}vw)`);
+      setStyle(scrollPrompt, 'opacity', subOpacity);
     }
 
     // Content reveals smoothly as media finishes expanding
     if (mediaContent) {
       if (progress >= 0.85) {
         const contentFade = Math.min(1, (progress - 0.85) / 0.15);
-        mediaContent.style.opacity = contentFade.toFixed(3);
-        mediaContent.style.pointerEvents = contentFade > 0.5 ? 'auto' : 'none';
-        mediaContent.style.transform = `translateY(${((1 - contentFade) * 12).toFixed(1)}px)`;
+        setStyle(mediaContent, 'opacity', contentFade.toFixed(3));
+        setStyle(mediaContent, 'pointerEvents', contentFade > 0.5 ? 'auto' : 'none');
+        setStyle(mediaContent, 'transform', `translateY(${((1 - contentFade) * 12).toFixed(1)}px)`);
       } else {
-        mediaContent.style.opacity = '0';
-        mediaContent.style.pointerEvents = 'none';
-        mediaContent.style.transform = 'translateY(15px)';
+        setStyle(mediaContent, 'opacity', '0');
+        setStyle(mediaContent, 'pointerEvents', 'none');
+        setStyle(mediaContent, 'transform', 'translateY(15px)');
       }
     }
   }
@@ -111,7 +126,7 @@ export function initScrollExpandMedia() {
     rafScheduled = false;
     const rect = section.getBoundingClientRect();
     const windowHeight = window.innerHeight;
-    const totalDist = section.offsetHeight - windowHeight;
+    const totalDist = Math.round(rect.height) - windowHeight;
 
     if (totalDist <= 0) return;
 
@@ -126,11 +141,25 @@ export function initScrollExpandMedia() {
     applyFrame(target);
   }
 
-  function onScroll() {
+  function scheduleFrame() {
     if (!rafScheduled) {
       rafScheduled = true;
       requestAnimationFrame(renderFrame);
     }
+  }
+
+  function onScroll() {
+    if (inRange) scheduleFrame();
+  }
+
+  // Only evaluate the expanding card while its scroll track is near the viewport.
+  // One final frame on exit preserves the exact closed/expanded endpoint.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      inRange = entries[0]?.isIntersecting ?? true;
+      scheduleFrame();
+    }, { rootMargin: '160px 0px' });
+    observer.observe(section);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
