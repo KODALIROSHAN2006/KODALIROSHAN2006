@@ -356,12 +356,30 @@
 }
 @media(max-width:350px){header[data-purpose="site-navigation"]{padding-left:12px!important;padding-right:12px!important}header[data-purpose="site-navigation"] .rounded-full a{width:29px;height:29px}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><style>
-.hero-portfolio-line{display:block;height:1.55em;overflow:visible}
+#home{padding-top:clamp(12px,3.5vh,36px)!important;padding-bottom:clamp(18px,3vh,32px)!important}
+#home #hero-title{font-size:clamp(4rem,min(13vw,19vh),10.8rem);line-height:.84}
+#home #hero-title .hero-portfolio-line{display:block;height:1.33em;overflow:visible}
 .hero-portfolio-word{display:inline-block;line-height:.84;font-weight:800;letter-spacing:-.055em;color:#080808;background:linear-gradient(to bottom,#090909 0%,#090909 48%,#1a1a1a 68%,#777 87%,#ececec 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transform:scale(1,.78);transform-origin:50% 0%;transition:transform 1.05s cubic-bezier(.18,.78,.2,1);will-change:transform}
-.hero-title-active .hero-portfolio-word{transform:scale(1,1.85)}
-@media(min-width:768px){.approved-portrait-column{margin-top:-7.8rem!important}}
-@media(max-width:767px){.hero-portfolio-line{height:1.45em}.hero-title-active .hero-portfolio-word{transform:scale(1,1.7)}.approved-portrait-column{margin-top:-.7rem!important}}
-@media(prefers-reduced-motion:reduce){.hero-portfolio-word{transform:scale(1,1.85)!important;transition:none!important}}
+.hero-title-active .hero-portfolio-word{transform:scale(1,1.78)}
+@media(min-width:768px){
+#home .approved-portrait-column{margin-top:clamp(-7.5rem,-12vh,-5rem)!important}
+#home .approved-portrait.hero-portrait-mask{width:min(100%,520px,56vh)!important;height:auto!important}
+#home>div:first-child{margin-bottom:20px!important}
+}
+@media(max-width:767px){
+#home #hero-title{font-size:clamp(3.3rem,15.8vw,6.5rem)}
+#home #hero-title .hero-portfolio-line{height:1.40em}
+.hero-title-active .hero-portfolio-word{transform:scale(1,1.68)}
+#home .approved-portrait-column{margin-top:-.6rem!important;grid-column:1/-1;order:0}
+#home .approved-portrait.hero-portrait-mask{width:min(88vw,390px,44vh)!important}
+#home>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#home>.grid>div:not(.approved-portrait-column){padding:0!important;justify-content:flex-start!important;min-width:0}
+#home .hero-cta{padding:10px 12px;font-size:11px;white-space:normal;text-align:center}
+#home .circle-btn{width:40px;height:40px}
+#home .space-y-10{gap:5px!important}
+#home .space-y-10>div{margin-top:12px!important}
+}
+@media(prefers-reduced-motion:reduce){.hero-portfolio-word{transform:scale(1,1.78)!important;transition:none!important}}
 </style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
@@ -625,9 +643,6 @@
     <!-- Big Title Header -->
     <div class="text-center w-full mb-6 md:mb-10 relative z-0 select-none">
       <h1 id="hero-title" class="text-[9.5vw] md:text-[8rem] lg:text-[9.5rem] font-extrabold uppercase leading-[0.85] tracking-tight">
-        <span class="block">
-          <span class="text-[#121212]">EXPLORE MY</span>
-        </span>
         <span class="block hero-portfolio-line">
           <span class="hero-portfolio-word">PORTFOLIO</span>
         </span>
@@ -696,9 +711,6 @@
 
           if (entry.isIntersecting) {
             heroTitle.classList.add('hero-title-active');
-          } else {
-            // Reset when scrolled away so it re-animates every time user visits
-            heroTitle.classList.remove('hero-title-active');
           }
         });
       }, {
