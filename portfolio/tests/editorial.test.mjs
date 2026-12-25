@@ -31,4 +31,4 @@ test('header and footer link order, project CTA, streamlined showcase and two-do
  assert.equal((page.match(/class="accordion-item/g)||[]).length,2);assert.doesNotMatch(page,/id="service-2"|class="tool-tile"|Python Desktop/i);assert.match(page,/id="service-0"/);assert.match(page,/id="service-1"/);
 });
 
-test('project case study, authentic evidence, leadership and mobile experience',()=>{assert.match(page,/id="architecture-detail"/);assert.equal((page.match(/data-architecture="/g)||[]).length,3);assert.match(page,/Unsigned test build/i);assert.match(page,/51143475340/);assert.match(page,/leadership-highlights/);assert.match(page,/id="mobile-experience-rail"/);assert.match(page,/roshan-approved-silhouette.webp/);});
+test('project case study, authentic evidence, leadership and mobile experience',()=>{assert.doesNotMatch(page,/id="architecture-detail"|data-architecture="|How it comes together/i);assert.match(page,/id="feature-demo"/);assert.match(page,/Unsigned test build/i);assert.match(page,/leadership-highlights/);assert.match(page,/id="mobile-experience-rail"/);assert.match(page,/roshan-approved-silhouette.webp/);});
