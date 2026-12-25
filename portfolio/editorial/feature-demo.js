@@ -12,7 +12,7 @@ let dispose=()=>{}, modalDispose=()=>{}, activeIndex=0, rotationTimer=0;
 let inView=false, mounted=false, paused=false, controlFocused=false;
 // Keep the popup's space reserved when its offscreen animation is unloaded.
 host.style.minHeight=window.innerWidth<=480?'190px':'250px';
-const displayTime=item=>['Music','Bluetooth','Timer','Privacy'].includes(item.title)?8000:5500;
+const displayTime=()=>4000;
 
 const buttons=items.map((item,index)=>{
   const button=document.createElement('button');
