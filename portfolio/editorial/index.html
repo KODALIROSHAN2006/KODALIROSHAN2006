@@ -1554,6 +1554,82 @@ import {items} from './island-items.js';
 import {originalAsset} from './island-simulator.js';
 const rail=document.querySelector('#mobile-experience-rail');if(rail)for(const item of items){const b=document.createElement('button');b.type='button';const img=document.createElement('img');img.src=originalAsset(item.title);img.className="wheel-original-media";img.alt=item.alt;img.loading='lazy';const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent='Tap to inspect';b.append(img,title,desc);b.addEventListener('click',()=>window.openProjectModal(item));rail.append(b);}
 if(typeof toggleService==='function'){toggleService(0,true);toggleService(1,false);}
+</script><script id="monochrome-interactions">
+/* Monochrome interaction accents; preserves existing button styles and actions. */
+(() => {
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover: hover) and (pointer: fine)');
+  if(reduce.matches||!fine.matches)return;
+  const q='.hero-cta,#sem-media-content a[onclick="openContactModal()"],.case-actions a[href*="/releases/"],#works-wheel-open-btn,#contact button[onclick="openContactModal()"],#contact-form button[type="submit"]';
+  const targets=[...document.querySelectorAll(q)].map(el=>({el,x:0,y:0,vx:0,vy:0,tx:0,ty:0}));
+  const canvas=document.createElement('canvas');canvas.id='monochrome-pointer-sparks';canvas.setAttribute('aria-hidden','true');
+  Object.assign(canvas.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'900'});
+  document.body.append(canvas);
+  const ctx=canvas.getContext('2d');if(!ctx){canvas.remove();return;}
+  let particles=[],frame=0,last=null,lastEmit=0;
+  const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+  function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0);}
+  resize();
+  function start(){if(!frame)frame=requestAnimationFrame(draw);}
+  function release(){last=null;for(const a of targets){a.tx=a.ty=0;}start();}
+  function darkAt(x,y){
+    for(let e=document.elementFromPoint(x,y);e&&e!==document.documentElement;e=e.parentElement){
+      const s=getComputedStyle(e),rgb=s.backgroundColor.match(/[\d.]+/g);
+      if(rgb&&rgb.length>=3&&(rgb.length===3||+rgb[3]>.65))return .2126*(+rgb[0])+.7152*(+rgb[1])+.0722*(+rgb[2])<105;
+      if(e.matches('#about,#experience,#contact,#project-modal'))return true;
+    }return false;
+  }
+  function move(e){
+    if(e.pointerType!=='mouse')return;const x=e.clientX,y=e.clientY,now=performance.now();
+    for(const a of targets){
+      const r=a.el.getBoundingClientRect(),cx=r.left-a.x+r.width/2,cy=r.top-a.y+r.height/2,dx=x-cx,dy=y-cy;
+      const dist=Math.hypot(Math.max(0,Math.abs(dx)-r.width/2),Math.max(0,Math.abs(dy)-r.height/2));
+      const shown=r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(a.el).pointerEvents!=='none'&&(!a.el.closest('#contact-modal')||getComputedStyle(document.querySelector('#contact-modal')).pointerEvents!=='none');
+      const f=shown&&dist<42?1-dist/42:0;
+      a.tx=clamp(dx*.25,-12,12)*f;a.ty=clamp(dy*.28,-10,10)*f;
+    }
+    if(last){
+      const dx=x-last.x,dy=y-last.y,speed=Math.hypot(dx,dy);
+      if(speed>1.6&&now-lastEmit>12){
+        const dark=darkAt(x,y),n=Math.min(3,1+Math.floor(speed/16)),angle=Math.atan2(dy,dx)+Math.PI;
+        for(let i=0;i<n;i++){const t=angle+(Math.random()-.5)*1.6,v=1+Math.random()*2.8;
+          particles.push({x:x+(Math.random()-.5)*4,y:y+(Math.random()-.5)*4,vx:Math.cos(t)*v,vy:Math.sin(t)*v,life:1,decay:.05+Math.random()*.035,dark,len:3+Math.random()*7,seed:Math.random()});
+        }
+        if(particles.length>75)particles=particles.slice(-75);lastEmit=now;
+      }
+    }
+    last={x,y};start();
+  }
+  function draw(){
+    frame=0;ctx.clearRect(0,0,innerWidth,innerHeight);let moving=false;
+    for(const a of targets){
+      if(!a.el.isConnected)continue;
+      a.vx=(a.vx+(a.tx-a.x)*.19)*.73;a.vy=(a.vy+(a.ty-a.y)*.19)*.73;a.x+=a.vx;a.y+=a.vy;
+      if(Math.abs(a.x-a.tx)+Math.abs(a.y-a.ty)+Math.abs(a.vx)+Math.abs(a.vy)>.035)moving=true;
+      else{a.x=a.tx;a.y=a.ty;a.vx=a.vy=0;}
+      if(Math.abs(a.x)+Math.abs(a.y)<.035&&!a.tx&&!a.ty)a.el.style.removeProperty('translate');
+      else a.el.style.translate=a.x.toFixed(2)+'px '+a.y.toFixed(2)+'px';
+    }
+    for(const p of particles){
+      p.life-=p.decay;if(p.life<=0)continue;p.x+=p.vx;p.y+=p.vy;p.vx*=.86;p.vy=p.vy*.86+.035;
+      const len=p.len*p.life;ctx.globalAlpha=p.life*.85;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);
+      ctx.lineTo(p.x-p.vx*len*.55+(p.seed-.5)*3,p.y-p.vy*len*.55);ctx.lineTo(p.x-p.vx*len,p.y-p.vy*len+(p.seed-.5)*3);
+      if(p.dark){ctx.strokeStyle='#b9b9b9';ctx.lineWidth=2.05;ctx.stroke();}
+      ctx.strokeStyle='#171717';ctx.lineWidth=1.1;ctx.stroke();
+      ctx.beginPath();ctx.arc(p.x,p.y,.65,0,Math.PI*2);ctx.fillStyle=p.dark?'#b6b6b6':'#111111';ctx.fill();
+    }
+    ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);if(moving||particles.length)start();
+  }
+  function suspend(){
+    last=null;particles=[];ctx.clearRect(0,0,innerWidth,innerHeight);if(frame)cancelAnimationFrame(frame);frame=0;
+    for(const a of targets){a.x=a.y=a.tx=a.ty=a.vx=a.vy=0;a.el.style.removeProperty('translate');}
+  }
+  window.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerleave',release,{passive:true});
+  window.addEventListener('blur',suspend);window.addEventListener('scroll',release,{passive:true});
+  window.addEventListener('resize',()=>{resize();release();},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
+  const sync=()=>{if(reduce.matches||!fine.matches){suspend();canvas.style.display='none';window.removeEventListener('pointermove',move);}else{canvas.style.display='';window.addEventListener('pointermove',move,{passive:true});}};
+  reduce.addEventListener?.('change',sync);fine.addEventListener?.('change',sync);
+})();
 </script></body>
 </html>
 
