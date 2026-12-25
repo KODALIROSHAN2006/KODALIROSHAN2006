@@ -999,7 +999,7 @@
       <article><span>THE APPROACH</span><h3>One compact space.</h3><p>A minimal overlay presents timely information and controls without replacing the active workspace.</p></article>
       <article><span>THE RESULT</span><h3>Practical interactions.</h3><p>Weather, timer, media, Bluetooth, charging, privacy and optional AI integration are brought together in one product.</p></article>
     </div>
-    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">INTERACTIVE APPLICATION</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to try its interactive simulation.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Original v1.0 app captures & animations · Sample data only. No access to your PC, microphone, camera or API keys.</figcaption><details class="island-demo-art"><summary>View original app capture</summary><img id="feature-image" src="assets/island-6.svg" alt="Weather app artwork"></details></figure></div>
+    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">APP SCREENSHOTS</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to view its original screenshot.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Original v1.0 app captures · Sample data · Full, uncropped popup screenshots.</figcaption><img id="feature-image" src="assets/app-captures/weather.webp" alt="" hidden></figure></div>
   </section>
   <!-- END: Featured Project Section -->
 
@@ -1010,11 +1010,11 @@
       <div>
         <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
           APP EXPERIENCES
-        </h2><p class="text-neutral-600 mt-3">Explore the same Dynamic Island project. Select a card to try the interactive popup.</p>
+        </h2><p class="text-neutral-600 mt-3">Explore original popup screenshots from the same Dynamic Island project.</p>
       </div>
     </div>
 
-    <div class="wheel-controls" aria-label="App experience reel controls"><button type="button" id="works-wheel-prev-btn" aria-label="Previous app experience">← Previous</button><button type="button" id="works-wheel-next-btn" aria-label="Next app experience">Next →</button><button type="button" id="works-wheel-open-btn" aria-label="Try interactive popup">Try interactive popup ↗</button></div>
+    <div class="wheel-controls" aria-label="App experience reel controls"><button type="button" id="works-wheel-prev-btn" aria-label="Previous app experience">← Previous</button><button type="button" id="works-wheel-next-btn" aria-label="Next app experience">Next →</button><button type="button" id="works-wheel-open-btn" aria-label="View popup screenshot">View popup screenshot ↗</button></div>
     <div id="mobile-experience-rail" class="mobile-experience-rail" aria-label="Swipe through app experiences"></div>
     <!-- WorksWheel 3D Container -->
     <div class="w-full relative overflow-hidden wheel-stage-shell" style="height: 640px; min-height: 520px;">
@@ -1284,7 +1284,7 @@
       
       let html = '';
       if (data.src && data.subtitle === 'Dynamic Island for Windows') {
-        html += `<div class="island-modal-demo"><div id="modal-feature-simulator"></div><p class="text-center text-xs text-neutral-500 mt-2">Original v1.0 app capture · Sample data only.</p><details class="island-demo-art"><summary>View archived app artwork</summary><img src="${data.src}" alt="${data.alt || title}"></details></div>`;
+        html += `<div class="island-modal-demo"><div id="modal-feature-simulator"></div><p class="text-center text-xs text-neutral-500 mt-2">Original v1.0 app screenshot · Sample data only.</p></div>`;
       } else if (data.src) {
         html += `
           <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">

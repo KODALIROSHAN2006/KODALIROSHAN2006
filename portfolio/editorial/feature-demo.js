@@ -13,7 +13,7 @@ const buttons=items.map(item=>{
 });
 function select(item){
   dispose();title.textContent=item.title;description.textContent=item.description;
-  image.src=originalAsset(item.title);image.alt=item.alt;
+  if(image){image.src=originalAsset(item.title);image.alt="";}
   dispose=mountIslandDemo(host,item);
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(items[i]===item)));
 }
