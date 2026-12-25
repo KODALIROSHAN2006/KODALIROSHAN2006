@@ -3461,7 +3461,7 @@ Object.assign(sparksCanvas.style,{position:'fixed',inset:'0',width:'100%',height
 document.body.append(sparksCanvas);const stopSparks=startSparks(sparksCanvas);
 const elSelector='.hero-cta,#sem-media-content a[onclick="openContactModal()"],.case-actions a[href*="/releases/"],#works-wheel-open-btn,#contact button[onclick="openContactModal()"],#contact-form button[type="submit"]';
 const style=document.createElement('style');
-style.textContent='.venom-rendered{position:relative!important;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important}.venom-rendered>*:not(.venom-holder){opacity:0!important}.venom-holder{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2}.venom-rendered:focus-visible{outline:2px solid #888;outline-offset:4px}';
+style.textContent='.venom-rendered{position:relative!important;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important}.venom-rendered>*:not(.venom-holder){opacity:0!important}.venom-holder{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2}.venom-rendered:focus-visible{outline:2px solid #888;outline-offset:4px}@media(hover:hover) and (pointer:fine){#home:has(.hero-cta.venom-rendered){overflow:visible!important}}';
 document.head.append(style);
 const active=new Map();
 function install(el){
