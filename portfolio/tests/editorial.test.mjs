@@ -32,3 +32,19 @@ test('header and footer link order, project CTA, streamlined showcase and two-do
 });
 
 test('project case study, authentic evidence, leadership and mobile experience',()=>{assert.doesNotMatch(page,/id="architecture-detail"|data-architecture="|How it comes together/i);assert.match(page,/id="feature-demo"/);assert.match(page,/Unsigned test build/i);assert.match(page,/leadership-highlights/);assert.match(page,/id="mobile-experience-rail"/);assert.match(page,/roshan-approved-silhouette.webp/);});
+
+test('shared nine-feature simulator, single project numbering and independently closable toolkit',async()=>{
+ const {featureNames}=await import('../editorial/island-simulator.js');
+ assert.deepEqual(featureNames,items.map(item=>item.title));
+ assert.match(page,/INTERACTIVE APPLICATION/);assert.doesNotMatch(page,/02 \/ INTERACTIVE|03 \/ BEHIND/);
+ assert.match(page,/id="feature-simulator"/);assert.match(page,/id="modal-feature-simulator"/);
+ assert.match(page,/!item.classList.contains\('active'\)/);
+ assert.match(page,/toggleService\(0,true\);toggleService\(1,false\)/);
+ const demo=readFileSync('editorial/feature-demo.js','utf8');
+ const wheel=readFileSync('editorial/works-wheel.js','utf8');
+ const simulator=readFileSync('editorial/island-simulator.js','utf8');
+ assert.match(demo,/mountIslandDemo\(host,item\)/);
+ assert.match(wheel,/mountIslandDemo\(demo,items\[index\],\{compact:true\}\)/);
+ assert.doesNotMatch(simulator,/getUserMedia|navigator\.bluetooth|fetch\(/);
+ for(const title of featureNames) assert.ok(simulator.includes("case '"+title+"'"),title);
+});

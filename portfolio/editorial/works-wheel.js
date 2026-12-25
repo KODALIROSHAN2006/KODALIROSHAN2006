@@ -1,3 +1,4 @@
+import { mountIslandDemo } from './island-simulator.js';
 /**
  * WorksWheel - 3D Vertical Drum & Ring Portfolio Index Component
  * Vanilla JavaScript Implementation of the WorksWheel React Component
@@ -246,6 +247,7 @@ export function initWorksWheel(container, options = {}) {
 
   // Cards
   const cardRefs = [];
+  let demoIndex=-1,disposeDemo=()=>{};
   items.forEach((item, i) => {
     const card = document.createElement("div");
     card.id = `works-wheel-${i}`;
@@ -478,7 +480,26 @@ export function initWorksWheel(container, options = {}) {
   });
 
   // UI Active State Update
+  function showActiveDemo(index) {
+    if(index===demoIndex)return;
+    disposeDemo();
+    if(demoIndex>=0){
+      const oldFace=cardRefs[demoIndex]?.firstElementChild;
+      oldFace?.querySelector('.wheel-live-demo')?.remove();
+      if(oldFace?.querySelector('img'))oldFace.querySelector('img').hidden=false;
+    }
+    demoIndex=index;
+    const face=cardRefs[index]?.firstElementChild;
+    if(!face)return;
+    const image=face.querySelector('img');
+    if(image)image.hidden=true;
+    const demo=document.createElement('div');
+    demo.className='wheel-live-demo';
+    face.prepend(demo);
+    disposeDemo=mountIslandDemo(demo,items[index],{compact:true});
+  }
   function updateActiveUI(near) {
+    showActiveDemo(near);
     stageEl.setAttribute("aria-activedescendant", `works-wheel-${near}`);
     cardRefs.forEach((card, idx) => {
       card.setAttribute("aria-selected", idx === near ? "true" : "false");
@@ -559,6 +580,7 @@ export function initWorksWheel(container, options = {}) {
     }
   };
 
+  showActiveDemo(0);
   frameId = requestAnimationFrame(draw);
 
   return {
@@ -568,6 +590,7 @@ export function initWorksWheel(container, options = {}) {
     getActive: () => active,
     destroy: () => {
       isRunning = false;
+      disposeDemo();
       cancelAnimationFrame(frameId);
       ro.disconnect();
       stageEl.removeEventListener("wheel", onWheel);

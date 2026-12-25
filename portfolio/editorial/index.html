@@ -413,7 +413,8 @@
 @media(prefers-reduced-motion:reduce){.case-primary,.case-secondary{transition:none}}
 </style><style>
 .tool-line{display:flex;gap:13px;align-items:baseline;margin:4px 0 18px}.tool-line-label{flex:0 0 124px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#656565}.tool-pills{display:flex;flex-wrap:wrap;gap:7px}.tool-pills span{display:inline-flex;font-size:11px;font-weight:500;border:1px solid #d2d2d2;border-radius:99px;padding:6px 10px;color:#333;background:#fafafa}.accordion-item.active .tool-line-label{color:#c5c5c5}.accordion-item.active .tool-pills span{background:#1b1b1b;color:#efefef;border-color:#555}.accordion-item.active .accordion-content>div:last-child{border-top-color:#444}.accordion-item.active .accordion-content button{color:#fff}.case-stack{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 4px}.case-stack>span{font-size:10px;letter-spacing:.12em;font-weight:700;color:#666}.case-stack>div{display:flex;flex-wrap:wrap;gap:7px}.case-stack a{border:1px solid #ddd;background:#fafafa;font-size:11px;font-weight:650;padding:8px 12px;border-radius:99px;color:#222}.case-stack a:hover{border-color:#111;background:#111;color:white}@media(max-width:767px){.tool-line{flex-direction:column;gap:7px}.tool-line-label{flex:0 0 auto}.tool-pills span{font-size:11px}.case-stack{align-items:flex-start}}
-</style></head>
+</style><link rel="stylesheet" href="./island-simulator.css">
+</head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
   <!-- BEGIN: ECHO. Loading Screen with Orbital Wavy Dot -->
@@ -990,15 +991,15 @@
     <!-- BEGIN: Featured Project Section -->
   <div id="project"></div><section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="featured-projects" id="projects">
     <div class="case-intro">
-      <div><p class="case-kicker">01 / FEATURED PROJECT</p><h2 class="case-title">DYNAMIC ISLAND<br><span>FOR WINDOWS</span></h2><p class="case-lead">A compact companion that brings everyday desktop interactions into one place, without leaving your workflow.</p><div class="case-actions"><a class="case-primary" href="#feature-demo">Explore the experience ↘</a><a class="case-secondary" href="https://github.com/KODALIROSHAN2006/Dynamic_Island">Source code ↗</a></div></div>
+      <div><p class="case-kicker">01 / FEATURED PROJECT</p><h2 class="case-title">DYNAMIC ISLAND<br><span>FOR WINDOWS</span></h2><p class="case-lead">A compact companion that brings everyday desktop interactions into one place, without leaving your workflow.</p><div class="case-actions"><a class="case-primary" href="#feature-demo">Explore the experience ↘</a><a class="case-secondary" href="https://github.com/KODALIROSHAN2006/Dynamic_Island">Source code ↗</a><a class="case-secondary" href="https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0">Download ↗</a></div></div>
       <div class="case-meta"><div><span>PLATFORM</span><strong>Windows 11</strong></div><div><span>PRODUCT</span><strong>Desktop overlay</strong></div><div><span>RELEASE</span><strong>v1.0 · Unsigned test build</strong></div><a href="https://github.com/KODALIROSHAN2006/Dynamic_Island/releases/tag/v1.0">View release &amp; installation ↗</a></div>
     </div>
     <div class="case-story">
-      <article><span>01 / THE PROBLEM</span><h3>Less interruption.</h3><p>Switching apps to check timers, playback, device alerts and system status disrupts focus.</p></article>
-      <article><span>02 / THE APPROACH</span><h3>One compact space.</h3><p>A minimal overlay presents timely information and controls without replacing the active workspace.</p></article>
-      <article><span>03 / THE RESULT</span><h3>Practical interactions.</h3><p>Weather, timer, media, Bluetooth, charging, privacy and optional AI integration are brought together in one product.</p></article>
+      <article><span>THE PROBLEM</span><h3>Less interruption.</h3><p>Switching apps to check timers, playback, device alerts and system status disrupts focus.</p></article>
+      <article><span>THE APPROACH</span><h3>One compact space.</h3><p>A minimal overlay presents timely information and controls without replacing the active workspace.</p></article>
+      <article><span>THE RESULT</span><h3>Practical interactions.</h3><p>Weather, timer, media, Bluetooth, charging, privacy and optional AI integration are brought together in one product.</p></article>
     </div>
-    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">02 / INTERACTIVE APP SHOWCASE</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to inspect its actual app artwork.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><img id="feature-image" src="assets/island-6.svg" alt="Weather app artwork"><figcaption>Actual app artwork · Sample device data. This browser showcase does not access your PC.</figcaption></figure></div>
+    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">INTERACTIVE APPLICATION</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to try its interactive simulation.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Interactive browser simulation · Sample data only. No access to your PC, microphone, camera or API keys.</figcaption><details class="island-demo-art"><summary>View original app artwork</summary><img id="feature-image" src="assets/island-6.svg" alt="Weather app artwork"></details></figure></div>
   </section>
   <!-- END: Featured Project Section -->
 
@@ -1009,7 +1010,7 @@
       <div>
         <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
           APP EXPERIENCES
-        </h2><p class="text-neutral-600 mt-3">Explore the same Dynamic Island project in a scrollable 3D feature reel.</p>
+        </h2><p class="text-neutral-600 mt-3">Explore the same Dynamic Island project. Select a card to try the interactive popup.</p>
       </div>
     </div>
 
@@ -1237,44 +1238,21 @@
     }
 
     // Services Accordion Logic
-    function toggleService(index) {
-      const items = document.querySelectorAll('.accordion-item');
-      items.forEach((item, i) => {
-        const badge = item.querySelector('.item-badge');
-        const title = item.querySelector('.item-title');
-        const icon = item.querySelector('.item-icon');
-        const iconSvg = icon.querySelector('svg');
-
-        item.setAttribute('aria-expanded',String(i===index));
-        if (i === index) {
-          const isActive = item.classList.contains('active');
-          if (isActive && items.length > 1) {
-            // Optional: toggle off or keep active
-          } else {
-            item.classList.add('active', 'bg-black', 'text-white', 'shadow-xl', 'scale-[1.01]');
-            item.classList.remove('bg-white', 'text-neutral-800', 'border-neutral-300');
-            badge.className = 'item-badge w-8 h-8 rounded-full border border-neutral-700 flex items-center justify-center text-xs font-medium text-neutral-300';
-            title.className = 'item-title text-xs md:text-sm font-bold tracking-widest uppercase text-white';
-            icon.className = 'item-icon w-8 h-8 rounded-full border border-neutral-700 flex items-center justify-center transition-transform rotate-90';
-            iconSvg.className = 'w-3.5 h-3.5 text-white';
-          }
-        } else {
-          item.classList.remove('active', 'bg-black', 'text-white', 'shadow-xl', 'scale-[1.01]');
-          item.classList.add('bg-white', 'text-neutral-800', 'border-neutral-300');
-          badge.className = 'item-badge w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-xs font-medium text-neutral-700';
-          title.className = 'item-title text-xs md:text-sm font-bold tracking-widest uppercase text-neutral-800';
-          icon.className = 'item-icon w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center transition-transform rotate-0';
-          iconSvg.className = 'w-3.5 h-3.5 text-neutral-700';
-        }
-      });
+    function toggleService(index, forceOpen) {
+      const item=document.querySelectorAll('.accordion-item')[index];
+      if(!item)return;
+      const active=typeof forceOpen==='boolean'?forceOpen:!item.classList.contains('active');
+      item.setAttribute('aria-expanded',String(active));
+      item.classList.toggle('active',active);
+      for(const c of ['bg-black','text-white','shadow-xl','scale-[1.01]'])item.classList.toggle(c,active);
+      for(const c of ['bg-white','text-neutral-800','border-neutral-300'])item.classList.toggle(c,!active);
+      item.querySelector('.item-badge').className='item-badge w-8 h-8 rounded-full border flex items-center justify-center text-xs font-medium '+(active?'border-neutral-700 text-neutral-300':'border-neutral-300 text-neutral-700');
+      item.querySelector('.item-title').className='item-title text-xs md:text-sm font-bold tracking-widest uppercase '+(active?'text-white':'text-neutral-800');
+      item.querySelector('.item-icon').className='item-icon w-8 h-8 rounded-full border flex items-center justify-center transition-transform '+(active?'border-neutral-700 rotate-180':'border-neutral-300 rotate-0');
+      item.querySelector('.item-icon svg').setAttribute('class','w-3.5 h-3.5 '+(active?'text-white':'text-neutral-700'));
+      item.querySelector('.accordion-content').inert=!active;
     }
-
-    function selectService(index) {
-      const items = document.querySelectorAll('.accordion-item');
-      if (items && items[index]) {
-        toggleService(index);
-      }
-    }
+    function selectService(index){toggleService(index,true);}
 
     function bookSpecificService(serviceName) {
       openContactModal();
@@ -1305,7 +1283,9 @@
       document.getElementById('modal-project-title').innerText = title;
       
       let html = '';
-      if (data.src) {
+      if (data.src && data.subtitle === 'Dynamic Island for Windows') {
+        html += `<div class="island-modal-demo"><div id="modal-feature-simulator"></div><p class="text-center text-xs text-neutral-500 mt-2">Browser simulation · Sample data only.</p><details class="island-demo-art"><summary>View original app artwork</summary><img src="${data.src}" alt="${data.alt || title}"></details></div>`;
+      } else if (data.src) {
         html += `
           <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">
             <img src="${data.src}" alt="${data.alt || title}" class="w-full h-full object-cover object-top" />
@@ -1353,7 +1333,10 @@
         `;
       }
 
+      window.closeModalIslandDemo?.();
       document.getElementById('modal-project-body').innerHTML = html;
+      const simulator = document.getElementById('modal-feature-simulator');
+      if(simulator)window.mountModalIslandDemo?.(simulator,data);
 
       const modal = document.getElementById('project-modal');
       const card = document.getElementById('project-modal-card');
@@ -1370,6 +1353,7 @@
     window.openProjectModal = openProjectModal;
 
     function closeProjectModal() {
+      window.closeModalIslandDemo?.();
       const modal = document.getElementById('project-modal');
       const card = document.getElementById('project-modal-card');
       if (!modal || !card) return;
@@ -1542,7 +1526,7 @@
 </script><script type="module">
 import {items} from './island-items.js';
 const rail=document.querySelector('#mobile-experience-rail');if(rail)for(const item of items){const b=document.createElement('button');b.type='button';const img=document.createElement('img');img.src=item.src;img.alt=item.alt;img.loading='lazy';const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent='Tap to inspect';b.append(img,title,desc);b.addEventListener('click',()=>window.openProjectModal(item));rail.append(b);}
-if(typeof toggleService==='function')toggleService(0);
+if(typeof toggleService==='function'){toggleService(0,true);toggleService(1,false);}
 </script></body>
 </html>
 
