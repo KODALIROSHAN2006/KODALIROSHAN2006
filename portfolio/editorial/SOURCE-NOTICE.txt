@@ -23,3 +23,5 @@ SOFTWARE.
 At Roshan’s request, the About section uses the original non-personal ECHO atmospheric artwork, encoded as WebP from the upstream about_starry_castle_hq.jpg and about_floating_light_hq.png.
 
 About Me artwork reference: https://www.pinterest.com/pin/690739661649604555/ (user-selected; original creator/rights not independently verified). Typography overlay: New Rocker, SIL Open Font License 1.1, see assets/fonts/NewRocker-OFL.txt.
+
+Static About Me moon-and-temple backdrop: user-generated image provided and approved by Roshan on 2026-12-25; WebP optimized for the website.
