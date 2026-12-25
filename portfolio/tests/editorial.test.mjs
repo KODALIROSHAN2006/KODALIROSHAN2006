@@ -49,3 +49,5 @@ test('shared nine-feature simulator, single project numbering and independently 
  for(const title of featureNames)assert.ok(existsSync("editorial/"+originalAsset(title)),title);
  assert.match(originalAsset('Music'),/music\.webp$/);assert.match(originalAsset('Timer'),/timer\.webp$/);assert.match(originalAsset('Privacy'),/privacy\.webp$/);assert.doesNotMatch(simulator,/type='range'|setInterval|\.gif\W/);
 });
+
+test('README laptop showcase remains separate from static screenshots',()=>{assert.match(page,/class="readme-laptop-crop"/);assert.match(page,/03-featured-project\.svg/);assert.match(page,/APP SCREENSHOTS/);});
