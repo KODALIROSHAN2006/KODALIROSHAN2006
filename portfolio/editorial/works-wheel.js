@@ -441,16 +441,17 @@ export function initWorksWheel(container, options = {}) {
     isPointerDown = true;
     dragStartY = event.clientY;
     dragDelta = 0;
-    try {
-      stageEl.setPointerCapture(event.pointerId);
-    } catch (_) {}
+    // Let ordinary card clicks reach their target. Capture only a real drag.
   });
 
   stageEl.addEventListener("pointermove", (event) => {
     if (!isPointerDown) return;
     const diff = dragStartY - event.clientY;
     dragDelta += Math.abs(diff);
-    to(target + diff / DRAG_UNITS);
+    if(dragDelta>6&&!stageEl.hasPointerCapture(event.pointerId)){
+      try{stageEl.setPointerCapture(event.pointerId)}catch(_){}
+    }
+    if(dragDelta>6)to(target + diff / DRAG_UNITS);
     dragStartY = event.clientY;
   });
 
@@ -470,7 +471,10 @@ export function initWorksWheel(container, options = {}) {
 
   // Keyboard navigation
   stageEl.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if(onSelect)onSelect(active,items[active]);
+    } else if (event.key === "ArrowDown" || event.key === "ArrowRight") {
       event.preventDefault();
       to(Math.round(target) + 1);
     } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {

@@ -44,7 +44,7 @@ test('shared nine-feature simulator, single project numbering and independently 
  const wheel=readFileSync('editorial/works-wheel.js','utf8');
  const simulator=readFileSync('editorial/island-simulator.js','utf8');
  assert.match(demo,/mountIslandDemo\(host,item\)/);
- assert.match(wheel,/mountIslandDemo\(demo,items\[index\],\{compact:true\}\)/);
+ assert.match(page,/id="works-wheel-open-btn"/);assert.match(wheel,/dragDelta>6&&!stageEl.hasPointerCapture/);assert.match(wheel,/mountIslandDemo\(demo,items\[index\],\{compact:true\}\)/);
  assert.doesNotMatch(simulator,/getUserMedia|navigator\.bluetooth|fetch\(/);
  for(const title of featureNames) assert.ok(simulator.includes("case '"+title+"'"),title);
 });

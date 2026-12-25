@@ -1014,7 +1014,7 @@
       </div>
     </div>
 
-    <div class="wheel-controls" aria-label="App experience reel controls"><button type="button" id="works-wheel-prev-btn" aria-label="Previous app experience">← Previous</button><button type="button" id="works-wheel-next-btn" aria-label="Next app experience">Next →</button></div>
+    <div class="wheel-controls" aria-label="App experience reel controls"><button type="button" id="works-wheel-prev-btn" aria-label="Previous app experience">← Previous</button><button type="button" id="works-wheel-next-btn" aria-label="Next app experience">Next →</button><button type="button" id="works-wheel-open-btn" aria-label="Try interactive popup">Try interactive popup ↗</button></div>
     <div id="mobile-experience-rail" class="mobile-experience-rail" aria-label="Swipe through app experiences"></div>
     <!-- WorksWheel 3D Container -->
     <div class="w-full relative overflow-hidden wheel-stage-shell" style="height: 640px; min-height: 520px;">
@@ -1503,6 +1503,7 @@
         const nextBtn = document.getElementById('works-wheel-next-btn');
         if (prevBtn) prevBtn.addEventListener('click', () => wheelInstance.prev());
         if (nextBtn) nextBtn.addEventListener('click', () => wheelInstance.next());
+        document.getElementById('works-wheel-open-btn')?.addEventListener('click',()=>window.openProjectModal(DEFAULT_WORKS[wheelInstance.getActive()]));
       }
     }
 
