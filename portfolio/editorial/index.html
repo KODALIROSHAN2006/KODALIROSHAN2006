@@ -790,7 +790,7 @@
       <!-- Center Column: Stylized Black and White Headshot (in front of text) -->
       <div class="md:col-span-6 flex justify-center order-1 md:order-2 relative z-10 -mt-16 md:-mt-36 approved-portrait-column">
         <div class="relative w-[320px] h-[400px] md:w-[480px] md:h-[580px] flex items-end justify-center hero-portrait-mask approved-portrait">
-          <img src="assets/roshan-approved-silhouette.webp"
+          <img src="assets/roshan-approved-silhouette.webp" fetchpriority="high" decoding="async"
                alt="Kodali Roshan in the approved monochrome shirt portrait"
                class="w-full h-full object-contain object-bottom pointer-events-none select-none transition-transform duration-700 hover:scale-[1.02]">
         </div>
@@ -835,7 +835,7 @@
       <!-- Background Ambient with dynamic opacity: 1 - scrollProgress (Previous Starry Night Castle Background) -->
       <div id="sem-bg-img" class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out" style="will-change: opacity; transform: translateZ(0);">
         <img
-          src="assets/about-moon-background.webp"
+          src="assets/about-moon-background.webp" loading="lazy" decoding="async"
           alt="Monochrome moonlit mountains, pagodas and a silhouetted tree"
           class="w-full h-full object-cover object-center"
         />
@@ -857,7 +857,7 @@
               <!-- Crisp Base Image (GPU accelerated) -->
               <img
                 id="sem-media-img"
-                src="assets/about-veni-gold.svg"
+                src="assets/about-veni-gold.svg" loading="lazy" decoding="async"
                 alt="Veni. Vidi. Vici. in golden gothic lettering above a blindfolded classical bust"
                 class="w-full h-full object-cover rounded-xl transition-none"
                 style="transform: translateZ(0); transform-origin: center; backface-visibility: hidden;"
@@ -865,7 +865,7 @@
               <!-- Pre-blurred Layer for 120 FPS GPU-accelerated Unblur (fades out opacity smoothly on scroll) -->
               <img
                 id="sem-media-blur"
-                src="assets/about-veni-gold.svg"
+                src="assets/about-veni-gold.svg" loading="lazy" decoding="async"
                 alt=""
                 aria-hidden="true"
                 class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"
@@ -3128,6 +3128,7 @@ void main() {
     Ge = new IntersectionObserver(
       (e) => {
         We = e[0]?.isIntersecting ?? !0;
+        syncVenomFrame();
       },
       {
         rootMargin: `120px`,
@@ -3142,26 +3143,55 @@ void main() {
     Je = 0,
     Ye = 0,
     Xe = 1 / 60,
-    Ze = 0;
-  function Qe(e) {
-    if (((Ye = requestAnimationFrame(Qe)), !We || document.hidden)) {
-      qe = e;
+    Ze = 0,
+    lastDraw = -Infinity;
+  function syncVenomFrame() {
+    if (c || !We || document.hidden) {
+      if (Ye) cancelAnimationFrame(Ye);
+      Ye = 0;
       return;
     }
+    if (!Ye) {
+      qe = performance.now();
+      Je = 0;
+      lastDraw = -Infinity;
+      Ye = requestAnimationFrame(Qe);
+    }
+  }
+  document.addEventListener('visibilitychange', syncVenomFrame);
+  function Qe(e) {
+    Ye = 0;
+    if (c || !We || document.hidden) return;
+    Ye = requestAnimationFrame(Qe);
     let t = (e - qe) / 1e3;
     ((qe = e), t > 0.1 && (t = 0.1), (Xe += (t - Xe) * 0.05), Fe(), (Je += t));
     let n = 0;
     for (; Je >= ud && n < 40;) (K(ud), (Je -= ud), n++);
-    (n === 40 && (Je = 0),
-      Ne(),
-      Xe > 1 / 40 && t < 0.09 ? (Ze += t) : (Ze = 0),
-      Ze > 2 && N > 0.7 && ((N -= 0.1), (Ze = 0), pe()));
+    if (n === 40) Je = 0;
+    // Preserve full-rate rendering for cursor interaction, retraction and intro.
+    // Idle probes keep their original physics; only GPU draw frequency is reduced.
+    const engaged = (h.present && le(h.x, h.y, ce()).d < _d.awareness + 12)
+      || g.pressTarget || Math.abs(g.press) > 0.01 || Math.abs(g.lift) > 0.01
+      || g.intro < 0.995 || Math.abs(w - T) > 0.01
+      || p.some(strand => strand.kind !== 'probe') || m.length > 0;
+    if (engaged || e - lastDraw >= 32) {
+      Ne();
+      lastDraw = e;
+    }
+    Xe > 1 / 40 && t < 0.09 ? (Ze += t) : (Ze = 0);
+    if (Ze > 2 && N > 0.7) {
+      N -= 0.1;
+      Ze = 0;
+      pe();
+      lastDraw = -Infinity;
+    }
   }
   function $e() {
     c ||
       ((c = !0),
       cancelAnimationFrame(Ye),
       Ge.disconnect(),
+      document.removeEventListener('visibilitychange', syncVenomFrame),
       window.removeEventListener(`pointermove`, Ie),
       window.removeEventListener(`pointerdown`, Re),
       window.removeEventListener(`pointerup`, ze),
@@ -3176,7 +3206,7 @@ void main() {
   }
   return (
     fe(),
-    (Ye = requestAnimationFrame(Qe)),
+    syncVenomFrame(),
     {
       setLabel: se,
       setVariant(e) {
