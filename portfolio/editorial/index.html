@@ -358,13 +358,13 @@
 </style><style>
 :root{--site-header-height:86px}
 #home{--hero-available:max(0px,calc(100svh - var(--site-header-height)));min-height:var(--hero-available);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-top:clamp(10px,3svh,32px)!important;padding-bottom:clamp(10px,2.5svh,26px)!important}
-#home #hero-title{font-size:clamp(3.7rem,min(14vw,calc(var(--hero-available)*.22)),11.8rem);line-height:.84}
-#home #hero-title .hero-portfolio-line{display:block;height:1.28em;overflow:visible}
-.hero-portfolio-word{display:inline-block;line-height:.84;font-weight:800;letter-spacing:-.055em;color:#080808;background:linear-gradient(to bottom,#090909 0%,#090909 48%,#1a1a1a 68%,#777 87%,#ececec 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transform:scale(1,.78);transform-origin:50% 0%;transition:transform 1.05s cubic-bezier(.18,.78,.2,1);will-change:transform}
-.hero-title-active .hero-portfolio-word{transform:scale(1,1.78)}
+#home #hero-title{font-size:clamp(3.7rem,min(13.3vw,calc(var(--hero-available)*.21)),11.2rem);line-height:.84}
+#home #hero-title .hero-portfolio-line{display:block;height:1.34em;overflow:visible}
+.hero-portfolio-word{display:inline-block;line-height:.84;font-weight:400;letter-spacing:-.06em;color:#080808;background:linear-gradient(to bottom,#090909 0%,#090909 48%,#1a1a1a 68%,#777 87%,#ececec 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transform:scale(1,.78);transform-origin:50% 0%;transition:transform 1.05s cubic-bezier(.18,.78,.2,1);will-change:transform}
+.hero-title-active .hero-portfolio-word{transform:scale(1,1.92)}
 #home>div{flex:none;width:100%}
 @media(min-width:768px){
-#home .approved-portrait-column{margin-top:calc(var(--hero-available)*-.12)!important}
+#home .approved-portrait-column{margin-top:calc(var(--hero-available)*-.13)!important}
 #home .approved-portrait.hero-portrait-mask{width:min(100%,600px,46vw,calc(var(--hero-available)*.67))!important;height:auto!important}
 #home>div:first-child{margin-bottom:clamp(10px,2svh,20px)!important}
 }
@@ -376,7 +376,7 @@
 @media(max-width:767px){
 #home #hero-title{font-size:clamp(3rem,16.2vw,6.5rem)}
 #home #hero-title .hero-portfolio-line{height:1.52em}
-.hero-title-active .hero-portfolio-word{transform:scale(1,1.68)}
+.hero-title-active .hero-portfolio-word{transform:scale(1,1.86)}
 #home .approved-portrait-column{margin-top:0!important;grid-column:1/-1;order:0}
 #home .approved-portrait.hero-portrait-mask{width:min(88vw,420px,calc(var(--hero-available)*.55))!important}
 #home>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
