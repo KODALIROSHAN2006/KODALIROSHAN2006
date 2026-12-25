@@ -36,7 +36,7 @@ test('project case study, authentic evidence, leadership and mobile experience',
 test('shared nine-feature simulator, single project numbering and independently closable toolkit',async()=>{
  const {featureNames,originalAsset,captureRevision}=await import('../editorial/island-simulator.js');
  assert.deepEqual(featureNames,items.map(item=>item.title));
- assert.match(page,/APP SCREENSHOTS/);assert.doesNotMatch(page,/02 \/ INTERACTIVE|03 \/ BEHIND/);
+ assert.match(page,/POPUP SHOWCASE/);assert.doesNotMatch(page,/02 \/ INTERACTIVE|03 \/ BEHIND/);
  assert.match(page,/id="feature-simulator"/);assert.match(page,/id="modal-feature-simulator"/);
  assert.match(page,/!item.classList.contains\('active'\)/);
  assert.match(page,/toggleService\(0,true\);toggleService\(1,false\)/);
@@ -50,4 +50,4 @@ test('shared nine-feature simulator, single project numbering and independently 
  assert.match(originalAsset('Music'),/music\.webp$/);assert.match(originalAsset('Timer'),/timer\.webp$/);assert.match(originalAsset('Privacy'),/privacy\.webp$/);assert.doesNotMatch(simulator,/type='range'|setInterval|\.gif\W/);
 });
 
-test('README laptop showcase remains separate from static screenshots',()=>{assert.match(page,/class="readme-laptop-crop"/);assert.match(page,/03-featured-project\.svg/);assert.match(page,/APP SCREENSHOTS/);});
+test('desktop preview removed and popup showcase labels kept clean',()=>{assert.doesNotMatch(page,/readme-laptop-crop|DESKTOP PREVIEW|03-featured-project\.svg/);assert.match(page,/POPUP SHOWCASE/);assert.match(page,/aria-label="View Popup"/);});
