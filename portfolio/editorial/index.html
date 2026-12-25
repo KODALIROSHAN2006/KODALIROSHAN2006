@@ -999,7 +999,7 @@
       <article><span>THE APPROACH</span><h3>One compact space.</h3><p>A minimal overlay presents timely information and controls without replacing the active workspace.</p></article>
       <article><span>THE RESULT</span><h3>Practical interactions.</h3><p>Weather, timer, media, Bluetooth, charging, privacy and optional AI integration are brought together in one product.</p></article>
     </div>
-    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">INTERACTIVE APPLICATION</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to try its interactive simulation.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Interactive browser simulation · Sample data only. No access to your PC, microphone, camera or API keys.</figcaption><details class="island-demo-art"><summary>View original app artwork</summary><img id="feature-image" src="assets/island-6.svg" alt="Weather app artwork"></details></figure></div>
+    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">INTERACTIVE APPLICATION</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to try its interactive simulation.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Original v1.0 app captures & animations · Sample data only. No access to your PC, microphone, camera or API keys.</figcaption><details class="island-demo-art"><summary>View original app capture</summary><img id="feature-image" src="assets/island-6.svg" alt="Weather app artwork"></details></figure></div>
   </section>
   <!-- END: Featured Project Section -->
 
@@ -1284,7 +1284,7 @@
       
       let html = '';
       if (data.src && data.subtitle === 'Dynamic Island for Windows') {
-        html += `<div class="island-modal-demo"><div id="modal-feature-simulator"></div><p class="text-center text-xs text-neutral-500 mt-2">Browser simulation · Sample data only.</p><details class="island-demo-art"><summary>View original app artwork</summary><img src="${data.src}" alt="${data.alt || title}"></details></div>`;
+        html += `<div class="island-modal-demo"><div id="modal-feature-simulator"></div><p class="text-center text-xs text-neutral-500 mt-2">Original v1.0 app capture · Sample data only.</p><details class="island-demo-art"><summary>View archived app artwork</summary><img src="${data.src}" alt="${data.alt || title}"></details></div>`;
       } else if (data.src) {
         html += `
           <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">
@@ -1526,7 +1526,8 @@
 })();
 </script><script type="module">
 import {items} from './island-items.js';
-const rail=document.querySelector('#mobile-experience-rail');if(rail)for(const item of items){const b=document.createElement('button');b.type='button';const img=document.createElement('img');img.src=item.src;img.alt=item.alt;img.loading='lazy';const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent='Tap to inspect';b.append(img,title,desc);b.addEventListener('click',()=>window.openProjectModal(item));rail.append(b);}
+import {originalAsset} from './island-simulator.js';
+const rail=document.querySelector('#mobile-experience-rail');if(rail)for(const item of items){const b=document.createElement('button');b.type='button';const img=document.createElement('img');img.src=originalAsset(item.title);img.className="wheel-original-media";img.alt=item.alt;img.loading='lazy';const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent='Tap to inspect';b.append(img,title,desc);b.addEventListener('click',()=>window.openProjectModal(item));rail.append(b);}
 if(typeof toggleService==='function'){toggleService(0,true);toggleService(1,false);}
 </script></body>
 </html>

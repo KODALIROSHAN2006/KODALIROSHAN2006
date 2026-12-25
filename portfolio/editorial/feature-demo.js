@@ -1,5 +1,5 @@
 import { items } from './island-items.js';
-import { mountIslandDemo } from './island-simulator.js';
+import { mountIslandDemo, originalAsset } from './island-simulator.js';
 const controls=document.querySelector('#feature-controls');
 const image=document.querySelector('#feature-image');
 const title=document.querySelector('#feature-title');
@@ -13,7 +13,7 @@ const buttons=items.map(item=>{
 });
 function select(item){
   dispose();title.textContent=item.title;description.textContent=item.description;
-  image.src=item.src;image.alt=item.alt;
+  image.src=originalAsset(item.title);image.alt=item.alt;
   dispose=mountIslandDemo(host,item);
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(items[i]===item)));
 }

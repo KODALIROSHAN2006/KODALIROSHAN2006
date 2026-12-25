@@ -1,4 +1,4 @@
-import { mountIslandDemo } from './island-simulator.js';
+import { mountIslandDemo, originalAsset } from './island-simulator.js';
 /**
  * WorksWheel - 3D Vertical Drum & Ring Portfolio Index Component
  * Vanilla JavaScript Implementation of the WorksWheel React Component
@@ -263,10 +263,10 @@ export function initWorksWheel(container, options = {}) {
     face.style.transformOrigin = "center center";
 
     const img = document.createElement("img");
-    img.src = item.image;
+    img.src = originalAsset(item.title);
     img.alt = item.title;
     img.draggable = false;
-    img.className = "w-full h-full object-cover select-none pointer-events-none";
+    img.className = "w-full h-full wheel-original-media select-none pointer-events-none";
     img.loading = "eager";
 
     face.appendChild(img);
