@@ -16,7 +16,13 @@ const bluetoothDisconnected='assets/app-captures/bluetooth-disconnected.webp';
 const FRAME='clamp(250px, 33.6vw, 430px)';
 host.style.display='grid';
 host.style.gridTemplateColumns='minmax(0,1fr)';
-host.style.minHeight=window.innerWidth<=480?'clamp(190px,72vw,348px)':FRAME;
+const frameHeight=window.innerWidth<=480?'clamp(190px,72vw,348px)':FRAME;
+host.style.minHeight=frameHeight;
+host.style.boxSizing='border-box';
+host.style.background='#161616';
+host.style.border='1px solid #383838';
+host.style.borderRadius=window.innerWidth<=480?'13px':'18px';
+host.style.overflow='hidden';
 
 const buttons=items.map((item,index)=>{
   const button=document.createElement('button');
@@ -51,12 +57,37 @@ function updateLabels(index){
   if(image){image.src=originalAsset(item.title);image.alt='';}
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
 }
+// Each actual app capture opens from a compact pill with a spring settle,
+ // and collapses back to a pill on exit. The surrounding panel never moves.
+function popupIn(layer){
+  const img=layer?.el.querySelector('img');
+  if(!img||layer.destroyed)return;
+  layer.animation?.cancel();
+  img.classList.remove('island-popup-motion');
+  if(reduced.matches||typeof img.animate!=='function')return;
+  layer.animation=img.animate([
+    {opacity:0,transform:'translateY(-8px) scale(.72)',clipPath:'inset(42% 37% round 999px)',offset:0},
+    {opacity:1,transform:'translateY(0px) scale(1.035)',clipPath:'inset(0% round 18px)',offset:.70},
+    {opacity:1,transform:'translateY(0px) scale(1)',clipPath:'inset(0% round 0px)',offset:1}
+  ],{duration:420,easing:'cubic-bezier(.18,.85,.28,1)',fill:'both'});
+}
+function popupOut(layer){
+  const img=layer?.el.querySelector('img');
+  if(!img||layer.destroyed)return;
+  layer.animation?.cancel();
+  if(reduced.matches||typeof img.animate!=='function'){layer.el.style.opacity='0';return;}
+  layer.animation=img.animate([
+    {opacity:1,transform:'translateY(0px) scale(1)',clipPath:'inset(0% round 0px)'},
+    {opacity:0,transform:'translateY(-5px) scale(.78)',clipPath:'inset(42% 37% round 999px)'}
+  ],{duration:200,easing:'cubic-bezier(.55,0,.8,.5)',fill:'both'});
+}
 function destroy(layer){
   if(!layer||layer.destroyed)return;
   layer.destroyed=true;
   clearTimeout(layer.timer);
   clearTimeout(layer.retireTimer);
   clearTimeout(layer.bluetoothTimer);
+  layer.animation?.cancel();
   layer.dispose();
   layer.el.remove();
   retiring.delete(layer);
@@ -91,15 +122,20 @@ function select(index){
   if(incoming){destroy(incoming);incoming=null;}
   // Keep the outgoing popup visible until the next asset is ready.
   const el=document.createElement('div');
-  el.style.cssText='grid-area:1 / 1;min-width:0;opacity:0;transition:opacity 220ms ease;pointer-events:none;align-self:center';
+  el.style.cssText='grid-area:1 / 1;min-width:0;opacity:0;transition:none;pointer-events:none;align-self:center';
   if(reduced.matches)el.style.transition='none';
   host.append(el);
   const item=items[index];
   const layer={el,dispose:mountIslandDemo(el,item,{bluetoothInterval:0}),destroyed:false,timer:0,retireTimer:0,bluetoothTimer:0};
   incoming=layer;
   const stage=el.querySelector('.island-stage');
-  if(stage)stage.style.height=window.innerWidth<=480?'clamp(190px,72vw,348px)':FRAME;
+  if(stage){
+    stage.style.height=`calc(${frameHeight} - 2px)`;
+    stage.style.background='transparent';
+    stage.style.borderColor='transparent';
+  }
   const img=el.querySelector('img');
+  if(img){img.classList.remove('island-popup-motion');img.style.willChange='transform, opacity';}
   let fallback=false,finished=false;
   function reveal(){
     if(finished||ticket!==generation||layer.destroyed)return;
@@ -113,11 +149,12 @@ function select(index){
     requestAnimationFrame(()=>{
       if(layer.destroyed)return;
       el.style.opacity='1';
+      popupIn(layer);
       if(old&&!old.destroyed){
         old.el.style.pointerEvents='none';
-        old.el.style.opacity='0';
+        popupOut(old);
         retiring.add(old);
-        old.retireTimer=setTimeout(()=>destroy(old),reduced.matches?0:250);
+        old.retireTimer=setTimeout(()=>destroy(old),reduced.matches?0:220);
       }
     });
     if(item.title==='Bluetooth'&&!reduced.matches&&img){
@@ -125,6 +162,10 @@ function select(index){
         if(layer.destroyed||current!==layer)return;
         img.src=bluetoothDisconnected;
         img.alt='Bluetooth — original disconnected popup';
+        let played=false;
+        const showDisconnected=()=>{if(!played&&current===layer){played=true;popupIn(layer);}};
+        img.addEventListener('load',showDisconnected,{once:true});
+        if(img.complete&&img.naturalWidth)showDisconnected();
       },2000);
     }
     preloadNext();
