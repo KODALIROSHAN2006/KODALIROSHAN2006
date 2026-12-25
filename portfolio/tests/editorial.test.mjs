@@ -26,7 +26,7 @@ test('header and footer link order, project CTA, streamlined showcase and two-do
  assert.ok(header.indexOf('title="LinkedIn"')<header.indexOf('title="GitHub"')&&header.indexOf('title="GitHub"')<header.indexOf('title="Instagram"'));
  const footer=page.slice(page.indexOf('<!-- Action Button Pills -->'),page.indexOf('<!-- Bottom Credits Bar -->'));
  assert.ok(footer.indexOf('LINKEDIN')<footer.indexOf('GITHUB')&&footer.indexOf('GITHUB')<footer.indexOf('INSTAGRAM')&&footer.indexOf('INSTAGRAM')<footer.indexOf('CONTACT ME'));
- assert.match(page,/Explore My Project/);assert.doesNotMatch(page,/id="flex-carousel-container"/);
+ assert.match(page,/View Projects/);assert.doesNotMatch(page,/id="flex-carousel-container"/);
  assert.match(page,/id="works-wheel-container"/);assert.match(page,/id="works-wheel-prev-btn"/);
  assert.equal((page.match(/class="accordion-item/g)||[]).length,2);assert.doesNotMatch(page,/id="service-2"|class="tool-tile"|Python Desktop/i);assert.match(page,/id="service-0"/);assert.match(page,/id="service-1"/);
 });
@@ -47,7 +47,9 @@ test('shared nine-feature simulator, single project numbering and independently 
  assert.match(page,/id="works-wheel-open-btn"/);assert.match(wheel,/dragDelta>6&&!stageEl.hasPointerCapture/);assert.match(wheel,/mountIslandDemo\(demo,items\[index\],\{compact:true\}\)/);
  assert.doesNotMatch(simulator,/getUserMedia|navigator\.bluetooth|fetch\(/);
  for(const title of featureNames)assert.ok(existsSync("editorial/"+originalAsset(title)),title);
- assert.match(originalAsset('Music'),/music\.webp$/);assert.match(originalAsset('Timer'),/timer\.webp$/);assert.match(originalAsset('Privacy'),/privacy\.webp$/);assert.doesNotMatch(simulator,/type='range'|setInterval|\.gif\W/);
+ assert.match(originalAsset('Music'),/music\.webp$/);assert.match(originalAsset('Timer'),/timer\.webp$/);assert.match(originalAsset('Privacy'),/privacy\.webp$/);assert.doesNotMatch(simulator,/type='range'|getUserMedia/);assert.match(simulator,/music-falling-stars\.gif/);
 });
 
 test('desktop preview removed and popup showcase labels kept clean',()=>{assert.doesNotMatch(page,/readme-laptop-crop|DESKTOP PREVIEW|03-featured-project\.svg/);assert.match(page,/POPUP SHOWCASE/);assert.match(page,/aria-label="View Popup"/);});
+
+test("hero uses a locally hosted condensed display font and one project action",()=>{assert.match(page,/oswald-portfolio\.ttf/);assert.match(page,/class="hero-identity/);assert.doesNotMatch(page,/CURRENT FOCUS/);assert.ok(existsSync("editorial/assets/fonts/oswald-portfolio.ttf"));});

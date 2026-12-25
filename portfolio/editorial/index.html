@@ -413,6 +413,42 @@
 @media(prefers-reduced-motion:reduce){.case-primary,.case-secondary{transition:none}}
 </style><style>
 .tool-line{display:flex;gap:13px;align-items:baseline;margin:4px 0 18px}.tool-line-label{flex:0 0 124px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#656565}.tool-pills{display:flex;flex-wrap:wrap;gap:7px}.tool-pills span{display:inline-flex;font-size:11px;font-weight:500;border:1px solid #d2d2d2;border-radius:99px;padding:6px 10px;color:#333;background:#fafafa}.accordion-item.active .tool-line-label{color:#c5c5c5}.accordion-item.active .tool-pills span{background:#1b1b1b;color:#efefef;border-color:#555}.accordion-item.active .accordion-content>div:last-child{border-top-color:#444}.accordion-item.active .accordion-content button{color:#fff}.case-stack{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 4px}.case-stack>span{font-size:10px;letter-spacing:.12em;font-weight:700;color:#666}.case-stack>div{display:flex;flex-wrap:wrap;gap:7px}.case-stack a{border:1px solid #ddd;background:#fafafa;font-size:11px;font-weight:650;padding:8px 12px;border-radius:99px;color:#222}.case-stack a:hover{border-color:#111;background:#111;color:white}@media(max-width:767px){.tool-line{flex-direction:column;gap:7px}.tool-line-label{flex:0 0 auto}.tool-pills span{font-size:11px}.case-stack{align-items:flex-start}}
+@font-face{font-family:"Oswald Portfolio";src:url("assets/fonts/oswald-portfolio.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+#home{--hero-available:max(0px,calc(100svh - var(--site-header-height)));position:relative;min-height:var(--hero-available);overflow:hidden}
+#home #hero-title{font-family:"Oswald Portfolio","Arial Narrow",sans-serif;font-weight:400;font-size:clamp(3rem,min(21vw,calc(var(--hero-available)*.42)),21rem);line-height:1;letter-spacing:0;margin:0}
+#home #hero-title .hero-portfolio-line{height:1.12em;overflow:visible}
+#home .hero-portfolio-word{line-height:1;letter-spacing:.005em;font-weight:400;-webkit-text-stroke:.3px transparent;background:linear-gradient(to bottom,#0b0b0b 0%,#0b0b0b 66%,#4f4f4f 85%,#999 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;mask-image:radial-gradient(ellipse 22% 29% at 50% 112%,transparent 0%,rgba(0,0,0,.7) 70%,#000 100%);-webkit-mask-image:radial-gradient(ellipse 22% 29% at 50% 112%,transparent 0%,rgba(0,0,0,.7) 70%,#000 100%);transform:scaleY(.85);transform-origin:50% 0%;transition:transform 1s cubic-bezier(.18,.78,.2,1)}
+#home #hero-title.hero-title-active .hero-portfolio-word{transform:scaleY(1.31)}
+#home:has(.hero-title-active) .hero-portfolio-word{transform:scaleY(1.31)}
+#home .hero-identity{display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;min-width:0}
+#home .hero-identity strong{font-size:clamp(13px,1.35vw,19px);font-weight:750;letter-spacing:.02em;color:#171717}
+#home .hero-identity span{font-size:clamp(10px,.94vw,13px);font-weight:500;color:#666;letter-spacing:.035em}
+#home .hero-project-action{display:flex;align-items:flex-end;justify-content:flex-end}
+#home .hero-project-action .hero-cta{font-size:clamp(11px,1vw,14px);min-height:44px;margin:0;padding:13px 22px;white-space:nowrap}
+@media(min-width:768px){
+#home{display:block;min-height:max(520px,var(--hero-available));padding:0!important}
+#home>div:first-child{position:absolute;top:clamp(5px,1.6svh,20px);left:0;width:100%;margin:0!important}
+#home>.grid{position:absolute;bottom:0;left:clamp(24px,5vw,72px);right:clamp(24px,5vw,72px);width:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:10px!important;align-items:end;margin:0!important}
+#home>.grid>div{grid-column:auto!important}
+#home .approved-portrait-column{margin:0!important;align-self:end}
+#home .approved-portrait.hero-portrait-mask{width:min(100%,42vw,600px,calc(var(--hero-available)*.69))!important;height:auto!important}
+#home .hero-identity,#home .hero-project-action{padding:0 0 clamp(45px,11.6svh,108px)!important}
+}
+@media(max-width:767px){
+#home{display:flex;flex-direction:column;justify-content:center;min-height:var(--hero-available);padding:16px 16px 24px!important}
+#home>div:first-child{margin:0 0 5px!important}
+#home #hero-title{font-size:clamp(3rem,21vw,10rem)}
+#home #hero-title .hero-portfolio-line{height:1.56em}
+#home #hero-title.hero-title-active .hero-portfolio-word{transform:scaleY(1.75)}
+#home>.grid{margin:0!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;align-items:center}
+#home .approved-portrait-column{grid-column:1/-1;margin:0!important}
+#home .approved-portrait.hero-portrait-mask{width:min(86vw,420px,calc(var(--hero-available)*.6))!important}
+#home .hero-identity{align-items:flex-start!important;text-align:left!important;padding-left:6px!important;gap:5px}
+#home .hero-identity span{font-size:10px;max-width:160px;line-height:1.5}
+#home .hero-project-action{align-items:flex-end!important;justify-content:center!important;padding-right:6px!important}
+#home .hero-project-action .hero-cta{white-space:normal;text-align:center;padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){#home .hero-portfolio-word{transform:scaleY(1.31)!important;transition:none!important}}
 </style><link rel="stylesheet" href="./island-simulator.css">
 </head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
@@ -686,15 +722,10 @@
     <!-- Center Headshot & Symmetrical Content Grid -->
     <div class="relative grid grid-cols-1 md:grid-cols-12 items-center mt-2 md:-mt-6">
       
-      <!-- Left Column: Designer info & Arrow -->
-      <div class="md:col-span-3 flex flex-col items-start md:items-start pl-2 md:pl-6 order-2 md:order-1 pt-6 md:pt-0">
-        <span class="text-xs font-bold tracking-wider uppercase text-neutral-800 mb-6">KODALI ROSHAN<br><small>AI / ML ENGINEERING</small></span>
-        <a class="circle-btn w-14 h-14 md:w-16 md:h-16 border-neutral-300" href="#about" aria-label="Scroll to About Section">
-          <svg class="w-5 h-5 text-neutral-800 transform rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </a>
-        <a class="hero-cta" href="#project">Explore My Project <span aria-hidden="true">↗</span></a>
+      <!-- Minimal identity -->
+      <div class="hero-identity md:col-span-3 order-2 md:order-1">
+        <strong>KODALI ROSHAN</strong>
+        <span>AI &amp; ML / WEB DEVELOPMENT</span>
       </div>
 
       <!-- Center Column: Stylized Black and White Headshot (in front of text) -->
@@ -706,13 +737,9 @@
         </div>
       </div>
 
-      <!-- Right Column: Current Focus -->
-      <div class="md:col-span-3 flex flex-col items-start md:items-end text-left order-3 pt-6 md:pt-0 pr-2 md:pr-6">
-        <div class="hero-focus">
-          <span class="focus-label">CURRENT FOCUS</span>
-          <a href="#services" onclick="selectService(0)">AI &amp; ML</a>
-          <a href="#services" onclick="selectService(1)">WEB DEVELOPMENT</a>
-        </div>
+      <!-- One clear project action -->
+      <div class="hero-project-action md:col-span-3 order-3">
+        <a class="hero-cta" href="#project">View Projects <span aria-hidden="true">↗</span></a>
       </div>
 
     </div>
@@ -999,7 +1026,7 @@
       <article><span>THE APPROACH</span><h3>One compact space.</h3><p>A minimal overlay presents timely information and controls without replacing the active workspace.</p></article>
       <article><span>THE RESULT</span><h3>Practical interactions.</h3><p>Weather, timer, media, Bluetooth, charging, privacy and optional AI integration are brought together in one product.</p></article>
     </div>
-    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">POPUP SHOWCASE</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to view its original screenshot.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Original v1.0 app captures · Sample data · Full, uncropped popup screenshots.</figcaption><img id="feature-image" src="assets/app-captures/weather.webp" alt="" hidden></figure></div>
+    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">POPUP SHOWCASE</p><h3 id="feature-title">Weather</h3><p id="feature-description" aria-live="polite">Choose a feature to view its original popup preview.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><div id="feature-simulator"></div><figcaption>Original v1.0 app captures · Sample data · Original GIFs and popup entrance animations.</figcaption><img id="feature-image" src="assets/app-captures/weather.webp" alt="" hidden></figure></div>
   </section>
   <!-- END: Featured Project Section -->
 
@@ -1010,7 +1037,7 @@
       <div>
         <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
           APP EXPERIENCES
-        </h2><p class="text-neutral-600 mt-3">Explore original popup screenshots from the same Dynamic Island project.</p>
+        </h2><p class="text-neutral-600 mt-3">Explore original app popup previews from the same Dynamic Island project.</p>
       </div>
     </div>
 
@@ -1284,7 +1311,7 @@
       
       let html = '';
       if (data.src && data.subtitle === 'Dynamic Island for Windows') {
-        html += `<div class="island-modal-demo"><div id="modal-feature-simulator"></div><p class="text-center text-xs text-neutral-500 mt-2">Original v1.0 app screenshot · Sample data only.</p></div>`;
+        html += `<div class="island-modal-demo"><div id="modal-feature-simulator"></div><p class="text-center text-xs text-neutral-500 mt-2">Original v1.0 app popup preview · Sample data only.</p></div>`;
       } else if (data.src) {
         html += `
           <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">
