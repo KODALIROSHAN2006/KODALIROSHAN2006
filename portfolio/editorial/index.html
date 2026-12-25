@@ -1601,7 +1601,7 @@
   </script>
   <script type="module" src="./scroll-expand-media.js?v=1e2848ea"></script>
   <script type="module" src="./experience-section.js?v=43e2bb90"></script>
-<script type="module" src="./feature-demo.js?v=sequence3"></script><script>
+<script type="module" src="./feature-demo.js?v=sequence4"></script><script>
 (function(){
  const header=document.querySelector('header[data-purpose="site-navigation"]');
  if(!header)return;
@@ -1612,7 +1612,7 @@
 })();
 </script><script type="module">
 import {items} from './island-items.js';
-import {originalAsset} from './island-simulator.js?v=popup2';
+import {originalAsset} from './island-simulator.js?v=popup3';
 const rail=document.querySelector('#mobile-experience-rail');if(rail)for(const item of items){const b=document.createElement('button');b.type='button';const img=document.createElement('img');img.src=originalAsset(item.title);img.className="wheel-original-media";img.alt=item.alt;img.loading='lazy';const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent='Tap to inspect';b.append(img,title,desc);b.addEventListener('click',()=>window.openProjectModal(item));rail.append(b);}
 if(typeof toggleService==='function'){toggleService(0,true);toggleService(1,false);}
 </script><script id="monochrome-interactions">
