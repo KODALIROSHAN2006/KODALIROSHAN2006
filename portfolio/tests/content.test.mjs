@@ -23,15 +23,9 @@ test('terminal dispatches only predefined commands without arbitrary code',()=>{
 test('3D scenes contain actual geometry and fallback implementation',()=>{
  assert.match(scene,/WebGLRenderer/);assert.match(scene,/TorusGeometry/);assert.match(scene,/PerspectiveCamera/);assert.match(scene,/Raycaster/);assert.match(scene,/setPointerCapture/);assert.match(scene,/city-fallback/);
 });
-test('activity snapshot uses the shared public calendar, not a frozen count',()=>{
- const raw=JSON.parse(readFileSync('../assets/obsidian-gold/contribution-snapshot.json','utf8'));
- const counts=Object.values(raw.daily_counts);
- assert.equal(counts.reduce((s,d)=>s+d,0),raw.total);
- assert.equal(Object.keys(raw.daily_counts).sort().at(-1),raw.through);
- assert.match(app,/parseActivitySnapshot/);
- assert.match(app,/fetch\(activityFeed/);
- assert.match(app,/5\*60\*1000/);
- assert.match(app,/Showing the last verified snapshot/);
+test('studio omits activity graphs and hackathon claims while retaining GitHub links',()=>{
+ assert.doesNotMatch(app,/id="activity"|hackathon|Sensor\(a\)/i);
+ assert.match(app,/github/);
 });
 test('technology symbols cover all declared technologies',()=>{
  const icons=JSON.parse(readFileSync('src/icons.ts','utf8').slice(readFileSync('src/icons.ts','utf8').indexOf('=')+1).trim().replace(/;$/,''));

@@ -306,7 +306,7 @@
     }
   </style>
 <style>
-.hero-portrait-mask img{filter:grayscale(1); object-fit:contain;  mask-image:linear-gradient(to bottom,black 0%,black 90%,transparent 100%)}
+.hero-portrait-mask img{filter:grayscale(1) contrast(1.12) brightness(.84); object-fit:contain;  mask-image:linear-gradient(to bottom,black 0%,black 90%,transparent 100%)}
 #sem-bg-img img,#sem-media-img,#sem-media-blur{filter:grayscale(1)}#sem-media-blur{filter:grayscale(1) blur(18px)}
 #hero-title{font-size:clamp(4rem,9.5vw,9.5rem)}.fallback-slider{height:100%;display:flex;align-items:center;gap:16px;padding:28px;overflow-x:auto;scroll-snap-type:x mandatory}.fallback-card{flex:0 0 min(74%,420px);background:#fff;padding:12px;border-radius:18px;scroll-snap-align:center;text-align:left;box-shadow:0 12px 24px #0002}.fallback-card img{width:100%;border-radius:10px;display:block}.fallback-card strong{display:block;padding:12px}
 .activity-grid{display:grid;grid-template-columns:repeat(53,minmax(5px,1fr));grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;margin:22px 0;overflow:auto}.activity-grid button{width:100%;min-width:5px;aspect-ratio:1;border-radius:2px;border:1px solid #ddd}.activity-grid button:focus-visible{outline:2px solid #000}.activity-grid button.selected{outline:2px solid #666}
@@ -319,7 +319,7 @@
 </style><style>
 .skip-link{position:fixed;top:8px;left:8px;padding:10px;background:white;color:#111;z-index:100;transform:translateY(-200%)}.skip-link:focus{transform:none}
 .feature-demo{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:center;background:#111;color:#fff;border-radius:28px;padding:32px;margin:28px 0;overflow:hidden}.demo-kicker{font-size:10px;font-weight:700;letter-spacing:.18em;color:#bbb}.feature-demo h3{font-size:clamp(24px,4vw,52px);font-weight:800;margin:10px 0}.feature-demo p{font-size:14px;color:#dedede}.feature-controls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.feature-controls button{border:1px solid #555;border-radius:99px;padding:8px 12px;font-size:12px}.feature-controls button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}.demo-link{display:inline-block;font-size:12px;text-decoration:underline;text-underline-offset:4px}.feature-demo figure{margin:0}.feature-demo img{display:block;width:100%;height:auto;border-radius:16px}.feature-demo figcaption{font-size:10px;letter-spacing:.02em;color:#bbb;margin-top:12px}button:focus-visible,a:focus-visible{outline:2px solid #888;outline-offset:3px}@media(max-width:767px){.feature-demo{grid-template-columns:1fr;gap:20px;padding:20px;border-radius:20px}}
-</style></head>
+</style><style>.skill-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.skill-cards article{border:1px solid #ddd;padding:26px;border-radius:22px;background:white}.skill-cards span{font-size:11px;letter-spacing:.12em;color:#777}.skill-cards h3{font-size:22px;line-height:1.15;font-weight:800;margin:18px 0 10px}.skill-cards p{font-size:14px;line-height:1.6;color:#555}@media(max-width:767px){.skill-cards{grid-template-columns:1fr}.skill-cards article{padding:22px}}@media(max-width:1100px){header[data-purpose="site-navigation"] nav{display:none!important}#mobile-menu-btn{display:flex!important}}</style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
   <!-- BEGIN: ECHO. Loading Screen with Orbital Wavy Dot -->
@@ -527,7 +527,7 @@
       <a id="nav-experience" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
       <a id="nav-projects" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">PROJECTS</a>
       <a id="nav-landing-pages" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#landing-pages">APP EXPERIENCES</a>
-      <a id="nav-services" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">TOOLKIT</a><a class="nav-link px-3 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#activity">ACTIVITY</a>
+      <a id="nav-skills" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#skills">SKILLS</a><a id="nav-services" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">TOOLKIT</a>
     </nav>
 
     <!-- Right Social & Menu Links -->
@@ -573,7 +573,7 @@
           <a onclick="toggleMobileMenu()" href="#experience" class="py-2 border-b border-neutral-100 hover:text-neutral-500">EXPERIENCE</a>
           <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-neutral-100 hover:text-neutral-500">PROJECTS</a>
           <a onclick="toggleMobileMenu()" href="#landing-pages" class="py-2 border-b border-neutral-100 hover:text-neutral-500">APP EXPERIENCES</a>
-          <a onclick="toggleMobileMenu()" href="#services" class="py-2 border-b border-neutral-100 hover:text-neutral-500">TOOLKIT</a><a onclick="toggleMobileMenu()" href="#activity" class="py-2 border-b border-neutral-100 hover:text-neutral-500">ACTIVITY</a>
+          <a onclick="toggleMobileMenu()" href="#skills" class="py-2 border-b border-neutral-100 hover:text-neutral-500">SKILLS</a><a onclick="toggleMobileMenu()" href="#services" class="py-2 border-b border-neutral-100 hover:text-neutral-500">TOOLKIT</a>
           <a onclick="toggleMobileMenu(); openContactModal();" href="javascript:void(0)" class="py-2 text-black hover:underline">CONTACT</a>
         </nav>
       </div>
@@ -616,7 +616,7 @@
       <div class="md:col-span-6 flex justify-center order-1 md:order-2 relative z-10 -mt-16 md:-mt-36">
         <div class="relative w-[320px] h-[400px] md:w-[480px] md:h-[580px] flex items-end justify-center hero-portrait-mask">
           <img src="assets/roshan-portrait.svg" 
-               alt="Kodali Roshan — Developer & Designer" 
+               alt="Kodali Roshan in a monochrome silhouette"
                class="w-full h-full object-contain object-bottom pointer-events-none select-none transition-transform duration-700 hover:scale-[1.02]">
         </div>
       </div>
@@ -679,8 +679,8 @@
       <!-- Background Ambient with dynamic opacity: 1 - scrollProgress (Previous Starry Night Castle Background) -->
       <div id="sem-bg-img" class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out" style="will-change: opacity; transform: translateZ(0);">
         <img
-          src="assets/roshan-rock.svg"
-          alt="Monochrome rock texture"
+          src="assets/echo-about-background.webp"
+          alt="ECHO atmospheric night castle background"
           class="w-full h-full object-cover object-center"
         />
         <div class="absolute inset-0 bg-black/25"></div>
@@ -701,15 +701,15 @@
               <!-- Crisp Base Image (GPU accelerated) -->
               <img
                 id="sem-media-img"
-                src="assets/about-roshan.svg"
-                alt="Kodali Roshan — developer portrait"
+                src="assets/echo-about-media.webp"
+                alt="ECHO floating light artwork"
                 class="w-full h-full object-cover rounded-xl transition-none"
                 style="transform: scale(1.02) translateZ(0); transform-origin: center; backface-visibility: hidden;"
               />
               <!-- Pre-blurred Layer for 120 FPS GPU-accelerated Unblur (fades out opacity smoothly on scroll) -->
               <img
                 id="sem-media-blur"
-                src="assets/about-roshan.svg"
+                src="assets/echo-about-media.webp"
                 alt=""
                 aria-hidden="true"
                 class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"
@@ -828,7 +828,7 @@
       <header class="relative z-30 w-full px-6 md:px-14 pt-6 pb-4 flex items-center justify-between border-b border-white/[0.08] backdrop-blur-md bg-[#070709]/80">
         <div class="flex items-center gap-4">
           <span id="exp-hud-phase" class="text-[11px] font-semibold tracking-widest uppercase text-neutral-400">
-            ISTE COORDINATOR
+            EDUCATION
           </span>
         </div>
 
@@ -857,113 +857,39 @@
                 WHERE<br>I'VE BEEN
               </h2>
               <p class="text-base sm:text-lg md:text-xl text-neutral-300 leading-relaxed max-w-xl font-normal">
-                My academic and leadership journey.
+                Education and leadership, in distinct chapters.
               </p>
             </div>
           </div>
 
-          <!-- ================= CHAPTER 01: LEARNING (90vw - 190vw) ================= -->
-          <div class="exp-panel relative flex-shrink-0 w-[105vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
-            <!-- Background Parallax Date Typography -->
-            <div
-              class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none will-change-transform"
-              data-parallax-factor="0.15"
-            >
-              JAN — AUG 2026
-            </div>
-
+          <!-- Education only -->
+          <section id="education" class="exp-panel relative flex-shrink-0 w-[105vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center" aria-labelledby="education-heading">
+            <div class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none" data-parallax-factor="0.15">EDUCATION</div>
             <div class="relative z-10 max-w-4xl">
-              <!-- Eyebrow & Date -->
-              <div class="flex items-center gap-4 mb-4">
-                <span class="text-xs font-semibold tracking-widest uppercase text-neutral-400">
-                  JAN — AUG 2026
-                </span>
-                <span class="h-[1px] w-12 bg-white/20"></span>
-                <span class="text-xs font-bold tracking-widest uppercase text-white">
-                  ISTE COORDINATOR
-                </span>
-              </div>
-
-              <!-- Oversized Typographic Role Title -->
-              <h3 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">
-                STUDENT<br>LEADERSHIP
-              </h3>
-
-              <!-- Narrative Summary -->
-              <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">
-                Coordinated technical activities with ISTE, while pursuing computer science and AI/ML engineering.
-              </p>
-
-              <!-- Milestone Specifications (Hairline Grid) -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl mb-8">
-                <div>
-                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">MILESTONE 01</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Former ISTE coordinator</div>
-                </div>
-                <div>
-                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">MILESTONE 02</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">B.Tech CSE (AI &amp; ML), Mohan Babu University</div>
-                </div>
-                <div>
-                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">MILESTONE 03</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Learning Python, AI and modern web technologies</div>
-                </div>
+              <p class="text-xs font-semibold tracking-widest uppercase text-neutral-400 mb-4">01 / EDUCATION · CURRENTLY PURSUING</p>
+              <h3 id="education-heading" class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">ACADEMIC<br>FOUNDATIONS</h3>
+              <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">B.Tech in Computer Science and Engineering, with specialization in Artificial Intelligence and Machine Learning.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl">
+                <div><div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">UNIVERSITY</div><div class="text-sm text-neutral-200">Mohan Babu University, Tirupati</div></div>
+                <div><div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">DEGREE</div><div class="text-sm text-neutral-200">Bachelor of Technology</div></div>
+                <div><div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">SPECIALIZATION</div><div class="text-sm text-neutral-200">CSE · AI &amp; ML</div></div>
               </div>
             </div>
-          </div>
-
-          <!-- ================= CHAPTER 02: FREELANCE (190vw - 290vw) ================= -->
-          <div class="exp-panel relative flex-shrink-0 w-[105vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
-            <!-- Background Parallax Date Typography -->
-            <div
-              class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none will-change-transform"
-              data-parallax-factor="0.15"
-            >
-              SEP 2026 — PRESENT
-            </div>
-
+          </section>
+          <!-- Leadership only -->
+          <section id="leadership" class="exp-panel relative flex-shrink-0 w-[105vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center" aria-labelledby="leadership-heading">
+            <div class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none" data-parallax-factor="0.15">LEADERSHIP</div>
             <div class="relative z-10 max-w-4xl">
-              <!-- Eyebrow & Date -->
-              <div class="flex items-center gap-4 mb-4">
-                <span class="text-xs font-semibold tracking-widest uppercase text-neutral-400">
-                  SEP 2026 — PRESENT
-                </span>
-                <span class="h-[1px] w-12 bg-white/20"></span>
-                <span class="text-xs font-bold tracking-widest uppercase text-white">
-                  CODING CLUB &amp; CII Yi YUVA
-                </span>
-                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/20 text-[10px] font-semibold uppercase text-neutral-300">
-                  LEADERSHIP
-                </span>
-              </div>
-
-              <!-- Oversized Typographic Role Title -->
-              <h3 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">
-                BUILDING<br>TOGETHER
-              </h3>
-
-              <!-- Narrative Summary -->
-              <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">
-                Coding Club core team and Road Safety Chairperson, CII Yi YUVA. Building useful software alongside collaboration and technical learning.
-              </p>
-
-              <!-- Milestone Specifications (Hairline Grid) -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl mb-8">
-                <div>
-                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">CODING CLUB</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Core team since September 2026</div>
-                </div>
-                <div>
-                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">CII Yi YUVA</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Road Safety Chairperson since November 2026</div>
-                </div>
-                <div>
-                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">ENGINEERING</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Creator of Dynamic Island for Windows</div>
-                </div>
+              <p class="text-xs font-semibold tracking-widest uppercase text-neutral-400 mb-4">02 / COMMUNITY &amp; LEADERSHIP</p>
+              <h3 id="leadership-heading" class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">BUILDING<br>TOGETHER</h3>
+              <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">Student communities, event collaboration and road-safety initiatives.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl">
+                <div><div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">NOV 2026 – PRESENT</div><div class="text-sm font-bold text-white">CII Yi YUVA</div><div class="text-xs text-neutral-300">Road Safety Chairperson</div></div>
+                <div><div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">SEP 2026 – PRESENT</div><div class="text-sm font-bold text-white">The Coding Club</div><div class="text-xs text-neutral-300">Core Team Member</div></div>
+                <div><div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">JAN – AUG 2026</div><div class="text-sm font-bold text-white">ISTE</div><div class="text-xs text-neutral-300">Former Coordinator</div></div>
               </div>
             </div>
-          </div>
+          </section>
 
         </div>
       </div>
@@ -977,7 +903,7 @@
             class="exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/20 text-white bg-white/10 transition-all hover:bg-white/20"
             data-target-progress="0.46"
           >
-            ISTE
+            EDUCATION
           </button>
           <button
             type="button"
@@ -1002,7 +928,7 @@
     </div>
 
     <!-- Dynamic Projects Content Area with FlexCarousel -->
-    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">01 / INTERACTIVE APP SHOWCASE</p><h3 id="feature-title">Weather</h3><p id="feature-description">Choose a feature to inspect its actual app artwork.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div><a href="./studio.html#project" class="demo-link">Open the original interactive engineering studio ↗</a></div><figure><img id="feature-image" src="assets/island-6.svg" alt="Weather app artwork"><figcaption>Real application artwork · Sample device data, not connected to your PC.</figcaption></figure></div><div id="projects-content" class="w-full">
+    <div id="feature-demo" class="feature-demo"><div><p class="demo-kicker">01 / INTERACTIVE APP SHOWCASE</p><h3 id="feature-title">Weather</h3><p id="feature-description">Choose a feature to inspect its actual app artwork.</p><div id="feature-controls" class="feature-controls" aria-label="App feature selector"></div></div><figure><img id="feature-image" src="assets/island-6.svg" alt="Weather app artwork"><figcaption>Real application artwork · Sample device data, not connected to your PC.</figcaption></figure></div><div id="projects-content" class="w-full">
       <div id="flex-carousel-container" class="rounded-3xl border border-neutral-200 bg-[#EFEFEF] overflow-hidden shadow-inner" style="width: 100%; height: 560px; position: relative;">
         <!-- FlexCarousel mounts here -->
       </div>
@@ -1030,6 +956,13 @@
   </section>
   <!-- END: Landing Pages Featured Projects Section -->
 
+<section id="skills" class="max-w-[1400px] mx-auto px-6 md:px-14 py-20" aria-labelledby="skills-heading">
+<div class="mb-10"><p class="text-xs font-semibold tracking-widest uppercase text-neutral-500 mb-3">DISCIPLINE &amp; CRAFT</p><h2 id="skills-heading" class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">SKILLS</h2><p class="text-neutral-600 mt-3 max-w-xl">Practical engineering capabilities and areas I'm actively developing.</p></div>
+<div class="skill-cards">
+<article><span>01</span><h3>Desktop Engineering</h3><p>Python development, native Windows integration, desktop interface design, debugging and testing.</p></article>
+<article><span>02</span><h3>AI &amp; Machine Learning</h3><p>Machine learning fundamentals, deep learning, NLP and LLM integration — actively learning.</p></article>
+<article><span>03</span><h3>Web Engineering</h3><p>Responsive frontend development, API integration, UI/UX design and deployment.</p></article>
+</div></section>
   <!-- BEGIN: Services Section -->
   <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-20" data-purpose="services-section" id="services">
     <!-- Centered Header -->
@@ -1038,7 +971,7 @@
         TECHNICAL TOOLKIT
       </h2>
       <p class="text-xs md:text-xs uppercase font-medium leading-relaxed tracking-wider text-neutral-500">
-        TECHNOLOGIES I USE AND AREAS I AM ACTIVELY LEARNING.
+        LANGUAGES, FRAMEWORKS AND TOOLS I USE OR STUDY.
       </p>
     </div>
 
@@ -1056,7 +989,7 @@
         </div>
         <div class="accordion-content">
           <p class="text-xs text-neutral-500 leading-relaxed max-w-2xl mb-4">
-            Python, PyTorch, machine learning, deep learning, NLP and LLMs.
+            Python, PyTorch, Jupyter notebooks and provider APIs.
           </p>
           <div class="flex items-center justify-between border-t border-neutral-200 pt-3">
             <span class="text-[11px] font-mono text-neutral-400">PYTHON · PYTORCH · ML · NLP</span>
@@ -1076,7 +1009,7 @@
         </div>
         <div class="accordion-content">
           <p class="text-xs text-neutral-500 leading-relaxed max-w-2xl mb-4">
-            HTML5, CSS3, JavaScript, TypeScript, React, Three.js; FastAPI, Node.js and REST APIs.
+            HTML5, CSS3, JavaScript, TypeScript, React, Three.js, FastAPI and Node.js.
           </p>
           <div class="flex items-center justify-between border-t border-neutral-200 pt-3">
             <span class="text-[11px] font-mono text-neutral-400">HTML · CSS · JS · TS · REACT · THREE.JS</span>
@@ -1096,7 +1029,7 @@
         </div>
         <div class="accordion-content">
           <p class="text-xs text-neutral-300 leading-relaxed max-w-2xl mb-4">
-            Python and PySide6 desktop engineering, SQL and PostgreSQL, Git and GitHub, Docker, Vite and Figma.
+            Python, PySide6/Qt, SQL, PostgreSQL, Git, GitHub, Docker, Vite and Figma.
           </p>
           <div class="flex items-center justify-between border-t border-neutral-800 pt-3">
             <span class="text-[11px] font-mono text-neutral-400">PYTHON · PYSIDE6 · SQL · GIT · DOCKER · VITE</span>
@@ -1109,7 +1042,7 @@
   </section>
   <!-- END: Services Section -->
 
-<section id="activity" class="max-w-[1400px] mx-auto px-6 md:px-14 py-20"><h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900 mb-4">GITHUB ACTIVITY</h2><div class="border border-neutral-300 rounded-3xl p-5 md:p-9 bg-white"><div class="flex flex-wrap justify-between items-center gap-4"><div><div id="activity-total" class="text-5xl font-black">–</div><p id="activity-date" class="text-neutral-600">Loading public activity</p></div><button id="activity-refresh" class="pill-btn px-5 py-3">Refresh data</button></div><p id="activity-status" role="status" class="text-sm text-neutral-600 mt-4"></p><div id="activity-grid" class="activity-grid" aria-label="Daily contributions"></div><label for="activity-range" class="text-sm font-semibold">Inspect a date</label><input id="activity-range" type="range" min="0" max="0" value="0" class="w-full"><p id="activity-selected" role="status"></p><a href="https://github.com/KODALIROSHAN2006?tab=overview">View native GitHub activity</a></div></section>
+
   <!-- BEGIN: Contact / Let's Talk Footer -->
   <footer class="w-full bg-[#0D0D0D] text-white pt-20 pb-12 mt-12" data-purpose="footer-section" id="contact">
     <div class="max-w-[1400px] mx-auto px-6 md:px-14 flex flex-col items-center">
@@ -1491,6 +1424,7 @@
         'about': document.getElementById('nav-about'),
         'experience': document.getElementById('nav-experience'),
         'projects': document.getElementById('nav-projects'),
+        'skills': document.getElementById('nav-skills'),
         'services': document.getElementById('nav-services')
       };
 
@@ -1572,6 +1506,6 @@
   </script>
   <script type="module" src="./scroll-expand-media.js"></script>
   <script type="module" src="./experience-section.js"></script>
-<script type="module" src="./live-activity.js"></script><script type="module" src="./feature-demo.js"></script></body>
+<script type="module" src="./feature-demo.js"></script></body>
 </html>
 

@@ -88,9 +88,9 @@ export async function initExperienceSection() {
       if (currentProgress < 0.30) {
         hudPhase.textContent = "ORIGIN & FOUNDATIONS";
       } else if (currentProgress < 0.65) {
-        hudPhase.textContent = "ISTE COORDINATOR";
+        hudPhase.textContent = "EDUCATION";
       } else {
-        hudPhase.textContent = "CODING CLUB & CII Yi YUVA";
+        hudPhase.textContent = "LEADERSHIP";
       }
     }
 
