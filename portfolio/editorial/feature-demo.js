@@ -1,5 +1,5 @@
 import { items } from './island-items.js';
-import { mountIslandDemo, originalAsset, previewAsset } from './island-simulator.js?v=popup3';
+import { mountIslandDemo, originalAsset, previewAsset } from './island-simulator.js?v=popup4';
 
 const showcase=document.querySelector('#feature-demo');
 const controls=document.querySelector('#feature-controls');
@@ -9,9 +9,10 @@ const description=document.querySelector('#feature-description');
 const host=document.querySelector('#feature-simulator');
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 let modalDispose=()=>{}, activeIndex=0, desiredIndex=0, rotationTimer=0;
-let inView=false, paused=false, controlFocused=false, current=null, incoming=null, preloader=null;
+let inView=false, current=null, incoming=null, preloader=null, bluetoothPreloader=null;
 let generation=0, retiring=new Set();
-const HOLD=4000;
+const durationFor=item=>({Music:3000,Bluetooth:4000,Timer:6100}[item.title]??2000);
+const bluetoothDisconnected='assets/app-captures/bluetooth-disconnected.webp';
 const FRAME='clamp(250px, 33.6vw, 430px)';
 host.style.display='grid';
 host.style.gridTemplateColumns='minmax(0,1fr)';
@@ -34,26 +35,13 @@ const buttons=items.map((item,index)=>{
   return button;
 });
 
-const toggle=document.createElement('button');
-toggle.type='button';
-toggle.textContent='Pause';
-toggle.setAttribute('aria-label','Pause automatic popup rotation');
-toggle.hidden=reduced.matches;
-toggle.onclick=()=>{
-  paused=!paused;
-  toggle.textContent=paused?'Play':'Pause';
-  toggle.setAttribute('aria-label',paused?'Play automatic popup rotation':'Pause automatic popup rotation');
-  updateRotation();
-};
-controls.append(toggle);
-
 function stopRotation(){
   if(rotationTimer){clearTimeout(rotationTimer);rotationTimer=0;}
 }
 function updateRotation(){
   stopRotation();
-  if(!inView||document.hidden||reduced.matches||paused||controlFocused||incoming||!current)return;
-  rotationTimer=setTimeout(()=>select((activeIndex+1)%items.length),HOLD);
+  if(!inView||document.hidden||reduced.matches||incoming||!current)return;
+  rotationTimer=setTimeout(()=>select((activeIndex+1)%items.length),durationFor(items[activeIndex]));
 }
 function updateLabels(index){
   activeIndex=index;
@@ -68,6 +56,7 @@ function destroy(layer){
   layer.destroyed=true;
   clearTimeout(layer.timer);
   clearTimeout(layer.retireTimer);
+  clearTimeout(layer.bluetoothTimer);
   layer.dispose();
   layer.el.remove();
   retiring.delete(layer);
@@ -78,14 +67,20 @@ function clearLayers(){
   destroy(current);current=null;
   retiring.forEach(destroy);
   preloader=null;
+  bluetoothPreloader=null;
 }
 function preloadNext(){
-  if(!inView||document.hidden||reduced.matches||paused)return;
+  if(!inView||document.hidden||reduced.matches)return;
   const url=previewAsset(items[(activeIndex+1)%items.length].title,false);
   preloader=new Image();
   preloader.decoding='async';
   preloader.fetchPriority='low';
   preloader.src=url;
+  if(items[(activeIndex+1)%items.length].title==='Bluetooth'){
+    bluetoothPreloader=new Image();
+    bluetoothPreloader.decoding='async';
+    bluetoothPreloader.src=bluetoothDisconnected;
+  }
 }
 function select(index){
   desiredIndex=index;
@@ -100,7 +95,7 @@ function select(index){
   if(reduced.matches)el.style.transition='none';
   host.append(el);
   const item=items[index];
-  const layer={el,dispose:mountIslandDemo(el,item),destroyed:false,timer:0,retireTimer:0};
+  const layer={el,dispose:mountIslandDemo(el,item,{bluetoothInterval:0}),destroyed:false,timer:0,retireTimer:0,bluetoothTimer:0};
   incoming=layer;
   const stage=el.querySelector('.island-stage');
   if(stage)stage.style.height=window.innerWidth<=480?'clamp(190px,72vw,348px)':FRAME;
@@ -125,6 +120,13 @@ function select(index){
         old.retireTimer=setTimeout(()=>destroy(old),reduced.matches?0:250);
       }
     });
+    if(item.title==='Bluetooth'&&!reduced.matches&&img){
+      layer.bluetoothTimer=setTimeout(()=>{
+        if(layer.destroyed||current!==layer)return;
+        img.src=bluetoothDisconnected;
+        img.alt='Bluetooth — original disconnected popup';
+      },2000);
+    }
     preloadNext();
     updateRotation();
   }
@@ -148,11 +150,8 @@ function setVisibility(visible){
   if(inView&&!document.hidden){if(!current&&!incoming)select(desiredIndex);}
   else{stopRotation();clearLayers();}
 }
-controls.addEventListener('focusin',e=>{controlFocused=e.target!==toggle&&e.target.matches(':focus-visible');if(controlFocused)stopRotation();else updateRotation();});
-controls.addEventListener('focusout',e=>{if(!controls.contains(e.relatedTarget)||e.relatedTarget===toggle){controlFocused=false;updateRotation();}});
 document.addEventListener('visibilitychange',()=>setVisibility(inView));
 reduced.addEventListener?.('change',()=>{
-  toggle.hidden=reduced.matches;
   clearLayers();
   if(inView&&!document.hidden)select(desiredIndex);
   updateRotation();
