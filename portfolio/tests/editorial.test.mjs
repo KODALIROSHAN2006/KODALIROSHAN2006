@@ -52,4 +52,4 @@ test('shared nine-feature simulator, single project numbering and independently 
 
 test('desktop preview removed and popup showcase labels kept clean',()=>{assert.doesNotMatch(page,/readme-laptop-crop|DESKTOP PREVIEW|03-featured-project\.svg/);assert.match(page,/POPUP SHOWCASE/);assert.match(page,/aria-label="View Popup"/);});
 
-test("hero uses a locally hosted Barlow Condensed Medium display font and one project action",()=>{assert.match(page,/barlow-condensed-medium\.ttf/);assert.match(page,/class="hero-identity/);assert.doesNotMatch(page,/CURRENT FOCUS/);assert.ok(existsSync("editorial/assets/fonts/barlow-condensed-medium.ttf"));});
+test("hero uses a locally hosted condensed display font and one project action",()=>{assert.match(page,/oswald-portfolio\.ttf/);assert.match(page,/class="hero-identity/);assert.doesNotMatch(page,/CURRENT FOCUS/);assert.ok(existsSync("editorial/assets/fonts/oswald-portfolio.ttf"));});
