@@ -8,7 +8,7 @@ const names={Music:'music',Bluetooth:'bluetooth',Timer:'timer',Charging:'chargin
 export const featureNames=Object.keys(names);
 export const originalAsset=(title)=>base+(names[title]||'privacy')+'.webp';
 export const previewAsset=(title,reduced=false)=>!reduced&&originalMotion[title]?gifBase+originalMotion[title]:originalAsset(title);
-export function mountIslandDemo(host,item,{compact=false}={}){
+export function mountIslandDemo(host,item,{compact=false,bluetoothInterval=5800}={}){
  if(!host||!names[item.title])return ()=>{};
  host.replaceChildren();host.classList.add('island-simulator');host.classList.toggle('island-compact',compact);
  const stage=document.createElement('div');stage.className='island-stage';
@@ -16,7 +16,7 @@ export function mountIslandDemo(host,item,{compact=false}={}){
  const gif=originalMotion[item.title];
  const img=document.createElement('img');img.className='island-original';img.alt=item.title+' — original v1.0 app popup';img.src=previewAsset(item.title,reduced);img.decoding='async';img.draggable=false;stage.append(img);host.append(stage);
  let cycle=null,connected=true;
- if(!reduced&&!gif){img.classList.add('island-popup-motion');if(item.title==='Bluetooth'){cycle=setInterval(()=>{if(document.hidden||!host.isConnected)return;connected=!connected;img.src=connected?originalAsset(item.title):base+'bluetooth-disconnected.webp';},5800);}}
+ if(!reduced&&!gif){img.classList.add('island-popup-motion');if(item.title==='Bluetooth'&&bluetoothInterval>0){cycle=setInterval(()=>{if(document.hidden||!host.isConnected)return;connected=!connected;img.src=connected?originalAsset(item.title):base+'bluetooth-disconnected.webp';},bluetoothInterval);}}
  // Keep the original popup preview only; no extra screenshot links.
  return ()=>{clearInterval(cycle);host.replaceChildren();};
 }
