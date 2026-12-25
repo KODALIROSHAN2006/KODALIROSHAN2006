@@ -36,7 +36,49 @@ export function initScrollExpandMedia() {
     cache[key] = value;
     el.style[key] = value;
   }
-  if (mediaContainer) mediaContainer.style.contain = 'layout';
+  if (mediaContainer) mediaContainer.style.contain = 'layout paint';
+
+  // Keep the source artwork at a stable aspect ratio and let the compositor
+  // scale/crop it, rather than asking the SVG renderer to re-rasterize it at
+  // every intermediate card width and height.
+  const imageLayers = [mediaImg, mediaBlur].filter(Boolean);
+  const originalLayerStyles = imageLayers.map(el => ({
+    position: el.style.position, left: el.style.left, top: el.style.top,
+    width: el.style.width, height: el.style.height, maxWidth: el.style.maxWidth,
+    maxHeight: el.style.maxHeight, transform: el.style.transform,
+    willChange: el.style.willChange, filter: el.style.filter
+  }));
+  function updateArtworkLayers(currentW, currentH, endW) {
+    if (isMobile) {
+      imageLayers.forEach((el, i) => {
+        Object.entries(originalLayerStyles[i]).forEach(([key, value]) => setStyle(el, key, value));
+      });
+      return;
+    }
+    const layerW = Math.max(1200, Math.ceil(endW));
+    const layerH = layerW / ASPECT_RATIO;
+    // The card is border-box and the responsive max-height is 85vh.
+    const visibleW = Math.max(1, Math.min(currentW, window.innerWidth * .95) - 2);
+    const visibleH = Math.max(1, Math.min(currentH, window.innerHeight * .85) - 2);
+    const scale = Math.max(visibleW / layerW, visibleH / layerH);
+    const closedScale = Math.max(298 / layerW, (Math.min(400, window.innerHeight * .85) - 2) / layerH);
+    for (const el of imageLayers) {
+      const blurred = el === mediaBlur;
+      setStyle(el, 'position', 'absolute');
+      setStyle(el, 'left', '50%');
+      setStyle(el, 'top', '50%');
+      setStyle(el, 'maxWidth', 'none');
+      setStyle(el, 'maxHeight', 'none');
+      setStyle(el, 'width', layerW + 'px');
+      setStyle(el, 'height', layerH + 'px');
+      setStyle(el, 'willChange', 'transform');
+      setStyle(el, 'transform', `translate(-50%, -50%) scale(${(scale * (blurred ? 1.08 : 1)).toFixed(6)}) translateZ(0)`);
+      // A stable blur at the closed-card scale is cached on the fixed layer.
+      // Its original opacity fade is still applied by applyFrame.
+      if (blurred) setStyle(el, 'filter', `blur(${(18 / Math.max(closedScale, .01)).toFixed(2)}px)`);
+    }
+  }
+  for (const el of imageLayers) el.decode?.().catch(() => {});
 
   function applyFrame(progress) {
     const frameKey = `${progress.toFixed(5)}:${window.innerWidth}:${window.innerHeight}:${isMobile}`;
@@ -54,6 +96,7 @@ export function initScrollExpandMedia() {
 
     const currentW = startW + progress * (endW - startW);
     const currentH = startH + progress * (endH - startH);
+    updateArtworkLayers(currentW, currentH, endW);
     const textTranslateX = (progress * (isMobile ? 180 : 150)).toFixed(1);
 
     // Hardware accelerated unblur: smoothly fades out the pre-blurred layer
@@ -109,6 +152,8 @@ export function initScrollExpandMedia() {
 
     // Content reveals smoothly as media finishes expanding
     if (mediaContent) {
+      // Avoid layout of and GPU work for completely hidden text/controls.
+      setStyle(mediaContent, 'contentVisibility', !isMobile && progress < 0.75 ? 'hidden' : 'visible');
       if (progress >= 0.85) {
         const contentFade = Math.min(1, (progress - 0.85) / 0.15);
         setStyle(mediaContent, 'opacity', contentFade.toFixed(3));
