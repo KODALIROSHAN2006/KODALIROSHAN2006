@@ -219,8 +219,9 @@ export function initWorksWheel(container, options = {}) {
   const count = items.length;
   const last = Math.max(count - 1, 0);
 
-  let turn = 0;
-  let target = 0;
+  const mobile = options.mobile === true;
+  let turn = mobile ? 1 : 0;
+  let target = mobile ? 1 : 0;
   let active = 0;
   let stage = { w: container.clientWidth || 800, h: container.clientHeight || 600 };
   let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -241,6 +242,7 @@ export function initWorksWheel(container, options = {}) {
   stageEl.className = "absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:outline-neutral-900 focus-visible:-outline-offset-4 active:cursor-grabbing";
 
   // Wheel (preserve-3d anchor)
+  if(mobile){section.classList.add("wheel-mobile-section");stageEl.classList.add("wheel-mobile-stage");stageEl.style.touchAction="pan-y";}
   const wheelEl = document.createElement("div");
   wheelEl.className = "absolute top-1/2 left-1/2 pointer-events-none";
   wheelEl.style.transformStyle = "preserve-3d";
@@ -320,12 +322,14 @@ export function initWorksWheel(container, options = {}) {
   // Front-card title
   const titleEl = document.createElement("div");
   titleEl.className = "pointer-events-none absolute top-1/2 left-[5%] md:left-[7%] -translate-y-1/2 tracking-tight font-black uppercase text-neutral-900 opacity-0 select-none z-10 max-w-[42%] leading-[1.05]";
+  if(mobile)titleEl.classList.add("wheel-mobile-title");
   titleEl.textContent = items[0] ? items[0].title : "";
   section.appendChild(titleEl);
 
   // Side Index List
   const indexList = document.createElement("ol");
   indexList.className = "text-neutral-500 absolute top-[7%] right-[3%] text-right leading-[1.75] z-20 space-y-0.5 select-none font-mono";
+  if(mobile)indexList.classList.add("wheel-mobile-index");
   const indexButtons = [];
 
   items.forEach((item, i) => {
@@ -355,6 +359,7 @@ export function initWorksWheel(container, options = {}) {
     </svg>
     <span>SCROLL OR DRAG DRUM TO CYCLE</span>
   `;
+  if(mobile){hintPill.classList.add("wheel-mobile-hint");hintPill.textContent="SWIPE LEFT OR RIGHT TO CYCLE";}
   section.appendChild(hintPill);
 
   container.appendChild(section);
@@ -365,7 +370,7 @@ export function initWorksWheel(container, options = {}) {
   function calculateMetrics() {
     const w = stage.w || 800;
     const h = stage.h || 600;
-    const cardW = Math.min(h * CARD_H * CARD_RATIO, w * CARD_MAX_W);
+    const cardW = mobile ? Math.min(h*.52*CARD_RATIO,w*.86) : Math.min(h * CARD_H * CARD_RATIO, w * CARD_MAX_W);
     const cardH = cardW / CARD_RATIO;
     const drumR = cardH * DRUM;
     const ringR = cardH * RING_R;
@@ -407,17 +412,20 @@ export function initWorksWheel(container, options = {}) {
   const ro = new ResizeObserver(() => {
     stage = { w: stageEl.clientWidth, h: stageEl.clientHeight };
     applyMetrics();
+    if(mobile)wakeWheel();
   });
   ro.observe(stageEl);
 
   // Target steering
   function to(next) {
-    target = clamp(next, 0, last + 1);
+    target = clamp(next, mobile ? 1 : 0, last + 1);
+    if(mobile)wakeWheel();
   }
 
   // Wheel interaction
   let settlingTimer = null;
   const onWheel = (event) => {
+    if(mobile)return;
     const delta = event.deltaY;
     const next = target + delta / WHEEL_UNITS;
     // Native listener: cancellable only while inside wheel range so page scrolls on at edges
@@ -435,24 +443,27 @@ export function initWorksWheel(container, options = {}) {
   // Pointer drag interaction
   let isPointerDown = false;
   let dragStartY = 0;
+  let dragStartX = 0;
   let dragDelta = 0;
 
   stageEl.addEventListener("pointerdown", (event) => {
     isPointerDown = true;
     dragStartY = event.clientY;
+    dragStartX = event.clientX;
     dragDelta = 0;
     // Let ordinary card clicks reach their target. Capture only a real drag.
   });
 
   stageEl.addEventListener("pointermove", (event) => {
     if (!isPointerDown) return;
-    const diff = dragStartY - event.clientY;
+    const diff = mobile ? dragStartX - event.clientX : dragStartY - event.clientY;
     dragDelta += Math.abs(diff);
     if(dragDelta>6&&!stageEl.hasPointerCapture(event.pointerId)){
       try{stageEl.setPointerCapture(event.pointerId)}catch(_){}
     }
-    if(dragDelta>6)to(target + diff / DRAG_UNITS);
+    if(dragDelta>6)to(target + diff / (mobile ? Math.max(100,stage.w*.42) : DRAG_UNITS));
     dragStartY = event.clientY;
+    dragStartX = event.clientX;
   });
 
   const endDrag = (event) => {
@@ -461,7 +472,7 @@ export function initWorksWheel(container, options = {}) {
     try {
       stageEl.releasePointerCapture(event.pointerId);
     } catch (_) {}
-    if (target > 1) {
+    if (mobile||target > 1) {
       to(Math.round(target));
     }
   };
@@ -530,10 +541,11 @@ export function initWorksWheel(container, options = {}) {
   // Animation Loop (Single rAF pass writing direct DOM transforms)
   let frameId = 0;
   let isRunning = true;
-
+  let mobileVisible = !mobile;
+  function wakeWheel(){if(isRunning&&(!mobile||mobileVisible)&&!frameId)frameId=requestAnimationFrame(draw);}
   const draw = () => {
-    if (!isRunning) return;
-    frameId = requestAnimationFrame(draw);
+    frameId=0;
+    if (!isRunning||mobile&&!mobileVisible) return;
 
     const gap = target - turn;
     if (Math.abs(gap) < 0.0005) {
@@ -582,21 +594,23 @@ export function initWorksWheel(container, options = {}) {
       active = near;
       updateActiveUI(near);
     }
+    if(!mobile||Math.abs(target-turn)>.0005)wakeWheel();
   };
 
-  showActiveDemo(0);
-  frameId = requestAnimationFrame(draw);
+  let visibilityObserver=null;
+  if(mobile){visibilityObserver=new IntersectionObserver(entries=>{mobileVisible=!!entries[0]?.isIntersecting;if(mobileVisible){showActiveDemo(active);wakeWheel()}else{cancelAnimationFrame(frameId);frameId=0;disposeDemo();const face=cardRefs[demoIndex]?.firstElementChild;face?.querySelector(".wheel-live-demo")?.remove();if(face?.querySelector("img"))face.querySelector("img").hidden=false;demoIndex=-1;}},{rootMargin:"30px"});visibilityObserver.observe(container);}else{showActiveDemo(0);frameId=requestAnimationFrame(draw);}
 
   return {
     to,
     next: () => to(Math.min(last + 1, Math.round(target) + 1)),
-    prev: () => to(Math.max(0, Math.round(target) - 1)),
+    prev: () => to(Math.max(mobile?1:0, Math.round(target) - 1)),
     getActive: () => active,
     destroy: () => {
       isRunning = false;
       disposeDemo();
       cancelAnimationFrame(frameId);
       ro.disconnect();
+      visibilityObserver?.disconnect();
       stageEl.removeEventListener("wheel", onWheel);
       clearTimeout(settlingTimer);
     }
