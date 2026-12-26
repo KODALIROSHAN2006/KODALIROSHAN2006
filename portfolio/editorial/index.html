@@ -2140,15 +2140,15 @@ vec3 room(vec3 R) {
   return col;
 }
 
-vec3 env(vec3 R) {
+vec3 env(vec3 R, float strandness) {
   vec2 rd = normalize(R.xy + vec2(1e-5));
   float keySide = 0.5 + 0.5 * dot(rd, normalize(KEY.xy));
   if (R.z < 0.0) return mix(vec3(0.14) * keySide, vec3(0.0015), smoothstep(0.0, -0.22, R.z));
   vec3 c = vec3(0.0015);
-  c += room(R) * 0.025; // suppress the white window reflection
-  c += vec3(0.65) * 0.60 * softbox(R, normalize(vec3(-0.96, 0.08, 0.2)), vec2(0.75, 0.035), 0.7);
-  c += vec3(0.60) * 0.48 * softbox(R, normalize(vec3(0.95, -0.12, 0.24)), vec2(0.75, 0.035), 0.7);
-  c += vec3(0.60) * 0.42 * softbox(R, normalize(vec3(0.45, 0.55, 0.75)), vec2(0.07, 0.07), 0.5);
+  c += room(R) * mix(0.025, 1.0, strandness); // full reference lighting on tendrils, subdued button body
+  c += vec3(mix(0.39, 7.0, strandness)) * softbox(R, normalize(vec3(-0.96, 0.08, 0.2)), vec2(0.75, 0.035), 0.7);
+  c += vec3(mix(0.288, 5.0, strandness)) * softbox(R, normalize(vec3(0.95, -0.12, 0.24)), vec2(0.75, 0.035), 0.7);
+  c += vec3(mix(0.252, 5.0, strandness)) * softbox(R, normalize(vec3(0.45, 0.55, 0.75)), vec2(0.07, 0.07), 0.5);
   c += vec3(0.1) * softbox(R, normalize(vec3(0.12, 0.25, 1.0)), vec2(0.8, 0.55), 0.2);
   float wall = 1.0 - smoothstep(0.0, 0.1, R.z);
   c += vec3(0.28) * wall * wall * keySide * keySide * keySide;
@@ -2166,7 +2166,7 @@ vec3 shadeLabel(vec2 lu, float sh, float ao) {
   float grad = t < 0.48 ? mix(1.12, 0.74, smoothstep(0.0, 0.48, t))
                         : mix(0.6, 0.95, smoothstep(0.5, 1.0, t));
   vec3 col = silver * grad * (0.82 + 0.18 * sh);
-  col += env(R) * silver * 0.3;
+  col += env(R, 0.0) * silver * 0.3;
   float edge = clamp(length(vec2(mx, my)) * 1.6, 0.0, 1.0);
   float facing = dot(normalize(vec2(mx, my) + 1e-5), normalize(KEY.xy));
   col *= 1.0 - 0.25 * edge * smoothstep(0.0, 0.8, -facing);
@@ -2203,11 +2203,11 @@ vec3 shadeGoo(vec2 p, vec4 g) {
   float ao = occlusion(p, g.z);
 
   vec3 dN = vec3(N.xy, 0.0) * 0.07 + vec3(0.012, 0.008, 0.0);
-  vec3 spec = vec3(env(normalize(R + dN)).r, env(R).g, env(normalize(R - dN)).b) * F * mix(0.5, 1.0, min(sh, ao));
+  vec3 spec = vec3(env(normalize(R + dN), strandness).r, env(R, strandness).g, env(normalize(R - dN), strandness).b) * F * mix(0.5, 1.0, min(sh, ao));
   vec3 Hh = normalize(KEY + V);
   float NdH = max(dot(N, Hh), 0.0), a2 = 0.0025;
   float D = a2 / (3.14159 * pow(NdH * NdH * (a2 - 1.0) + 1.0, 2.0));
-  spec += vec3(0.32) * D * F * 0.065 * sh;
+  spec += mix(vec3(0.0208), vec3(0.9, 0.95, 1.0) * 0.55, strandness) * D * F * sh;
 
   float matte = (1.0 - strandness) * 0.92;
   float ar2 = 0.16;
@@ -2217,7 +2217,7 @@ vec3 shadeGoo(vec2 p, vec4 g) {
              + vec3(0.30) * pow(max(dot(R, cRoom), 0.0), 10.0) * F * 0.30;
   spec = mix(spec, rough, matte);
 
-  vec3 diff = vec3(0.0060) * (1.8 * max(dot(N, KEY), 0.0) * sh + 0.9 * ao);
+  vec3 diff = vec3(mix(0.0060, 0.0007, strandness)) * (1.8 * max(dot(N, KEY), 0.0) * sh + 0.9 * ao);
   vec3 col = diff + spec;
 
   vec2 bq = (p - uBtnP.xy) / uBtnP.zw + N.xy * 1.6;
@@ -2605,7 +2605,6 @@ void main() {
       r = me(`reach`, e, n.x, n.y);
     ((r.lat = t), (r.vol = Math.PI * 1.25 * 1.25 * 170), p.push(r));
   }
-  function spawnReachPack(shape,count){for(let j=0;j<count;j++)he(shape);}
   function ge(e) {
     if (p.length >= f - 6) return;
     let t = xd(-1, 1) * 75,
@@ -2762,10 +2761,7 @@ void main() {
           : [h.x, h.y, _],
       a = null;
     if (e.kind === `reach` && (e.state === `grow` || e.state === `attached`)) {
-      // Keep a central grip with a narrow fan of distinct neighbouring tips.
-      const dx=h.x-n.cx,dy=h.y-n.cy,mag=Math.hypot(dx,dy)||1;
-      const spread=yd(e.lat*.29,-17,17);
-      if (((a = [h.x-dy/mag*spread, h.y+dx/mag*spread, _]), e.state === `attached`)) {
+      if (((a = [h.x, h.y, _]), e.state === `attached`)) {
         let r = ue(h.x, h.y, e.lat, n),
           i = 1 - Math.exp(-t * 1.4);
         ((e.lx += ((r.x - n.cx) / n.hw - e.lx) * i),
@@ -3043,7 +3039,7 @@ void main() {
                 : 0) &&
               v - b > xd(0.03, 0.06) &&
               v - y > 0.15 &&
-              (spawnReachPack(t,e===0?Math.min(3,_d.maxStrands,Math.round(2+Math.max(0,_d.maxStrands-2)*bd(_d.reach,_d.reach*.4,i.d))):1), (b = v)),
+              (he(t), (b = v)),
             p.filter((e) => e.kind === `micro` && e.state !== `recoil`).length <
               Math.round(9 * bd(0.1, 0.8, C)) &&
               v - x > xd(0.03, 0.07) &&
@@ -3667,10 +3663,10 @@ if(supportsVenomInput()&&!motion.matches){
  const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'svg');
  overlay.id='mobile-venom-touch-fallback';overlay.setAttribute('aria-hidden','true');Object.assign(overlay.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'899',overflow:'hidden',display:'none'});
  document.body.append(overlay);
- const strands=Array.from({length:5},(_,i)=>{const p=document.createElementNS(ns,'path');p.setAttribute('fill','none');p.setAttribute('stroke',i===4?'#777':'#171717');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-width',String([6,3.5,2.4,1.5,.9][i]));overlay.append(p);return p});
+ const strands=Array.from({length:5},(_,i)=>{const p=document.createElementNS(ns,'path');p.setAttribute('fill','none');p.setAttribute('stroke',i===4?'#777':'#171717');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-width',String([2.8,2.1,1.7,1.4,1.1][i]));overlay.append(p);return p});
  let selected=null,id=null,last={x:0,y:0},raf=0;
  const closest=(x,y)=>{let best=null,distance=115;for(const e of document.querySelectorAll(elSelector)){if(e.classList.contains('venom-rendered')||e.closest('[id$="-modal"].pointer-events-none'))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(r.width<20||r.height<20||r.bottom<0||r.top>innerHeight||s.visibility==='hidden'||s.display==='none'||Number(s.opacity)===0)continue;const about=e.closest('#sem-media-content');if(about&&Number(getComputedStyle(about).opacity)<.15)continue;let d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<distance){distance=d;best=e}}return best};
- const draw=(x,y,amount=1)=>{if(!selected||selected.classList.contains('venom-rendered')){overlay.style.display='none';return}const r=selected.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy));let nx=dx/len,ny=dy/len;if(len<2){nx=1;ny=0}const edge=Math.min(r.width/2/Math.max(Math.abs(nx),.01),r.height/2/Math.max(Math.abs(ny),.01));const sx=cx+nx*edge*.91,sy=cy+ny*edge*.91;const reach=Math.min(110,Math.max(8,Math.hypot(x-sx,y-sy)))*amount;const ex=sx+nx*reach,ey=sy+ny*reach;overlay.style.display='block';for(let i=0;i<strands.length;i++){const twist=[-9,6,-4,10,0][i]*amount,offset=(i-2)*2.2;const ax=sx-ny*offset,ay=sy+nx*offset;const tx=ex-ny*twist*.55,ty=ey+nx*twist*.55;strands[i].setAttribute('d','M '+ax+','+ay+' C '+(sx+nx*reach*.30-ny*twist)+','+(sy+ny*reach*.30+nx*twist)+' '+(ex-nx*reach*.24+ny*twist)+','+(ey-ny*reach*.24-nx*twist)+' '+tx+','+ty);strands[i].style.opacity=String(amount*(i===4?.6:1))}};
+ const draw=(x,y,amount=1)=>{if(!selected||selected.classList.contains('venom-rendered')){overlay.style.display='none';return}const r=selected.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy));let nx=dx/len,ny=dy/len;if(len<2){nx=1;ny=0}const edge=Math.min(r.width/2/Math.max(Math.abs(nx),.01),r.height/2/Math.max(Math.abs(ny),.01));const sx=cx+nx*edge*.91,sy=cy+ny*edge*.91;const reach=Math.min(110,Math.max(8,Math.hypot(x-sx,y-sy)))*amount;const ex=sx+(x-sx)*amount,ey=sy+(y-sy)*amount;overlay.style.display='block';for(let i=0;i<strands.length;i++){const twist=[-24,18,-12,27,0][i]*amount,offset=(i-2)*4.2;const ax=sx-ny*offset,ay=sy+nx*offset;const tx=ex,ty=ey;strands[i].setAttribute('d','M '+ax+','+ay+' C '+(sx+nx*reach*.30-ny*twist)+','+(sy+ny*reach*.30+nx*twist)+' '+(ex-nx*reach*.24+ny*twist)+','+(ey-ny*reach*.24-nx*twist)+' '+tx+','+ty);strands[i].style.opacity=String(amount*(i===4?.6:1))}};
  const start=e=>{if(e.pointerType!=='touch')return;cancelAnimationFrame(raf);selected=closest(e.clientX,e.clientY);if(!selected)return;id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
  const move=e=>{if(e.pointerType==='mouse'&&fine.matches){selected=closest(e.clientX,e.clientY);if(selected){id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)}else{overlay.style.display='none';id=null}return}if(e.pointerId!==id||!selected)return;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
  const end=e=>{if(e.pointerId!==id)return;id=null;const t=performance.now();const shrink=now=>{const a=Math.max(0,1-(now-t)/220);draw(last.x,last.y,a*a);if(a>0)raf=requestAnimationFrame(shrink);else{overlay.style.display='none';selected=null;raf=0}};raf=requestAnimationFrame(shrink)};
