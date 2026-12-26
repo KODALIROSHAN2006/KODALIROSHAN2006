@@ -1690,7 +1690,7 @@ html{overflow-x:clip}
 import {items} from './island-items.js';
 import {originalAsset} from './island-simulator.js?v=popup4';
 const rail=document.querySelector('#mobile-experience-rail');if(rail)for(const item of items){const b=document.createElement('button');b.type='button';const img=document.createElement('img');img.src=originalAsset(item.title);img.className="wheel-original-media";img.alt=item.alt;img.loading='lazy';const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent='Tap to inspect';b.append(img,title,desc);b.addEventListener('click',()=>window.openProjectModal(item));rail.append(b);}
-if(typeof toggleService==='function'){toggleService(0,true);toggleService(1,false);}
+if(typeof toggleService==='function'){toggleService(0,false);toggleService(1,false);}
 </script><script id="monochrome-interactions">
 /* Selective adaptation of the locally supplied portfolio reference:
    shader interaction and spark renderer, monochrome palette.
