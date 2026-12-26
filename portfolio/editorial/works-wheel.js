@@ -359,7 +359,7 @@ export function initWorksWheel(container, options = {}) {
     </svg>
     <span>SCROLL OR DRAG DRUM TO CYCLE</span>
   `;
-  if(mobile){hintPill.classList.add("wheel-mobile-hint");hintPill.textContent="SWIPE LEFT OR RIGHT TO CYCLE";}
+  if(mobile){hintPill.classList.add("wheel-mobile-hint");hintPill.textContent="SCROLL UP OR DOWN TO CYCLE";}
   section.appendChild(hintPill);
 
   container.appendChild(section);
@@ -425,11 +425,10 @@ export function initWorksWheel(container, options = {}) {
   // Wheel interaction
   let settlingTimer = null;
   const onWheel = (event) => {
-    if(mobile)return;
     const delta = event.deltaY;
     const next = target + delta / WHEEL_UNITS;
     // Native listener: cancellable only while inside wheel range so page scrolls on at edges
-    if (next > 0 && next < last + 1) {
+    if (next > (mobile?1:0) && next < last + 1) {
       event.preventDefault();
     }
     to(next);
@@ -447,6 +446,7 @@ export function initWorksWheel(container, options = {}) {
   let dragDelta = 0;
 
   stageEl.addEventListener("pointerdown", (event) => {
+    if(mobile&&event.pointerType==="touch")return;
     isPointerDown = true;
     dragStartY = event.clientY;
     dragStartX = event.clientX;
@@ -456,12 +456,12 @@ export function initWorksWheel(container, options = {}) {
 
   stageEl.addEventListener("pointermove", (event) => {
     if (!isPointerDown) return;
-    const diff = mobile ? dragStartX - event.clientX : dragStartY - event.clientY;
+    const diff = dragStartY - event.clientY;
     dragDelta += Math.abs(diff);
     if(dragDelta>6&&!stageEl.hasPointerCapture(event.pointerId)){
       try{stageEl.setPointerCapture(event.pointerId)}catch(_){}
     }
-    if(dragDelta>6)to(target + diff / (mobile ? Math.max(100,stage.w*.42) : DRAG_UNITS));
+    if(dragDelta>6)to(target + diff / (mobile ? Math.max(100,stage.h*.42) : DRAG_UNITS));
     dragStartY = event.clientY;
     dragStartX = event.clientX;
   });
@@ -479,6 +479,13 @@ export function initWorksWheel(container, options = {}) {
 
   stageEl.addEventListener("pointerup", endDrag);
   stageEl.addEventListener("pointercancel", endDrag);
+
+  // Touch-only vertical drum drag; native page scroll is available outside the drum and at its ends.
+  let touchTrack=null;
+  const beginTouch=e=>{if(!mobile||e.touches.length!==1)return;const t=e.touches[0];touchTrack={x:t.clientX,y:t.clientY,startX:t.clientX,startY:t.clientY,axis:null};dragDelta=0;};
+  const moveTouch=e=>{if(!touchTrack||e.touches.length!==1)return;const t=e.touches[0];const dx=t.clientX-touchTrack.startX,dy=t.clientY-touchTrack.startY;if(!touchTrack.axis&&Math.max(Math.abs(dx),Math.abs(dy))>7)touchTrack.axis=Math.abs(dy)>Math.abs(dx)?"vertical":"horizontal";if(touchTrack.axis!=="vertical")return;const delta=touchTrack.y-t.clientY;touchTrack.y=t.clientY;dragDelta+=Math.abs(delta);const next=target+delta/Math.max(90,stage.h*.38);if((delta>0&&target>=last+1)||(delta<0&&target<=1))return;if(!e.cancelable)return;e.preventDefault();to(next);};
+  const finishTouch=()=>{if(!touchTrack)return;touchTrack=null;if(dragDelta>6)to(Math.round(target));};
+  if(mobile){stageEl.addEventListener("touchstart",beginTouch,{passive:true});stageEl.addEventListener("touchmove",moveTouch,{passive:false});stageEl.addEventListener("touchend",finishTouch,{passive:true});stageEl.addEventListener("touchcancel",finishTouch,{passive:true});}
 
   // Keyboard navigation
   stageEl.addEventListener("keydown", (event) => {
@@ -612,6 +619,7 @@ export function initWorksWheel(container, options = {}) {
       ro.disconnect();
       visibilityObserver?.disconnect();
       stageEl.removeEventListener("wheel", onWheel);
+      if(mobile){stageEl.removeEventListener("touchstart",beginTouch);stageEl.removeEventListener("touchmove",moveTouch);stageEl.removeEventListener("touchend",finishTouch);stageEl.removeEventListener("touchcancel",finishTouch);}
       clearTimeout(settlingTimer);
     }
   };
