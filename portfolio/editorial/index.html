@@ -530,7 +530,10 @@ html{overflow-x:clip}
  #home .approved-portrait.hero-portrait-mask{width:calc(var(--master-font)*1.394)!important;height:auto!important;max-width:100%}
  #home>.grid>div.hero-project-action{grid-column:1!important;align-items:center!important;justify-content:center!important;padding:0!important;min-width:0;width:100%;justify-self:stretch}
  #home .hero-project-action .hero-cta{min-height:44px;padding:10px 14px;white-space:nowrap}
-}</style></head>
+}
+/* Mobile touch and text-size normalization; preserve the desktop master. */
+@media (max-width:767px){html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.case-meta a{display:inline-flex;align-items:center;min-height:44px;margin-top:1px}}
+</style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
   <!-- BEGIN: ECHO. Loading Screen with Orbital Wavy Dot -->
