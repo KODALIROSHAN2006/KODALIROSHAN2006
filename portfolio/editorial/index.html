@@ -593,6 +593,30 @@ html{overflow-x:clip}
 }
 @media(max-width:767px){.netflix-loader.loader-hidden{transition-duration:.22s!important}}
 @media(max-width:767px){.echo-text{font-size:clamp(1.5rem,8.5vw,3rem)!important}}
+
+/* Phone-only scroll-controlled horizontal journey and 3D drum. */
+#experience.phone-scroll-sequence{height:var(--phone-journey-track,280vh)!important;overflow:visible!important}
+#experience.phone-scroll-sequence #exp-sticky-viewport{position:sticky!important;top:0!important;height:100vh!important;height:100svh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+#experience.phone-scroll-sequence #exp-sticky-viewport>header,#experience.phone-scroll-sequence #exp-sticky-viewport>footer{flex:none!important;padding:8px 14px!important;display:flex!important}
+#experience.phone-scroll-sequence #exp-sticky-viewport>footer>div{flex-wrap:wrap;justify-content:center;gap:5px}
+#experience.phone-scroll-sequence .exp-jump-btn{min-height:34px;padding:6px 8px!important;font-size:9px!important}
+#experience.phone-scroll-sequence .phone-journey-window{flex:1 1 auto!important;min-height:0!important;display:block!important;overflow:hidden!important;touch-action:pan-y!important}
+#experience.phone-scroll-sequence #exp-horizontal-stage{display:flex!important;flex-direction:row!important;align-items:flex-start!important;width:max-content!important;height:auto!important;transform:translate3d(var(--phone-journey-x,0px),0,0)!important}
+#experience.phone-scroll-sequence #exp-horizontal-stage>.exp-panel{width:var(--phone-panel-width,100vw)!important;max-width:var(--phone-panel-width,100vw)!important;flex:0 0 var(--phone-panel-width,100vw)!important;min-height:var(--phone-panel-height,340px)!important;height:auto!important;padding:22px 18px!important;box-sizing:border-box;overflow:hidden;transform:translate3d(0,var(--phone-panel-y,0px),0)}
+#experience.phone-scroll-sequence #exp-horizontal-stage>.exp-panel .leadership-highlights{gap:8px}
+#landing-pages.phone-wheel-sequence{height:var(--phone-wheel-track,100vh)!important;padding:0 20px!important;overflow:visible!important}
+#landing-pages.phone-wheel-sequence .phone-wheel-pin{position:sticky;top:0;height:100vh;height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:12px 0;overflow:hidden;gap:6px}
+#landing-pages.phone-wheel-sequence .phone-wheel-pin>div:first-child{margin:0!important;flex:none}
+#landing-pages.phone-wheel-sequence .wheel-controls{display:flex!important;justify-content:center;flex-wrap:wrap;gap:6px;margin:4px 0!important;flex:none}
+#landing-pages.phone-wheel-sequence .wheel-controls button{flex:1 1 auto;min-height:40px;padding:6px 9px;font-size:11px;white-space:nowrap}
+#landing-pages.phone-wheel-sequence .wheel-stage-shell{display:block!important;flex:1 1 auto;height:auto!important;min-height:180px!important;max-height:440px!important}
+#landing-pages.phone-wheel-sequence .wheel-mobile-stage{touch-action:pan-y!important;top:32px!important;bottom:34px!important;overflow:hidden!important;z-index:0}
+#landing-pages.phone-wheel-sequence .wheel-mobile-section{min-height:0!important}
+#landing-pages.phone-wheel-sequence .wheel-mobile-index,#landing-pages.phone-wheel-sequence .mobile-experience-rail{display:none!important}
+#landing-pages.phone-wheel-sequence .wheel-mobile-title{left:0!important;right:0!important;top:8px!important;max-width:none!important;text-align:center;transform:none!important}
+#landing-pages.phone-wheel-sequence .wheel-mobile-hint{bottom:6px!important;white-space:nowrap;font-size:10px!important}
+body:has(.phone-scroll-sequence){overflow-x:clip!important;overflow-y:visible!important}
+
 </style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
@@ -1658,10 +1682,13 @@ html{overflow-x:clip}
     async function startWorksWheel() {
       const container = document.getElementById('works-wheel-container');
       if (container) {
-        const { initWorksWheel, DEFAULT_WORKS } = await import("./works-wheel.js?v=touch-reel2");
-        const mobileWheel = matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)').matches;
+        const { initWorksWheel, DEFAULT_WORKS } = await import("./works-wheel.js?v=scroll-reel3");
+        const mobileWheel = matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)').matches || matchMedia('(pointer:coarse) and (max-width:1100px) and (prefers-reduced-motion:no-preference)').matches;
+        let mobileWheelNavigate=null;
         const wheelInstance = initWorksWheel(container, {
           mobile: mobileWheel,
+          pageScroll: mobileWheel,
+          onNavigate: pos=>mobileWheelNavigate?.(pos),
           items: DEFAULT_WORKS,
           label: "Island '26",
           onSelect: (index, item) => {
@@ -1676,8 +1703,18 @@ html{overflow-x:clip}
 
         const prevBtn = document.getElementById('works-wheel-prev-btn');
         const nextBtn = document.getElementById('works-wheel-next-btn');
-        if (prevBtn) prevBtn.addEventListener('click', () => wheelInstance.prev());
-        if (nextBtn) nextBtn.addEventListener('click', () => wheelInstance.next());
+        if(mobileWheel){
+          const shell=container.closest('#landing-pages'),pin=document.createElement('div');pin.className='phone-wheel-pin';while(shell.firstChild)pin.appendChild(shell.firstChild);shell.appendChild(pin);shell.classList.add('phone-wheel-sequence');
+          let unit=180,budget=1,lastSize=0,turn=0,raf=0;const count=DEFAULT_WORKS.length;
+          const render=()=>{raf=0;const top=shell.getBoundingClientRect().top;const t=Math.max(0,Math.min(budget,-top));turn=Math.min(count,t/unit);wheelInstance.to(turn);shell.dataset.phoneWheelTurn=turn.toFixed(2);};
+          const tick=()=>{if(!raf)raf=requestAnimationFrame(render)};
+          const layout=()=>{const size=Math.max(200,pin.clientHeight);if(size===lastSize)return;lastSize=size;unit=Math.max(120,size*.53);budget=unit*(count+.8);shell.style.setProperty('--phone-wheel-track',(size+budget)+'px');shell.dataset.phoneWheelUnit=String(unit);shell.dataset.phoneWheelBudget=String(budget);tick();};
+          const go=pos=>{const next=Math.max(0,Math.min(count,pos));scrollTo({top:shell.getBoundingClientRect().top+scrollY+next*unit,behavior:'smooth'})};mobileWheelNavigate=go;const jump=delta=>go(Math.round(turn)+delta);
+          prevBtn?.addEventListener('click',()=>jump(-1));nextBtn?.addEventListener('click',()=>jump(1));addEventListener('scroll',tick,{passive:true});addEventListener('resize',layout,{passive:true});if('ResizeObserver'in window)new ResizeObserver(layout).observe(pin);layout();
+        }else{
+          if (prevBtn) prevBtn.addEventListener('click', () => wheelInstance.prev());
+          if (nextBtn) nextBtn.addEventListener('click', () => wheelInstance.next());
+        }
         document.getElementById('works-wheel-open-btn')?.addEventListener('click',()=>window.openProjectModal(DEFAULT_WORKS[wheelInstance.getActive()]));
       }
     }
@@ -1689,7 +1726,7 @@ html{overflow-x:clip}
     }
   </script>
   <script type="module" src="./scroll-expand-media.js?v=1e2848ea"></script>
-  <script type="module" src="./experience-section.js?v=43e2bb90"></script>
+  <script type="module" src="./experience-section.js?v=phone-flow2"></script>
 <script type="module" src="./feature-demo.js?v=sequence6"></script><script>
 (function(){
  const header=document.querySelector('header[data-purpose="site-navigation"]');
@@ -2099,10 +2136,10 @@ vec3 env(vec3 R) {
   float keySide = 0.5 + 0.5 * dot(rd, normalize(KEY.xy));
   if (R.z < 0.0) return mix(vec3(0.14) * keySide, vec3(0.0015), smoothstep(0.0, -0.22, R.z));
   vec3 c = vec3(0.0015);
-  c += room(R);
-  c += vec3(1.0) * 7.0 * softbox(R, normalize(vec3(-0.96, 0.08, 0.2)), vec2(0.75, 0.035), 0.7);
-  c += vec3(1.0) * 5.0 * softbox(R, normalize(vec3(0.95, -0.12, 0.24)), vec2(0.75, 0.035), 0.7);
-  c += vec3(1.0) * 5.0 * softbox(R, normalize(vec3(0.45, 0.55, 0.75)), vec2(0.07, 0.07), 0.5);
+  c += room(R) * 0.025; // suppress the white window reflection
+  c += vec3(0.65) * 0.60 * softbox(R, normalize(vec3(-0.96, 0.08, 0.2)), vec2(0.75, 0.035), 0.7);
+  c += vec3(0.60) * 0.48 * softbox(R, normalize(vec3(0.95, -0.12, 0.24)), vec2(0.75, 0.035), 0.7);
+  c += vec3(0.60) * 0.42 * softbox(R, normalize(vec3(0.45, 0.55, 0.75)), vec2(0.07, 0.07), 0.5);
   c += vec3(0.1) * softbox(R, normalize(vec3(0.12, 0.25, 1.0)), vec2(0.8, 0.55), 0.2);
   float wall = 1.0 - smoothstep(0.0, 0.1, R.z);
   c += vec3(0.28) * wall * wall * keySide * keySide * keySide;
@@ -2161,23 +2198,24 @@ vec3 shadeGoo(vec2 p, vec4 g) {
   vec3 Hh = normalize(KEY + V);
   float NdH = max(dot(N, Hh), 0.0), a2 = 0.0025;
   float D = a2 / (3.14159 * pow(NdH * NdH * (a2 - 1.0) + 1.0, 2.0));
-  spec += vec3(0.9, 0.95, 1.0) * D * F * 0.55 * sh;
+  spec += vec3(0.32) * D * F * 0.065 * sh;
 
   float matte = (1.0 - strandness) * 0.92;
   float ar2 = 0.16;
   float Dr = ar2 / (3.14159 * pow(NdH * NdH * (ar2 - 1.0) + 1.0, 2.0));
   vec3 cRoom = normalize(vec3(-0.34, -0.42, 0.84));
   vec3 rough = vec3(1.0) * Dr * F * 0.06 * sh
-             + vec3(0.95, 0.9, 0.84) * pow(max(dot(R, cRoom), 0.0), 10.0) * F * 0.9;
+             + vec3(0.24) * pow(max(dot(R, cRoom), 0.0), 10.0) * F * 0.14;
   spec = mix(spec, rough, matte);
 
-  vec3 diff = vec3(0.0007) * (1.8 * max(dot(N, KEY), 0.0) * sh + 0.9 * ao);
+  vec3 diff = vec3(0.0032) * (1.8 * max(dot(N, KEY), 0.0) * sh + 0.9 * ao);
   vec3 col = diff + spec;
 
   vec2 bq = (p - uBtnP.xy) / uBtnP.zw + N.xy * 1.6;
   vec2 dsp = normalize(bq - vec2(uWin.x, -0.3) + 1e-4) * 0.02;
   vec3 win = vec3(faceWindow(bq + dsp).r, faceWindow(bq).g, faceWindow(bq - dsp).b);
-  col += win * matte * mix(0.6, 1.0, ao);
+  // No window-shaped white patch on the dark jelly material.
+  col += win * 0.0;
 
   float bevel = 1.0 - smoothstep(0.3, 0.86, N.z);
   vec2 nd = normalize(N.xy + 1e-5);
@@ -2185,8 +2223,8 @@ vec3 shadeGoo(vec2 p, vec4 g) {
   float rimR = pow(max(dot(nd, vec2(0.8, 0.6)), 0.0), 3.0) * 0.55;
   vec2 cq = (p - uBtnP.xy) / uBtnP.zw;
   float glint = pow(0.5 + 0.5 * cos(atan(cq.y, cq.x) - uTime * 0.9), 28.0);
-  vec3 rimC = vec3(0.82, 0.9, 1.0) * rimL + vec3(1.0, 0.94, 0.86) * rimR + vec3(1.0) * glint * 1.4;
-  col += rimC * bevel * 0.5 * (1.0 - strandness) * mix(0.7, 1.0, sh);
+  vec3 rimC = vec3(0.25) * rimL + vec3(0.20) * rimR + vec3(0.10) * glint;
+  col += rimC * bevel * 0.15 * (1.0 - strandness) * mix(0.7, 1.0, sh);
 
   if (uLabelAmt > 0.0) {
     vec2 lu = (p - uLabelBox.xy) / (2.0 * uLabelBox.zw) + 0.5;
@@ -2498,7 +2536,7 @@ void main() {
       n.onLayout?.(g.hw * 2, g.hh * 2));
   }
   function pe() {
-    let e = Math.min(window.devicePixelRatio || 1, touch.matches ? (mobileConstrained?.75:1) : 1.5) * N,
+    let e = Math.min(window.devicePixelRatio || 1, touch.matches ? (mobileConstrained ? 1 : 1.25) : 1.5) * N,
       t = Math.max(1, Math.round(j * e)),
       n = Math.max(1, Math.round(M * e));
     ((A = t / j),
@@ -3141,7 +3179,7 @@ void main() {
       u.uniform1f(_.uTime, d),
       u.uniform4f(_.uLabelBox, l[0], l[1], l[2], l[3]),
       u.uniform2f(_.uLabelTx, 2.5 / D, 2.5 / gd),
-      u.uniform1f(_.uLabelAmt, w),
+      u.uniform1f(_.uLabelAmt, 0), // native DOM typography stays sharp at every rendering resolution
       u.uniform1f(
         _.uLabelLod,
         Math.max(0, Math.log2(D / (2 * l[2] * A)) - 0.6),
@@ -3572,7 +3610,7 @@ Object.assign(sparksCanvas.style,{position:'fixed',inset:'0',width:'100%',height
 document.body.append(sparksCanvas);const stopSparks=startSparks(sparksCanvas);
 const elSelector='.hero-cta,#sem-media-content a[onclick="openContactModal()"],.case-actions a[href*="/releases/"],#works-wheel-open-btn,#contact button[onclick="openContactModal()"],#contact-form button[type="submit"]';
 const style=document.createElement('style');
-style.textContent='.venom-rendered{position:relative!important;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important}.venom-rendered>*:not(.venom-holder){opacity:0!important}.venom-holder{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2;opacity:0}.venom-rendered .venom-holder{opacity:1}.venom-rendered:focus-visible{outline:2px solid #888;outline-offset:4px}@media(hover:hover) and (pointer:fine){#home:has(.hero-cta.venom-rendered){overflow:visible!important}}';
+style.textContent='.venom-rendered{position:relative!important;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important}.venom-label{display:contents}.venom-rendered>.venom-label{display:inline-flex!important;position:relative;z-index:3;align-items:center;justify-content:center;gap:inherit;white-space:nowrap;color:#fff!important;opacity:1!important;text-shadow:none!important;filter:none!important;pointer-events:none}.venom-rendered>.venom-label *{color:#fff!important;opacity:1!important;filter:none!important}.venom-holder{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2;opacity:0}.venom-rendered .venom-holder{opacity:1}.venom-rendered:focus-visible{outline:2px solid #888;outline-offset:4px}@media(hover:hover) and (pointer:fine){#home:has(.hero-cta.venom-rendered){overflow:visible!important}}';
 document.head.append(style);
 const active=new Map();
 function install(el){
@@ -3580,6 +3618,7 @@ function install(el){
  const r=el.getBoundingClientRect();if(r.width<20||r.height<20)return;
  const label=el.textContent.replace(/\s+/g,' ').trim();
  if(!label)return;
+ const nativeLabel=document.createElement('span');nativeLabel.className='venom-label';while(el.firstChild)nativeLabel.appendChild(el.firstChild);el.appendChild(nativeLabel);
  const holder=document.createElement('span');holder.className='venom-holder';holder.setAttribute('aria-hidden','true');
  const oldStyle={width:el.style.width,height:el.style.height,minWidth:el.style.minWidth};
  const halfHeight=Math.max(22,Math.min(30,r.height/2));
@@ -3587,7 +3626,7 @@ function install(el){
  const measure=document.createElement('canvas').getContext('2d');measure.font='700 '+labelSize+'px system-ui,sans-serif';
  const sidePad=Math.max(16,(r.width-measure.measureText(label).width)/2);
  el.appendChild(holder);let instance;
- function fail(){el.classList.remove('venom-rendered');el.style.width=oldStyle.width;el.style.height=oldStyle.height;el.style.minWidth=oldStyle.minWidth;holder.remove();active.delete(el);}
+ function fail(){el.classList.remove('venom-rendered');el.style.width=oldStyle.width;el.style.height=oldStyle.height;el.style.minWidth=oldStyle.minWidth;holder.remove();if(nativeLabel.parentNode===el){while(nativeLabel.firstChild)el.insertBefore(nativeLabel.firstChild,nativeLabel);nativeLabel.remove();}active.delete(el);}
  try{
  instance=Cd(holder,el,{variant:'primary',reducedMotion:false,labelSize,halfHeight,sidePad,
  onLayout:(w,h)=>{if(!el.isConnected||touch.matches)return;el.style.width=Math.ceil(w)+'px';el.style.height=Math.ceil(h)+'px';},
@@ -3625,10 +3664,13 @@ if(touch.matches&&!motion.matches){
 window.addEventListener('pagehide',dispose,{once:true});
 })();
 </script><script id="mobile-cinematic-interactions">
-(()=>{const motion=matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)');if(!motion.matches)return;
+(()=>{const motion=matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)');const coarsePhone=matchMedia('(pointer:coarse) and (max-width:1100px) and (prefers-reduced-motion:no-preference)');if(!motion.matches&&!coarsePhone.matches)return;
  const about=document.querySelector('#about');const clamp=x=>Math.max(0,Math.min(1,x));let pending=false;
- if(about){about.classList.add('mobile-cinematic');const render=()=>{pending=false;const r=about.getBoundingClientRect(),h=innerHeight;if(r.bottom<0||r.top>h)return;const p=clamp((h*.83-r.top)/(h*.70));const q=p*p*(3-2*p);about.style.setProperty('--about-sx',(0.79+q*.21).toFixed(3));about.style.setProperty('--about-sy',(0.76+q*.24).toFixed(3));about.style.setProperty('--about-split',(q*10).toFixed(1)+'px');about.style.setProperty('--about-content',(0.18+q*.82).toFixed(3));};const tick=()=>{if(!pending){pending=true;requestAnimationFrame(render)}};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});tick();}
- const exp=document.querySelector('#experience'),stage=document.querySelector('#exp-horizontal-stage');if(exp&&stage){const scroll=stage.parentElement,panels=[...stage.querySelectorAll(':scope>.exp-panel')],hud=document.querySelector('#exp-hud-phase'),bar=document.querySelector('#exp-hud-progress'),footer=exp.querySelector('footer>div');if(panels.length===3&&footer){scroll.classList.add('mobile-journey-scroll');scroll.setAttribute('aria-label','Scroll up or down through foundations, education and leadership');const first=document.createElement('button');first.type='button';first.className='exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/15 text-neutral-400';first.textContent='FOUNDATIONS';footer.prepend(first);const buttons=[first,...footer.querySelectorAll('button:not(:first-child)')];exp.classList.add('mobile-cinematic');let raf=0;const update=()=>{raf=0;const r=exp.getBoundingClientRect(),height=innerHeight;if(r.bottom<0||r.top>height)return;const progress=clamp((height*.35-r.top)/Math.max(1,r.height-height*.4));let index=0,best=Infinity;panels.forEach((panel,i)=>{const pr=panel.getBoundingClientRect();const distance=Math.abs(pr.top+pr.height/2-height*.48);if(distance<best){best=distance;index=i}const entry=clamp((height*.94-pr.top)/(height*.45));const q=entry*entry*(3-2*entry);panel.style.setProperty('--journey-enter',((i%2?1:-1)*(1-q)*20).toFixed(1)+'px');panel.style.setProperty('--journey-opacity',(.70+.30*q).toFixed(3));});hud.textContent=['ORIGIN & FOUNDATIONS','EDUCATION','LEADERSHIP'][index];bar.style.width=(progress*100).toFixed(1)+'%';buttons.forEach((b,i)=>{b.classList.toggle('text-white',i===index);b.classList.toggle('bg-white/20',i===index);b.setAttribute('aria-current',i===index?'true':'false')});const top=exp.querySelector('#exp-ticker-top'),bottom=exp.querySelector('#exp-ticker-bottom');if(top)top.style.transform='translate3d('+(-progress*innerWidth*.45).toFixed(1)+'px,0,0)';if(bottom)bottom.style.transform='translate3d('+(progress*innerWidth*.32).toFixed(1)+'px,0,0)';};const tick=()=>{if(!raf)raf=requestAnimationFrame(update)};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});buttons.forEach((b,i)=>b.addEventListener('click',()=>panels[i].scrollIntoView({behavior:'smooth',block:'start'})));tick();}}
+ if(about&&motion.matches){about.classList.add('mobile-cinematic');const render=()=>{pending=false;const r=about.getBoundingClientRect(),h=innerHeight;if(r.bottom<0||r.top>h)return;const p=clamp((h*.83-r.top)/(h*.70));const q=p*p*(3-2*p);about.style.setProperty('--about-sx',(0.79+q*.21).toFixed(3));about.style.setProperty('--about-sy',(0.76+q*.24).toFixed(3));about.style.setProperty('--about-split',(q*10).toFixed(1)+'px');about.style.setProperty('--about-content',(0.18+q*.82).toFixed(3));};const tick=()=>{if(!pending){pending=true;requestAnimationFrame(render)}};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});tick();}
+ const exp=document.querySelector('#experience'),stage=document.querySelector('#exp-horizontal-stage');if(exp&&stage){const win=stage.parentElement,pin=exp.querySelector('#exp-sticky-viewport'),panels=[...stage.querySelectorAll(':scope>.exp-panel')],hud=document.querySelector('#exp-hud-phase'),bar=document.querySelector('#exp-hud-progress'),footer=exp.querySelector('footer>div');if(pin&&panels.length===3&&footer){win.classList.add('phone-journey-window');win.setAttribute('aria-label','Scroll down to move from foundations to education and leadership');const first=document.createElement('button');first.type='button';first.className='exp-jump-btn text-[11px] font-bold tracking-widest uppercase rounded-md border border-white/15 text-neutral-400';first.textContent='FOUNDATIONS';footer.prepend(first);const buttons=[first,...footer.querySelectorAll('button:not(:first-child)')];exp.classList.add('phone-scroll-sequence');let raf=0,budget=1,phases=[],panelWidth=1,overflow=[];const topTicker=exp.querySelector('#exp-ticker-top'),bottomTicker=exp.querySelector('#exp-ticker-bottom');
+const render=()=>{raf=0;const r=exp.getBoundingClientRect(),t=Math.max(0,Math.min(budget,-r.top));if(!phases.length)return;let x=0,index=0,ys=[0,0,0];for(let i=0;i<phases.length;i++){const p=phases[i];if(t<p.start){break}index=i;x=i*panelWidth;ys=ys.map((y,j)=>j<i?overflow[j]:0);const elapsed=t-p.start;if(elapsed<=p.hold){ys[i]=overflow[i]*clamp(elapsed/p.hold);break}ys[i]=overflow[i];if(i<2&&elapsed<=p.hold+p.slide){const q=clamp((elapsed-p.hold)/p.slide);x=(i+q)*panelWidth;index=q>=.5?i+1:i;break}}stage.style.setProperty('--phone-journey-x',(-x).toFixed(1)+'px');panels.forEach((panel,i)=>panel.style.setProperty('--phone-panel-y',(-ys[i]).toFixed(1)+'px'));const progress=clamp(t/budget);hud.textContent=['ORIGIN & FOUNDATIONS','EDUCATION','LEADERSHIP'][index];bar.style.width=(progress*100).toFixed(1)+'%';buttons.forEach((b,i)=>{b.classList.toggle('text-white',i===index);b.classList.toggle('bg-white/20',i===index);b.setAttribute('aria-current',i===index?'true':'false')});if(topTicker)topTicker.style.transform='translate3d('+(-x*.12).toFixed(1)+'px,0,0)';if(bottomTicker)bottomTicker.style.transform='translate3d('+(x*.08).toFixed(1)+'px,0,0)';exp.dataset.phonePhase=String(index);};
+const tick=()=>{if(!raf)raf=requestAnimationFrame(render)};
+let lastLayout='';const layout=()=>{const ph=Math.max(200,pin.clientHeight),vh=Math.max(130,win.clientHeight);panelWidth=win.clientWidth||innerWidth;stage.style.setProperty('--phone-panel-width',panelWidth+'px');stage.style.setProperty('--phone-panel-height',vh+'px');overflow=panels.map(p=>Math.max(0,p.offsetHeight-vh));const key=[ph,vh,panelWidth,...overflow].join(':');if(key===lastLayout)return;lastLayout=key;let t=0;phases=panels.map((panel,i)=>{const hold=Math.max(ph*.42,overflow[i]+ph*.23),slide=i<2?Math.max(160,ph*.56):0;const p={start:t,hold,slide};panel.dataset.phonePhaseStart=String(Math.round(t));panel.dataset.phonePhaseHold=String(Math.round(hold));t+=hold+slide;return p});budget=Math.max(1,t);exp.style.setProperty('--phone-journey-track',(ph+budget)+'px');exp.dataset.phoneBudget=String(Math.round(budget));tick();};buttons.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:exp.getBoundingClientRect().top+scrollY+(phases[i]?.start||0),behavior:'smooth'})));addEventListener('scroll',tick,{passive:true});addEventListener('resize',layout,{passive:true});if('ResizeObserver'in window){const observer=new ResizeObserver(layout);observer.observe(pin);panels.forEach(p=>observer.observe(p))}document.fonts.ready.then(layout);layout();}}
 })();
 </script><script id="mobile-contact-keyboard">
 (()=>{const modal=document.querySelector('#contact-modal'),card=document.querySelector('#contact-modal-card'),mobile=matchMedia('(max-width:767px)'),vv=window.visualViewport;if(!modal||!card||!vv)return;let pending=false;const update=()=>{pending=false;if(!mobile.matches){modal.style.removeProperty('--contact-vv-height');modal.style.removeProperty('--contact-vv-top');return;}modal.style.setProperty('--contact-vv-height',Math.round(vv.height)+'px');modal.style.setProperty('--contact-vv-top',Math.round(vv.offsetTop)+'px');const el=document.activeElement;if(card.contains(el)&&el.matches('input,textarea,select')){const a=el.getBoundingClientRect(),b=card.getBoundingClientRect();if(a.bottom>b.bottom-16)card.scrollTop+=a.bottom-b.bottom+16;else if(a.top<b.top+16)card.scrollTop-=b.top+16-a.top;}};const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};vv.addEventListener('resize',schedule,{passive:true});vv.addEventListener('scroll',schedule,{passive:true});modal.addEventListener('focusin',schedule);mobile.addEventListener?.('change',schedule);schedule();})();

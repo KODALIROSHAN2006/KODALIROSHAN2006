@@ -220,8 +220,9 @@ export function initWorksWheel(container, options = {}) {
   const last = Math.max(count - 1, 0);
 
   const mobile = options.mobile === true;
-  let turn = mobile ? 1 : 0;
-  let target = mobile ? 1 : 0;
+  const pageScroll = options.pageScroll === true;
+  let turn = mobile && !pageScroll ? 1 : 0;
+  let target = mobile && !pageScroll ? 1 : 0;
   let active = 0;
   let stage = { w: container.clientWidth || 800, h: container.clientHeight || 600 };
   let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -302,7 +303,7 @@ export function initWorksWheel(container, options = {}) {
           window.open(item.href, "_blank");
         }
       } else {
-        to(i + 1);
+        if(pageScroll&&options.onNavigate)options.onNavigate(i+1);else to(i+1);
       }
     });
 
@@ -373,7 +374,7 @@ export function initWorksWheel(container, options = {}) {
     const cardW = mobile ? Math.min(h*.52*CARD_RATIO,w*.86) : Math.min(h * CARD_H * CARD_RATIO, w * CARD_MAX_W);
     const cardH = cardW / CARD_RATIO;
     const drumR = cardH * DRUM;
-    const ringR = cardH * RING_R;
+    const ringR = pageScroll ? Math.min(cardH * RING_R,h*.30,w*.30) : cardH * RING_R;
     const ringScale = count
       ? clamp((((2 * Math.PI * ringR) / count) * 0.82) / (cardW || 1), 0.16, 1)
       : 1;
@@ -418,13 +419,14 @@ export function initWorksWheel(container, options = {}) {
 
   // Target steering
   function to(next) {
-    target = clamp(next, mobile ? 1 : 0, last + 1);
+    target = clamp(next, mobile && !pageScroll ? 1 : 0, last + 1);
     if(mobile)wakeWheel();
   }
 
   // Wheel interaction
   let settlingTimer = null;
   const onWheel = (event) => {
+    if(pageScroll)return;
     const delta = event.deltaY;
     const next = target + delta / WHEEL_UNITS;
     // Native listener: cancellable only while inside wheel range so page scrolls on at edges
@@ -446,7 +448,7 @@ export function initWorksWheel(container, options = {}) {
   let dragDelta = 0;
 
   stageEl.addEventListener("pointerdown", (event) => {
-    if(mobile&&event.pointerType==="touch")return;
+    if(pageScroll||mobile&&event.pointerType==="touch")return;
     isPointerDown = true;
     dragStartY = event.clientY;
     dragStartX = event.clientX;
@@ -485,7 +487,7 @@ export function initWorksWheel(container, options = {}) {
   const beginTouch=e=>{if(!mobile||e.touches.length!==1)return;const t=e.touches[0];touchTrack={x:t.clientX,y:t.clientY,startX:t.clientX,startY:t.clientY,axis:null};dragDelta=0;};
   const moveTouch=e=>{if(!touchTrack||e.touches.length!==1)return;const t=e.touches[0];const dx=t.clientX-touchTrack.startX,dy=t.clientY-touchTrack.startY;if(!touchTrack.axis&&Math.max(Math.abs(dx),Math.abs(dy))>7)touchTrack.axis=Math.abs(dy)>Math.abs(dx)?"vertical":"horizontal";if(touchTrack.axis!=="vertical")return;const delta=touchTrack.y-t.clientY;touchTrack.y=t.clientY;dragDelta+=Math.abs(delta);const next=target+delta/Math.max(90,stage.h*.38);if((delta>0&&target>=last+1)||(delta<0&&target<=1))return;if(!e.cancelable)return;e.preventDefault();to(next);};
   const finishTouch=()=>{if(!touchTrack)return;touchTrack=null;if(dragDelta>6)to(Math.round(target));};
-  if(mobile){stageEl.addEventListener("touchstart",beginTouch,{passive:true});stageEl.addEventListener("touchmove",moveTouch,{passive:false});stageEl.addEventListener("touchend",finishTouch,{passive:true});stageEl.addEventListener("touchcancel",finishTouch,{passive:true});}
+  if(mobile&&!pageScroll){stageEl.addEventListener("touchstart",beginTouch,{passive:true});stageEl.addEventListener("touchmove",moveTouch,{passive:false});stageEl.addEventListener("touchend",finishTouch,{passive:true});stageEl.addEventListener("touchcancel",finishTouch,{passive:true});}
 
   // Keyboard navigation
   stageEl.addEventListener("keydown", (event) => {
@@ -494,10 +496,10 @@ export function initWorksWheel(container, options = {}) {
       if(onSelect)onSelect(active,items[active]);
     } else if (event.key === "ArrowDown" || event.key === "ArrowRight") {
       event.preventDefault();
-      to(Math.round(target) + 1);
+      if(pageScroll&&options.onNavigate)options.onNavigate(Math.round(target)+1);else to(Math.round(target)+1);
     } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
       event.preventDefault();
-      to(Math.round(target) - 1);
+      if(pageScroll&&options.onNavigate)options.onNavigate(Math.round(target)-1);else to(Math.round(target)-1);
     }
   });
 
@@ -549,13 +551,14 @@ export function initWorksWheel(container, options = {}) {
   let frameId = 0;
   let isRunning = true;
   let mobileVisible = !mobile;
-  function wakeWheel(){if(isRunning&&(!mobile||mobileVisible)&&!frameId)frameId=requestAnimationFrame(draw);}
+  function wheelInView(){const r=container.getBoundingClientRect();return r.height>0&&r.bottom>-30&&r.top<innerHeight+30;}
+  function wakeWheel(){if(isRunning&&(!mobile||(pageScroll?wheelInView():mobileVisible))&&!frameId)frameId=requestAnimationFrame(draw);}
   const draw = () => {
     frameId=0;
-    if (!isRunning||mobile&&!mobileVisible) return;
+    if (!isRunning||mobile&&!(pageScroll?wheelInView():mobileVisible)) return;
 
     const gap = target - turn;
-    if (Math.abs(gap) < 0.0005) {
+    if (pageScroll || Math.abs(gap) < 0.0005) {
       turn = target;
     } else {
       turn += gap * (reduced ? 1 : EASE);
@@ -600,12 +603,12 @@ export function initWorksWheel(container, options = {}) {
     if (near !== active) {
       active = near;
       updateActiveUI(near);
-    }
+    }else if(pageScroll&&demoIndex!==near){showActiveDemo(near);}
     if(!mobile||Math.abs(target-turn)>.0005)wakeWheel();
   };
 
   let visibilityObserver=null;
-  if(mobile){visibilityObserver=new IntersectionObserver(entries=>{mobileVisible=!!entries[0]?.isIntersecting;if(mobileVisible){showActiveDemo(active);wakeWheel()}else{cancelAnimationFrame(frameId);frameId=0;disposeDemo();const face=cardRefs[demoIndex]?.firstElementChild;face?.querySelector(".wheel-live-demo")?.remove();if(face?.querySelector("img"))face.querySelector("img").hidden=false;demoIndex=-1;}},{rootMargin:"30px"});visibilityObserver.observe(container);}else{showActiveDemo(0);frameId=requestAnimationFrame(draw);}
+  if(mobile){visibilityObserver=new IntersectionObserver(entries=>{mobileVisible=pageScroll?wheelInView():!!entries[0]?.isIntersecting;if(mobileVisible){showActiveDemo(active);wakeWheel()}else{cancelAnimationFrame(frameId);frameId=0;disposeDemo();const face=cardRefs[demoIndex]?.firstElementChild;face?.querySelector(".wheel-live-demo")?.remove();if(face?.querySelector("img"))face.querySelector("img").hidden=false;demoIndex=-1;}},{rootMargin:"30px"});visibilityObserver.observe(container);}else{showActiveDemo(0);frameId=requestAnimationFrame(draw);}
 
   return {
     to,

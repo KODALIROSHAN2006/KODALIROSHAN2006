@@ -56,12 +56,17 @@ test("hero uses a locally hosted Barlow Condensed Medium display font and one pr
 
  test("approved gold artwork replaces expanding About Me media and approved moon background",()=>{assert.match(page,/id="sem-media-img"\s+src="assets\/about-veni-gold\.svg"/);assert.match(page,/src="assets\/about-moon-background\.webp"/);assert.match(page,/#sem-bg-img img\{filter:grayscale\(1\)\}#sem-media-img\{filter:none\}/);assert.ok(existsSync("editorial/assets/about-veni-gold.svg"));});
 
- test('mobile journey follows vertical page flow and the 3D wheel uses up/down touch',()=>{
-  assert.match(page,/Scroll up or down through foundations, education and leadership/);
-  assert.doesNotMatch(page,/Swipe horizontally through foundations/);
-  assert.match(page,/#experience\.mobile-cinematic #exp-horizontal-stage\{flex-direction:column!important/);
+ test('mobile page scroll drives the original horizontal journey and 3D drum',()=>{
+  assert.match(page,/phone-scroll-sequence/);
+  assert.match(page,/phone-wheel-sequence/);
+  assert.match(page,/Scroll down to move from foundations to education and leadership/);
+  assert.match(page,/phonePhaseStart/);
+  assert.match(page,/phoneWheelBudget/);
+  assert.match(page,/pageScroll: mobileWheel/);
   const wheel=readFileSync('editorial/works-wheel.js','utf8');
   assert.match(wheel,/SCROLL UP OR DOWN TO CYCLE/);
   assert.doesNotMatch(wheel,/SWIPE LEFT OR RIGHT TO CYCLE/);
-  assert.match(wheel,/addEventListener\("touchmove",moveTouch,\{passive:false\}\)/);
+  assert.match(wheel,/if\(pageScroll\)return;/);
+  assert.match(page,/venom-label/);
+  assert.match(page,/u.uniform1f\(_\.uLabelAmt, 0\)/);
  });

@@ -7,7 +7,7 @@
 export async function initExperienceSection() {
   const section = document.getElementById('experience');
   if (!section) return;
-  if (innerWidth < 768) return;
+  if (innerWidth < 768 || matchMedia('(pointer:coarse) and (max-width:1100px)').matches) return;
 
   const stage = document.getElementById('exp-horizontal-stage');
   if (!stage) return;
