@@ -562,6 +562,29 @@ html{overflow-x:clip}
 }
 @media(max-width:639px){#about>div{min-height:675px!important}#about>div>.container>div{height:675px!important}#sem-media-container{top:calc(50% + 18px)!important}}
 @media(max-width:767px){html,body{overflow-x:hidden!important;max-width:100%}}
+
+/* Touch-specific restoration of the original cinematic sections. */
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+ #about.mobile-cinematic #sem-media-container{transform:translate(-50%,-50%) scale(var(--about-sx,1),var(--about-sy,1))!important;transform-origin:center center;will-change:transform}
+ #about.mobile-cinematic #sem-title-first{transform:translateX(calc(-1 * var(--about-split,0px)))!important}
+ #about.mobile-cinematic #sem-title-rest{transform:translateX(var(--about-split,0px))!important}
+ #about.mobile-cinematic #sem-media-content{opacity:var(--about-content,1)!important;transition:opacity .14s linear}
+ #experience.mobile-cinematic #exp-horizontal-stage{flex-direction:row!important;width:max-content!important;transform:none!important;align-items:stretch!important;height:auto!important}
+ #experience.mobile-cinematic #exp-horizontal-stage>.exp-panel{width:100vw!important;flex:0 0 100vw!important;max-width:100vw!important;min-height:0!important;scroll-snap-align:start;box-sizing:border-box;padding:30px 20px!important}
+ #experience.mobile-cinematic .mobile-journey-scroll{display:block!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin}
+ #experience.mobile-cinematic #exp-sticky-viewport>footer{display:flex!important;padding:12px 16px!important;gap:8px;justify-content:center}
+ #experience.mobile-cinematic #exp-sticky-viewport>footer>div{flex-wrap:wrap;justify-content:center}
+ #experience.mobile-cinematic .exp-jump-btn{min-height:44px}
+ #landing-pages.mobile-drum .wheel-stage-shell{display:block!important;height:360px!important;min-height:360px!important}
+ #landing-pages.mobile-drum .wheel-controls{display:flex!important;justify-content:center;flex-wrap:wrap;gap:6px}
+ #landing-pages.mobile-drum .wheel-controls button{padding:8px 11px;flex:1 1 auto;min-height:44px;white-space:nowrap}
+ #landing-pages.mobile-drum .mobile-experience-rail{display:none!important}
+ #landing-pages.mobile-drum .wheel-mobile-index{display:none!important}
+ #landing-pages.mobile-drum .wheel-mobile-title{left:0!important;right:0!important;top:8px!important;max-width:none!important;text-align:center;transform:none!important}
+ #landing-pages.mobile-drum .wheel-mobile-stage{touch-action:pan-y!important}
+ #landing-pages.mobile-drum .wheel-mobile-hint{bottom:6px!important;white-space:nowrap;font-size:10px!important}
+ #landing-pages.mobile-drum .wheel-mobile-section{min-height:0!important}
+}
 </style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
@@ -1622,8 +1645,10 @@ html{overflow-x:clip}
     async function startWorksWheel() {
       const container = document.getElementById('works-wheel-container');
       if (container) {
-        const { initWorksWheel, DEFAULT_WORKS } = await import("./works-wheel.js");
+        const { initWorksWheel, DEFAULT_WORKS } = await import("./works-wheel.js?v=touch-reel1");
+        const mobileWheel = matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)').matches;
         const wheelInstance = initWorksWheel(container, {
+          mobile: mobileWheel,
           items: DEFAULT_WORKS,
           label: "Island '26",
           onSelect: (index, item) => {
@@ -1632,6 +1657,8 @@ html{overflow-x:clip}
             }
           }
         });
+        if (!wheelInstance) { container.closest('#landing-pages').classList.remove('mobile-drum'); return; }
+        if (mobileWheel) container.closest('#landing-pages').classList.add('mobile-drum');
         window.worksWheelInstance = wheelInstance;
 
         const prevBtn = document.getElementById('works-wheel-prev-btn');
@@ -3322,7 +3349,7 @@ function startSparks(t){
     if (
       !t ||
       window.matchMedia(`(prefers-reduced-motion: reduce)`).matches ||
-      !window.matchMedia(`(pointer: fine)`).matches
+      !supportsVenomInput()
     )
       return;
     let n = t.getContext(`2d`);
@@ -3368,7 +3395,7 @@ function startSparks(t){
       g = performance.now(),
       _ = 1,
       v = () => {
-        _ = Math.min(window.devicePixelRatio || 1, 2);
+        _ = Math.min(window.devicePixelRatio || 1, touch.matches ? 1 : 2);
         t.width = Math.round(window.innerWidth * _);
         t.height = Math.round(window.innerHeight * _);
       };
@@ -3401,7 +3428,7 @@ function startSparks(t){
         a.bright = r;
       },
       x = (e) => {
-        if (e.pointerType !== `mouse`) return;
+        if(e.pointerType!==`mouse` && !(e.pointerType===`touch`&&e.pointerId===sparkTouch))return;
         c = e.clientX;
         l = e.clientY;
         u < -999 && ((u = c), (d = l));
@@ -3509,12 +3536,17 @@ function startSparks(t){
           : ((h = false),
             n.clearRect(0, 0, window.innerWidth, window.innerHeight));
       };
+    let sparkTouch=null;
+    const touchSparkStart=e=>{if(e.pointerType!=='touch'||!touch.matches)return;const near=[...document.querySelectorAll('.venom-rendered')].some(el=>{const r=el.getBoundingClientRect();return r.bottom>=0&&r.top<=innerHeight&&e.clientX>=r.left-70&&e.clientX<=r.right+70&&e.clientY>=r.top-70&&e.clientY<=r.bottom+70});if(!near)return;sparkTouch=e.pointerId;c=u=e.clientX;l=d=e.clientY;for(let j=0;j<7;j++)y(c,l,(Math.random()-.5)*16,(Math.random()-.5)*16,.9);b(c,l,.9,false);p=.45;if(!h){h=true;g=performance.now();m=requestAnimationFrame(S)}};
+    const touchSparkEnd=e=>{if(e.pointerId===sparkTouch){sparkTouch=null;u=d=-9999;}};
+    window.addEventListener('pointerdown',touchSparkStart,{passive:true});window.addEventListener('pointerup',touchSparkEnd,{passive:true});window.addEventListener('pointercancel',touchSparkEnd,{passive:true});
     window.addEventListener(`pointermove`, x, {
       passive: true,
     });
     window.addEventListener(`resize`, v);
     return () => {
       cancelAnimationFrame(m);
+      window.removeEventListener('pointerdown',touchSparkStart);window.removeEventListener('pointerup',touchSparkEnd);window.removeEventListener('pointercancel',touchSparkEnd);
       window.removeEventListener(`pointermove`, x);
       window.removeEventListener(`resize`, v);
     };
@@ -3560,6 +3592,12 @@ motion.addEventListener?.('change',()=>{if(motion.matches)dispose();});
 fine.addEventListener?.('change',()=>{if(!supportsVenomInput())dispose();});
 touch.addEventListener?.('change',()=>{if(!supportsVenomInput())dispose();});
 window.addEventListener('pagehide',dispose,{once:true});
+})();
+</script><script id="mobile-cinematic-interactions">
+(()=>{const motion=matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)');if(!motion.matches)return;
+ const about=document.querySelector('#about');const clamp=x=>Math.max(0,Math.min(1,x));let pending=false;
+ if(about){about.classList.add('mobile-cinematic');const render=()=>{pending=false;const r=about.getBoundingClientRect(),h=innerHeight;if(r.bottom<0||r.top>h)return;const p=clamp((h*.83-r.top)/(h*.70));const q=p*p*(3-2*p);about.style.setProperty('--about-sx',(0.79+q*.21).toFixed(3));about.style.setProperty('--about-sy',(0.76+q*.24).toFixed(3));about.style.setProperty('--about-split',(q*10).toFixed(1)+'px');about.style.setProperty('--about-content',(0.18+q*.82).toFixed(3));};const tick=()=>{if(!pending){pending=true;requestAnimationFrame(render)}};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});tick();}
+ const exp=document.querySelector('#experience'),stage=document.querySelector('#exp-horizontal-stage');if(exp&&stage){const scroll=stage.parentElement,panels=[...stage.querySelectorAll(':scope>.exp-panel')],hud=document.querySelector('#exp-hud-phase'),bar=document.querySelector('#exp-hud-progress'),footer=exp.querySelector('footer>div');if(panels.length===3&&footer){scroll.classList.add('mobile-journey-scroll');scroll.tabIndex=0;scroll.setAttribute('aria-label','Swipe horizontally through foundations, education and leadership');const first=document.createElement('button');first.type='button';first.className='exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/15 text-neutral-400';first.textContent='FOUNDATIONS';footer.prepend(first);const buttons=[first,...footer.querySelectorAll('button:not(:first-child)')];exp.classList.add('mobile-cinematic');let raf=0;const update=()=>{raf=0;const max=scroll.scrollWidth-scroll.clientWidth;const progress=max>0?clamp(scroll.scrollLeft/max):0;const index=Math.max(0,Math.min(2,Math.round(progress*2)));hud.textContent=['ORIGIN & FOUNDATIONS','EDUCATION','LEADERSHIP'][index];bar.style.width=(progress*100).toFixed(1)+'%';buttons.forEach((b,i)=>{b.classList.toggle('text-white',i===index);b.classList.toggle('bg-white/20',i===index);b.setAttribute('aria-current',i===index?'true':'false')});const top=exp.querySelector('#exp-ticker-top'),bottom=exp.querySelector('#exp-ticker-bottom');if(top)top.style.transform='translate3d('+(-scroll.scrollLeft*.12).toFixed(1)+'px,0,0)';if(bottom)bottom.style.transform='translate3d('+(scroll.scrollLeft*.08).toFixed(1)+'px,0,0)';};scroll.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update)},{passive:true});buttons.forEach((b,i)=>b.addEventListener('click',()=>scroll.scrollTo({left:panels[i].offsetLeft,behavior:'smooth'})));update();}}
 })();
 </script></body>
 </html>
