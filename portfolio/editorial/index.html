@@ -1682,7 +1682,7 @@ body:has(.phone-scroll-sequence){overflow-x:clip!important;overflow-y:visible!im
     async function startWorksWheel() {
       const container = document.getElementById('works-wheel-container');
       if (container) {
-        const { initWorksWheel, DEFAULT_WORKS } = await import("./works-wheel.js?v=scroll-reel3");
+        const { initWorksWheel, DEFAULT_WORKS } = await import("./works-wheel.js?v=scroll-reel4");
         const mobileWheel = matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)').matches || matchMedia('(pointer:coarse) and (max-width:1100px) and (prefers-reduced-motion:no-preference)').matches;
         let mobileWheelNavigate=null;
         const wheelInstance = initWorksWheel(container, {
@@ -1789,7 +1789,7 @@ var xd = (e, t) => e + Math.random() * (t - e);
 function Sd(e, t, n, r, i, a, o) {
   ((e[n] += (i * i * (r - e[t]) - 2 * a * i * e[n]) * o), (e[t] += e[n] * o));
 }
-function Cd(e, t, n) {
+async function Cd(e, t, n) {
   let r = !!n.reducedMotion,
     i = n.labelSize || 16,
     a = n.halfHeight || 30,
@@ -1815,6 +1815,9 @@ function Cd(e, t, n) {
     powerPreference: touch.matches ? `low-power` : `high-performance`,
   });
   if (!u) return null;
+  const parallel=u.getExtension('KHR_parallel_shader_compile');
+  const cancelled=()=>n.isCancelled?.()||!t.isConnected||u.isContextLost();
+  if(!parallel){u.getExtension('WEBGL_lose_context')?.loseContext();return null;}
   e.appendChild(l);
   let d = !!(
       u.getExtension(`EXT_color_buffer_float`) ||
@@ -2271,19 +2274,11 @@ void main() {
   outC = vec4(outRgb, outA);
 }`;
   function I(e, t) {
-    let n = u.createShader(e);
-    if (
-      (u.shaderSource(n, t.trim()),
-      u.compileShader(n),
-      !u.getShaderParameter(n, u.COMPILE_STATUS))
-    )
-      throw Error(`venom shader: ` + u.getShaderInfoLog(n));
-    return n;
+    let shader=u.createShader(e);u.shaderSource(shader,t.trim());u.compileShader(shader);return shader;
   }
-  function ee(e, t) {
+  async function ee(e, t) {
     let n = u.createProgram();
-    if (
-      (u.attachShader(
+    (u.attachShader(
         n,
         I(
           u.VERTEX_SHADER,
@@ -2295,10 +2290,11 @@ void main() {
         ),
       ),
       u.attachShader(n, I(u.FRAGMENT_SHADER, e)),
-      u.linkProgram(n),
-      !u.getProgramParameter(n, u.LINK_STATUS))
-    )
-      throw Error(u.getProgramInfoLog(n));
+      u.linkProgram(n));
+    // Poll asynchronous completion instead of making the main thread wait on LINK_STATUS.
+    while(!u.getProgramParameter(n,parallel.COMPLETION_STATUS_KHR)){if(cancelled())throw Error('cancelled');await new Promise(resolve=>setTimeout(resolve,32));}
+    if(cancelled())throw Error('cancelled');
+    if(!u.getProgramParameter(n,u.LINK_STATUS))throw Error(u.getProgramInfoLog(n));
     let r = {};
     for (let e of t) r[e] = u.getUniformLocation(n, e);
     return {
@@ -2308,7 +2304,7 @@ void main() {
   }
   let te, ne, re;
   try {
-    ((te = ee(P, [
+    ((te = await ee(P, [
       `uRes`,
       `uDpr`,
       `uBtn`,
@@ -2324,7 +2320,7 @@ void main() {
       `uRip`,
       `uZTop`,
     ])),
-      (ne = ee(F, [
+      (ne = await ee(F, [
         `uG`,
         `uLabel`,
         `uRes`,
@@ -2340,7 +2336,7 @@ void main() {
         `uWin`,
         `uGlow`,
       ])),
-      (re = ee(
+      (re = await ee(
         `#version 300 es
 precision highp float;
 uniform sampler2D uC;
@@ -2366,7 +2362,7 @@ void main() {
         [`uC`, `uRes`],
       )));
   } catch (t) {
-    return (console.warn(t), e.removeChild(l), null);
+    if(!cancelled())console.warn(t);l.remove();u.getExtension('WEBGL_lose_context')?.loseContext();return null;
   }
   let L = u.createVertexArray(),
     R = null,
@@ -3614,12 +3610,16 @@ const elSelector='.hero-cta,#sem-media-content a[onclick="openContactModal()"],.
 const style=document.createElement('style');
 style.textContent='.venom-rendered{position:relative!important;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important}.venom-label{display:contents}.venom-rendered>.venom-label{display:inline-flex!important;position:relative;z-index:3;align-items:center;justify-content:center;gap:inherit;white-space:nowrap;color:#fff!important;opacity:1!important;text-shadow:none!important;filter:none!important;pointer-events:none}.venom-rendered>.venom-label *{color:#fff!important;opacity:1!important;filter:none!important}.venom-holder{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2;opacity:0}.venom-rendered .venom-holder{opacity:1}.venom-rendered:focus-visible{outline:2px solid #888;outline-offset:4px}@media(hover:hover) and (pointer:fine){#home:has(.hero-cta.venom-rendered){overflow:visible!important}}';
 document.head.append(style);
-const active=new Map();
-function install(el){
- if(active.has(el)||!el.isConnected)return;
+const active=new Map(),queued=new Set(),failed=new WeakSet();
+let busy=false,disposed=false;
+const nearViewport=el=>{const r=el.getBoundingClientRect();return r.width>=20&&r.height>=20&&r.bottom>=-80&&r.top<=innerHeight+80&&!el.closest('[id$="-modal"].pointer-events-none');};
+async function afterIntro(){while(!disposed&&document.querySelector('#netflix-loader:not(.loader-hidden)'))await new Promise(r=>setTimeout(r,50));await new Promise(r=>setTimeout(r,32));}
+function schedule(el){if(disposed||failed.has(el)||active.has(el)||!el.isConnected)return;queued.add(el);drain();}
+async function drain(){if(busy||disposed||document.hidden)return;busy=true;try{await afterIntro();while(queued.size&&!disposed&&!document.hidden){const el=queued.values().next().value;queued.delete(el);if(nearViewport(el)&&!active.has(el)&&!failed.has(el))await install(el);}}finally{busy=false;if(queued.size&&!disposed&&!document.hidden)drain();}}
+async function install(el){
+ if(active.has(el)||!el.isConnected||disposed)return;
  const r=el.getBoundingClientRect();if(r.width<20||r.height<20)return;
- const label=el.textContent.replace(/\s+/g,' ').trim();
- if(!label)return;
+ const label=el.textContent.replace(/\s+/g,' ').trim();if(!label)return;
  const nativeLabel=document.createElement('span');nativeLabel.className='venom-label';while(el.firstChild)nativeLabel.appendChild(el.firstChild);el.appendChild(nativeLabel);
  const holder=document.createElement('span');holder.className='venom-holder';holder.setAttribute('aria-hidden','true');
  const oldStyle={width:el.style.width,height:el.style.height,minWidth:el.style.minWidth};
@@ -3627,29 +3627,33 @@ function install(el){
  const labelSize=Math.max(12,Math.min(16,parseFloat(getComputedStyle(el).fontSize)||13));
  const measure=document.createElement('canvas').getContext('2d');measure.font='700 '+labelSize+'px system-ui,sans-serif';
  const sidePad=Math.max(16,(r.width-measure.measureText(label).width)/2);
- el.appendChild(holder);let instance;
- function fail(){el.classList.remove('venom-rendered');el.style.width=oldStyle.width;el.style.height=oldStyle.height;el.style.minWidth=oldStyle.minWidth;holder.remove();if(nativeLabel.parentNode===el){while(nativeLabel.firstChild)el.insertBefore(nativeLabel.firstChild,nativeLabel);nativeLabel.remove();}active.delete(el);}
+ el.appendChild(holder);
+ const state={instance:null,cancelled:false,fail};active.set(el,state);
+ function fail(){if(active.get(el)!==state)return;el.classList.remove('venom-rendered');el.style.width=oldStyle.width;el.style.height=oldStyle.height;el.style.minWidth=oldStyle.minWidth;holder.remove();if(nativeLabel.parentNode===el){while(nativeLabel.firstChild)el.insertBefore(nativeLabel.firstChild,nativeLabel);nativeLabel.remove();}active.delete(el);}
  try{
- instance=Cd(holder,el,{variant:'primary',reducedMotion:false,labelSize,halfHeight,sidePad,
- onLayout:(w,h)=>{if(!el.isConnected||touch.matches)return;el.style.width=Math.ceil(w)+'px';el.style.height=Math.ceil(h)+'px';},
- onReady:()=>{if(active.has(el))el.classList.add("venom-rendered");},
-  onFail:fail});
- if(!instance){fail();return;}
- active.set(el,{instance,fail});
- Promise.resolve(instance.setLabel(label)).catch(()=>{instance.destroy();fail();});
- }catch(error){if(instance)instance.destroy();fail();console.warn('3D action fallback',error);}
+ const instance=await Cd(holder,el,{variant:'primary',reducedMotion:false,labelSize,halfHeight,sidePad,isCancelled:()=>state.cancelled||disposed||document.hidden,
+ onLayout:(w,h)=>{if(active.get(el)!==state||!el.isConnected||touch.matches)return;el.style.width=Math.ceil(w)+'px';el.style.height=Math.ceil(h)+'px';},
+ onReady:()=>{if(active.get(el)===state)el.classList.add('venom-rendered');},
+ onFail:()=>{if(!state.cancelled)failed.add(el);fail();}});
+ if(active.get(el)!==state||state.cancelled){instance?.destroy();return;}
+ if(!instance){if(!document.hidden&&!state.cancelled)failed.add(el);fail();return;}
+ state.instance=instance;
+ await instance.setLabel(label);
+ }catch(error){state.instance?.destroy();if(!state.cancelled)failed.add(el);fail();console.warn('3D action fallback',error);}
 }
 const buttons=[...document.querySelectorAll(elSelector)];
-const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){install(entry.target);if(!touch.matches)observer.unobserve(entry.target);}else if(touch.matches&&active.has(entry.target)){const {instance,fail}=active.get(entry.target);instance.destroy();fail();}}}, {rootMargin:'80px'});
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){const el=entry.target;if(entry.isIntersecting)schedule(el);else{queued.delete(el);const state=active.get(el);if(state&&(touch.matches||!state.instance)){state.cancelled=true;state.instance?.destroy();state.fail();}}}}, {rootMargin:'80px'});
 buttons.forEach(el=>observer.observe(el));
-function dispose(){observer.disconnect();for(const {instance,fail} of [...active.values()]){instance.destroy();fail();}stopSparks?.();sparksCanvas.remove();style.remove();}
+const onVisible=()=>{if(document.hidden){for(const [el,state]of [...active])if(!state.instance){state.cancelled=true;state.fail();}}else{buttons.filter(nearViewport).forEach(schedule);drain();}};
+document.addEventListener('visibilitychange',onVisible);
+function dispose(){disposed=true;queued.clear();observer.disconnect();document.removeEventListener('visibilitychange',onVisible);for(const {instance,fail}of [...active.values()]){instance?.destroy();fail();}stopSparks?.();sparksCanvas.remove();style.remove();}
 motion.addEventListener?.('change',()=>{if(motion.matches)dispose();});
 fine.addEventListener?.('change',()=>{if(!supportsVenomInput())dispose();});
 touch.addEventListener?.('change',()=>{if(!supportsVenomInput())dispose();});
 
 // Touch-only lightweight liquid tendrils when WebGL is unavailable or not ready.
 // The actual 3D renderer remains the first choice; mouse/desktop behavior is unchanged.
-if(touch.matches&&!motion.matches){
+if(supportsVenomInput()&&!motion.matches){
  const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'svg');
  overlay.id='mobile-venom-touch-fallback';overlay.setAttribute('aria-hidden','true');Object.assign(overlay.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'899',overflow:'hidden',display:'none'});
  document.body.append(overlay);
@@ -3658,9 +3662,9 @@ if(touch.matches&&!motion.matches){
  const closest=(x,y)=>{let best=null,distance=115;for(const e of document.querySelectorAll(elSelector)){if(e.classList.contains('venom-rendered')||e.closest('[id$="-modal"].pointer-events-none'))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(r.width<20||r.height<20||r.bottom<0||r.top>innerHeight||s.visibility==='hidden'||s.display==='none'||Number(s.opacity)===0)continue;const about=e.closest('#sem-media-content');if(about&&Number(getComputedStyle(about).opacity)<.15)continue;let d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<distance){distance=d;best=e}}return best};
  const draw=(x,y,amount=1)=>{if(!selected||selected.classList.contains('venom-rendered')){overlay.style.display='none';return}const r=selected.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy));let nx=dx/len,ny=dy/len;if(len<2){nx=1;ny=0}const edge=Math.min(r.width/2/Math.max(Math.abs(nx),.01),r.height/2/Math.max(Math.abs(ny),.01));const sx=cx+nx*edge*.91,sy=cy+ny*edge*.91;const reach=Math.min(110,Math.max(8,Math.hypot(x-sx,y-sy)))*amount;const ex=sx+nx*reach,ey=sy+ny*reach;overlay.style.display='block';for(let i=0;i<strands.length;i++){const twist=[-9,6,-4,10,0][i]*amount,offset=(i-2)*2.2;const ax=sx-ny*offset,ay=sy+nx*offset;const tx=ex-ny*twist*.55,ty=ey+nx*twist*.55;strands[i].setAttribute('d','M '+ax+','+ay+' C '+(sx+nx*reach*.30-ny*twist)+','+(sy+ny*reach*.30+nx*twist)+' '+(ex-nx*reach*.24+ny*twist)+','+(ey-ny*reach*.24-nx*twist)+' '+tx+','+ty);strands[i].style.opacity=String(amount*(i===4?.6:1))}};
  const start=e=>{if(e.pointerType!=='touch')return;cancelAnimationFrame(raf);selected=closest(e.clientX,e.clientY);if(!selected)return;id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
- const move=e=>{if(e.pointerId!==id||!selected)return;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
+ const move=e=>{if(e.pointerType==='mouse'&&fine.matches){selected=closest(e.clientX,e.clientY);if(selected){id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)}else{overlay.style.display='none';id=null}return}if(e.pointerId!==id||!selected)return;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
  const end=e=>{if(e.pointerId!==id)return;id=null;const t=performance.now();const shrink=now=>{const a=Math.max(0,1-(now-t)/220);draw(last.x,last.y,a*a);if(a>0)raf=requestAnimationFrame(shrink);else{overlay.style.display='none';selected=null;raf=0}};raf=requestAnimationFrame(shrink)};
- addEventListener('pointerdown',start,{passive:true});addEventListener('pointermove',move,{passive:true});addEventListener('pointerup',end,{passive:true});addEventListener('pointercancel',end,{passive:true});addEventListener('pagehide',()=>{cancelAnimationFrame(raf);overlay.remove();removeEventListener('pointerdown',start);removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end)},{once:true});
+ document.documentElement.addEventListener('pointerleave',()=>{overlay.style.display='none';selected=null;id=null},{passive:true});addEventListener('pointerdown',start,{passive:true});addEventListener('pointermove',move,{passive:true});addEventListener('pointerup',end,{passive:true});addEventListener('pointercancel',end,{passive:true});addEventListener('pagehide',()=>{cancelAnimationFrame(raf);overlay.remove();removeEventListener('pointerdown',start);removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end)},{once:true});
 }
 
 window.addEventListener('pagehide',dispose,{once:true});

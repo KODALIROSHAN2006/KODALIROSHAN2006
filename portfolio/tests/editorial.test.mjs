@@ -70,3 +70,13 @@ test("hero uses a locally hosted Barlow Condensed Medium display font and one pr
   assert.match(page,/venom-label/);
   assert.match(page,/u.uniform1f\(_\.uLabelAmt, 0\)/);
  });
+
+ test('Venom startup polls parallel compilation and wheels pause outside the viewport',()=>{
+  assert.match(page,/KHR_parallel_shader_compile/);
+  assert.match(page,/async function Cd\(/);
+  assert.match(page,/COMPLETION_STATUS_KHR/);
+  assert.match(page,/async function afterIntro\(/);
+  const wheel=readFileSync('editorial/works-wheel.js','utf8');
+  assert.match(wheel,/syncWheelVisibility/);
+  assert.match(wheel,/if\(Math.abs\(target-turn\)>\.0005\)wakeWheel\(\)/);
+ });

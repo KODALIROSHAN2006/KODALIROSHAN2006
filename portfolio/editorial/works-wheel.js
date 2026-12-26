@@ -270,7 +270,7 @@ export function initWorksWheel(container, options = {}) {
     img.alt = item.title;
     img.draggable = false;
     img.className = "w-full h-full wheel-original-media select-none pointer-events-none";
-    img.loading = "eager";
+    img.loading = "lazy";img.decoding="async";
 
     face.appendChild(img);
 
@@ -413,14 +413,14 @@ export function initWorksWheel(container, options = {}) {
   const ro = new ResizeObserver(() => {
     stage = { w: stageEl.clientWidth, h: stageEl.clientHeight };
     applyMetrics();
-    if(mobile)wakeWheel();
+    wakeWheel();
   });
   ro.observe(stageEl);
 
   // Target steering
   function to(next) {
     target = clamp(next, mobile && !pageScroll ? 1 : 0, last + 1);
-    if(mobile)wakeWheel();
+    wakeWheel();
   }
 
   // Wheel interaction
@@ -550,12 +550,12 @@ export function initWorksWheel(container, options = {}) {
   // Animation Loop (Single rAF pass writing direct DOM transforms)
   let frameId = 0;
   let isRunning = true;
-  let mobileVisible = !mobile;
+  let mobileVisible = false;
   function wheelInView(){const r=container.getBoundingClientRect();return r.height>0&&r.bottom>-30&&r.top<innerHeight+30;}
-  function wakeWheel(){if(isRunning&&(!mobile||(pageScroll?wheelInView():mobileVisible))&&!frameId)frameId=requestAnimationFrame(draw);}
+  function wakeWheel(){if(isRunning&&!document.hidden&&(pageScroll?wheelInView():mobileVisible)&&!frameId)frameId=requestAnimationFrame(draw);}
   const draw = () => {
     frameId=0;
-    if (!isRunning||mobile&&!(pageScroll?wheelInView():mobileVisible)) return;
+    if (!isRunning||document.hidden||!(pageScroll?wheelInView():mobileVisible)) return;
 
     const gap = target - turn;
     if (pageScroll || Math.abs(gap) < 0.0005) {
@@ -604,11 +604,13 @@ export function initWorksWheel(container, options = {}) {
       active = near;
       updateActiveUI(near);
     }else if(pageScroll&&demoIndex!==near){showActiveDemo(near);}
-    if(!mobile||Math.abs(target-turn)>.0005)wakeWheel();
+    if(Math.abs(target-turn)>.0005)wakeWheel();
   };
 
   let visibilityObserver=null;
-  if(mobile){visibilityObserver=new IntersectionObserver(entries=>{mobileVisible=pageScroll?wheelInView():!!entries[0]?.isIntersecting;if(mobileVisible){showActiveDemo(active);wakeWheel()}else{cancelAnimationFrame(frameId);frameId=0;disposeDemo();const face=cardRefs[demoIndex]?.firstElementChild;face?.querySelector(".wheel-live-demo")?.remove();if(face?.querySelector("img"))face.querySelector("img").hidden=false;demoIndex=-1;}},{rootMargin:"30px"});visibilityObserver.observe(container);}else{showActiveDemo(0);frameId=requestAnimationFrame(draw);}
+  const syncWheelVisibility=visible=>{mobileVisible=visible;if(visible&&!document.hidden){cardRefs.forEach(card=>{const img=card.querySelector("img");if(img)img.loading="eager"});showActiveDemo(active);wakeWheel();}else{cancelAnimationFrame(frameId);frameId=0;disposeDemo();const face=cardRefs[demoIndex]?.firstElementChild;face?.querySelector(".wheel-live-demo")?.remove();if(face?.querySelector("img"))face.querySelector("img").hidden=false;demoIndex=-1;}};
+  if("IntersectionObserver"in window){visibilityObserver=new IntersectionObserver(entries=>syncWheelVisibility(pageScroll?wheelInView():!!entries[0]?.isIntersecting),{rootMargin:"30px"});visibilityObserver.observe(container);}else syncWheelVisibility(true);
+  const handleVisibility=()=>syncWheelVisibility(document.hidden?false:wheelInView());document.addEventListener("visibilitychange",handleVisibility);
 
   return {
     to,
@@ -621,6 +623,7 @@ export function initWorksWheel(container, options = {}) {
       cancelAnimationFrame(frameId);
       ro.disconnect();
       visibilityObserver?.disconnect();
+      document.removeEventListener("visibilitychange",handleVisibility);
       stageEl.removeEventListener("wheel", onWheel);
       if(mobile){stageEl.removeEventListener("touchstart",beginTouch);stageEl.removeEventListener("touchmove",moveTouch);stageEl.removeEventListener("touchend",finishTouch);stageEl.removeEventListener("touchcancel",finishTouch);}
       clearTimeout(settlingTimer);
