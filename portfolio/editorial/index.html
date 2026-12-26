@@ -617,6 +617,12 @@ html{overflow-x:clip}
 #landing-pages.phone-wheel-sequence .wheel-mobile-hint{bottom:6px!important;white-space:nowrap;font-size:10px!important}
 body:has(.phone-scroll-sequence){overflow-x:clip!important;overflow-y:visible!important}
 
+/* Keep the same black Venom treatment while the asynchronous shader warms up. */
+:is(.hero-cta,#sem-media-content a[onclick="openContactModal()"],.case-actions a[href*="/releases/"],#works-wheel-open-btn,#contact button[onclick="openContactModal()"],#contact-form button[type="submit"]):not(.venom-rendered){
+ background:linear-gradient(180deg,#242424 0%,#151515 38%,#0d0d0d 100%)!important;
+ color:#fff!important;border-color:#202020!important;box-shadow:inset 0 1px 1px #ffffff14,0 3px 10px #0003!important;text-shadow:none!important;
+}
+:is(.hero-cta,#sem-media-content a[onclick="openContactModal()"],.case-actions a[href*="/releases/"],#works-wheel-open-btn,#contact button[onclick="openContactModal()"],#contact-form button[type="submit"]):not(.venom-rendered) *{color:#fff!important}
 </style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
