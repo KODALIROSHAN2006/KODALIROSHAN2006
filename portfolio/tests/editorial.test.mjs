@@ -39,7 +39,7 @@ test('shared nine-feature simulator, single project numbering and independently 
  assert.match(page,/POPUP SHOWCASE/);assert.doesNotMatch(page,/02 \/ INTERACTIVE|03 \/ BEHIND/);
  assert.match(page,/id="feature-simulator"/);assert.match(page,/id="modal-feature-simulator"/);
  assert.match(page,/!item.classList.contains\('active'\)/);
- assert.match(page,/toggleService\(0,true\);toggleService\(1,false\)/);
+ assert.match(page,/toggleService\(0,false\);toggleService\(1,false\)/);
  const demo=readFileSync('editorial/feature-demo.js','utf8');
  const wheel=readFileSync('editorial/works-wheel.js','utf8');
  const simulator=readFileSync('editorial/island-simulator.js','utf8');
@@ -55,3 +55,13 @@ test('desktop preview removed and popup showcase labels kept clean',()=>{assert.
 test("hero uses a locally hosted Barlow Condensed Medium display font and one project action",()=>{assert.match(page,/barlow-condensed-medium\.ttf/);assert.match(page,/class="hero-spacer/);assert.match(page,/<span class="hero-portfolio-word">ROSHAN<\/span>/);assert.doesNotMatch(page,/<div class="hero-identity/);assert.doesNotMatch(page,/CURRENT FOCUS/);assert.ok(existsSync("editorial/assets/fonts/barlow-condensed-medium.ttf"));});
 
  test("approved gold artwork replaces expanding About Me media and approved moon background",()=>{assert.match(page,/id="sem-media-img"\s+src="assets\/about-veni-gold\.svg"/);assert.match(page,/src="assets\/about-moon-background\.webp"/);assert.match(page,/#sem-bg-img img\{filter:grayscale\(1\)\}#sem-media-img\{filter:none\}/);assert.ok(existsSync("editorial/assets/about-veni-gold.svg"));});
+
+ test('mobile journey follows vertical page flow and the 3D wheel uses up/down touch',()=>{
+  assert.match(page,/Scroll up or down through foundations, education and leadership/);
+  assert.doesNotMatch(page,/Swipe horizontally through foundations/);
+  assert.match(page,/#experience\.mobile-cinematic #exp-horizontal-stage\{flex-direction:column!important/);
+  const wheel=readFileSync('editorial/works-wheel.js','utf8');
+  assert.match(wheel,/SCROLL UP OR DOWN TO CYCLE/);
+  assert.doesNotMatch(wheel,/SWIPE LEFT OR RIGHT TO CYCLE/);
+  assert.match(wheel,/addEventListener\("touchmove",moveTouch,\{passive:false\}\)/);
+ });
