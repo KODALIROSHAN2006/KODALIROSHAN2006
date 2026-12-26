@@ -3639,7 +3639,7 @@ async function install(el){
  try{
  const instance=await Cd(holder,el,{variant:'primary',reducedMotion:false,labelSize,halfHeight,sidePad,isCancelled:()=>state.cancelled||disposed||document.hidden,
  onLayout:(w,h)=>{if(active.get(el)!==state||!el.isConnected||touch.matches)return;el.style.width=Math.ceil(w)+'px';el.style.height=Math.ceil(h)+'px';},
- onReady:()=>{if(active.get(el)===state)el.classList.add('venom-rendered');},
+ onReady:()=>{if(active.get(el)===state){el.classList.add('venom-rendered');el.dispatchEvent(new Event('venom-ready',{bubbles:true}));}},
  onFail:()=>{if(!state.cancelled)failed.add(el);fail();}});
  if(active.get(el)!==state||state.cancelled){instance?.destroy();return;}
  if(!instance){if(!document.hidden&&!state.cancelled)failed.add(el);fail();return;}
@@ -3663,14 +3663,46 @@ if(supportsVenomInput()&&!motion.matches){
  const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'svg');
  overlay.id='mobile-venom-touch-fallback';overlay.setAttribute('aria-hidden','true');Object.assign(overlay.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'899',overflow:'hidden',display:'none'});
  document.body.append(overlay);
- const strands=Array.from({length:5},(_,i)=>{const p=document.createElementNS(ns,'path');p.setAttribute('fill','none');p.setAttribute('stroke',i===4?'#777':'#171717');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-width',String([2.8,2.1,1.7,1.4,1.1][i]));overlay.append(p);return p});
- let selected=null,id=null,last={x:0,y:0},raf=0;
- const closest=(x,y)=>{let best=null,distance=115;for(const e of document.querySelectorAll(elSelector)){if(e.classList.contains('venom-rendered')||e.closest('[id$="-modal"].pointer-events-none'))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(r.width<20||r.height<20||r.bottom<0||r.top>innerHeight||s.visibility==='hidden'||s.display==='none'||Number(s.opacity)===0)continue;const about=e.closest('#sem-media-content');if(about&&Number(getComputedStyle(about).opacity)<.15)continue;let d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<distance){distance=d;best=e}}return best};
- const draw=(x,y,amount=1)=>{if(!selected||selected.classList.contains('venom-rendered')){overlay.style.display='none';return}const r=selected.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy));let nx=dx/len,ny=dy/len;if(len<2){nx=1;ny=0}const edge=Math.min(r.width/2/Math.max(Math.abs(nx),.01),r.height/2/Math.max(Math.abs(ny),.01));const sx=cx+nx*edge*.91,sy=cy+ny*edge*.91;const reach=Math.min(110,Math.max(8,Math.hypot(x-sx,y-sy)))*amount;const ex=sx+(x-sx)*amount,ey=sy+(y-sy)*amount;overlay.style.display='block';for(let i=0;i<strands.length;i++){const twist=[-24,18,-12,27,0][i]*amount,offset=(i-2)*4.2;const ax=sx-ny*offset,ay=sy+nx*offset;const tx=ex,ty=ey;strands[i].setAttribute('d','M '+ax+','+ay+' C '+(sx+nx*reach*.30-ny*twist)+','+(sy+ny*reach*.30+nx*twist)+' '+(ex-nx*reach*.24+ny*twist)+','+(ey-ny*reach*.24-nx*twist)+' '+tx+','+ty);strands[i].style.opacity=String(amount*(i===4?.6:1))}};
- const start=e=>{if(e.pointerType!=='touch')return;cancelAnimationFrame(raf);selected=closest(e.clientX,e.clientY);if(!selected)return;id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
- const move=e=>{if(e.pointerType==='mouse'&&fine.matches){selected=closest(e.clientX,e.clientY);if(selected){id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)}else{overlay.style.display='none';id=null}return}if(e.pointerId!==id||!selected)return;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
- const end=e=>{if(e.pointerId!==id)return;id=null;const t=performance.now();const shrink=now=>{const a=Math.max(0,1-(now-t)/220);draw(last.x,last.y,a*a);if(a>0)raf=requestAnimationFrame(shrink);else{overlay.style.display='none';selected=null;raf=0}};raf=requestAnimationFrame(shrink)};
- document.documentElement.addEventListener('pointerleave',()=>{overlay.style.display='none';selected=null;id=null},{passive:true});addEventListener('pointerdown',start,{passive:true});addEventListener('pointermove',move,{passive:true});addEventListener('pointerup',end,{passive:true});addEventListener('pointercancel',end,{passive:true});addEventListener('pagehide',()=>{cancelAnimationFrame(raf);overlay.remove();removeEventListener('pointerdown',start);removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end)},{once:true});
+ const defs=document.createElementNS(ns,'defs'),gradient=document.createElementNS(ns,'linearGradient');gradient.id='venom-touch-liquid';gradient.setAttribute('x1','0%');gradient.setAttribute('y1','0%');gradient.setAttribute('x2','100%');gradient.setAttribute('y2','100%');for(const [offset,color] of [['0%','#101010'],['44%','#383838'],['70%','#121212'],['100%','#080808']]){const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);gradient.append(stop)}defs.append(gradient);overlay.append(defs);
+ const strands=Array.from({length:5},(_,i)=>{const p=document.createElementNS(ns,'path');p.setAttribute('fill','url(#venom-touch-liquid)');p.setAttribute('stroke','#121212');p.setAttribute('stroke-width','.35');p.setAttribute('stroke-linejoin','round');overlay.append(p);return p});
+ let selected=null,id=null,last={x:0,y:0},raf=0,waveRaf=0,waveUntil=0,waveLast=0;
+ const stopWave=()=>{if(waveRaf)cancelAnimationFrame(waveRaf);waveRaf=0;};
+ const animateWave=()=>{waveUntil=performance.now()+850;if(waveRaf)return;const frame=now=>{if(!selected||id===null||now>waveUntil){waveRaf=0;return}if(now-waveLast>=32){draw(last.x,last.y);waveLast=now}waveRaf=requestAnimationFrame(frame)};waveRaf=requestAnimationFrame(frame)};
+ const closest=(x,y)=>{let best=null,distance=115;for(const e of document.querySelectorAll(elSelector)){if(!failed.has(e)||e.classList.contains('venom-rendered')||e.closest('[id$="-modal"].pointer-events-none'))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(r.width<20||r.height<20||r.bottom<0||r.top>innerHeight||s.visibility==='hidden'||s.display==='none'||Number(s.opacity)===0)continue;const about=e.closest('#sem-media-content');if(about&&Number(getComputedStyle(about).opacity)<.15)continue;let d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<distance){distance=d;best=e}}return best};
+ const draw=(x,y,amount=1)=>{
+   if(!selected||selected.classList.contains('venom-rendered')){overlay.style.display='none';return}
+   const r=selected.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,dx=x-cx,dy=y-cy,len=Math.hypot(dx,dy);
+   const radius=r.height/2,straight=Math.max(0,r.width/2-radius);
+   // On the pill itself the original Venom retracts. Never draw backwards across the label.
+   if(Math.hypot(Math.max(Math.abs(dx)-straight,0),dy)<=radius+1||len<1){overlay.style.display='none';return}
+   const nx=dx/len,ny=dy/len,topEdge=radius/Math.max(Math.abs(ny),1e-6);
+   const edge=Math.abs(nx)*topEdge<=straight?topEdge:Math.abs(nx)*straight+Math.sqrt(Math.max(0,radius*radius-straight*straight*ny*ny));
+   const startDist=Math.max(0,edge-3),sx=cx+nx*startDist,sy=cy+ny*startDist;
+   const reach=Math.min(115,Math.max(0,len-startDist))*amount;
+   if(reach<2){overlay.style.display='none';return}
+   const ex=sx+nx*reach,ey=sy+ny*reach;
+   overlay.style.display='block';
+   // Ordered curves bow on the same side as their root and meet at one tip.
+   // Opposing control points caused the figure-eight during shader startup.
+   const span=Math.min(15,reach*.25),rootSpan=Math.min(8,radius*.35)*amount;
+   for(let i=0;i<strands.length;i++){
+     const side=(i-2)/2,root=side*rootSpan,bow=side*span;
+     const wave=Math.sin(performance.now()*.005)*Math.min(5.5,reach*.10);
+     const widths=[1.45,1.9,2.3,1.65,1.1],half=widths[i]*Math.min(1,reach/28)*amount;
+     const ax=sx-ny*root,ay=sy+nx*root;
+     const p1x=sx+nx*reach*.30-ny*(root+bow+wave),p1y=sy+ny*reach*.30+nx*(root+bow+wave);
+     const p2x=ex-nx*reach*.30-ny*(bow*.58+wave*.65),p2y=ey-ny*reach*.30+nx*(bow*.58+wave*.65);
+     // Tapered liquid ribbons; all reach the same tip without crossing.
+     const pt=(x,y,width)=>(x-ny*width)+','+(y+nx*width);
+     strands[i].setAttribute('d','M '+pt(ax,ay,-half)+' C '+pt(p1x,p1y,-half*.85)+' '+pt(p2x,p2y,-half*.34)+' '+ex+','+ey+' C '+pt(p2x,p2y,half*.34)+' '+pt(p1x,p1y,half*.85)+' '+pt(ax,ay,half)+' Z');
+     strands[i].style.opacity=String(amount);
+   }
+ };
+ const start=e=>{if(e.pointerType!=='touch')return;cancelAnimationFrame(raf);selected=closest(e.clientX,e.clientY);if(!selected)return;id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y);animateWave()};
+ const move=e=>{if(e.pointerType==='mouse'&&fine.matches){selected=closest(e.clientX,e.clientY);if(selected){id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y);animateWave()}else{overlay.style.display='none';id=null;stopWave()}return}if(e.pointerId!==id||!selected)return;last={x:e.clientX,y:e.clientY};draw(last.x,last.y);animateWave()};
+ const end=e=>{if(e.pointerId!==id)return;id=null;stopWave();const t=performance.now();const shrink=now=>{const a=Math.max(0,1-(now-t)/220);draw(last.x,last.y,a*a);if(a>0)raf=requestAnimationFrame(shrink);else{overlay.style.display='none';selected=null;raf=0}};raf=requestAnimationFrame(shrink)};
+ document.addEventListener('venom-ready',e=>{if(e.target===selected){cancelAnimationFrame(raf);stopWave();overlay.style.display='none';selected=null;id=null;raf=0}});
+ document.documentElement.addEventListener('pointerleave',()=>{overlay.style.display='none';selected=null;id=null;stopWave()},{passive:true});addEventListener('pointerdown',start,{passive:true});addEventListener('pointermove',move,{passive:true});addEventListener('pointerup',end,{passive:true});addEventListener('pointercancel',end,{passive:true});addEventListener('pagehide',()=>{cancelAnimationFrame(raf);stopWave();overlay.remove();removeEventListener('pointerdown',start);removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end)},{once:true});
 }
 
 window.addEventListener('pagehide',dispose,{once:true});
