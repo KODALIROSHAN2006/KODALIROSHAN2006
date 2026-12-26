@@ -513,7 +513,24 @@
 @media(prefers-reduced-motion:reduce){#home .hero-portfolio-word{transform:scaleY(1.62)!important;transition:none!important}}
 @media(max-width:767px),(prefers-reduced-motion:reduce){#sem-media-img{object-fit:contain!important}}
 </style><link rel="stylesheet" href="./island-simulator.css">
-</head>
+<style id="portfolio-responsive-master">/* Responsive layout: the approved 1440px laptop composition is the proportional master. */
+html{overflow-x:clip}
+@media (max-width:1100px) and (max-aspect-ratio:6/5), (max-width:767px){
+ /* Laptop measurements: word width = 2.59F, word height = 1.62F,
+    portrait width = 1.394F, portrait top = word top + .875F. */
+ #home{--master-font:clamp(2.6rem,min(35vw,calc(var(--hero-available)*.37)),403.2px);display:flex;flex-direction:column;justify-content:center;min-height:var(--hero-available);padding:16px 16px 26px!important;box-sizing:border-box}
+ #home>div:first-child{position:relative;top:auto;left:auto;width:100%;margin:0!important;z-index:0!important}
+ #home #hero-title{font-size:var(--master-font);line-height:1;letter-spacing:0}
+ #home #hero-title .hero-portfolio-line{height:calc(var(--master-font)*.875);overflow:visible}
+ #home #hero-title .hero-portfolio-word{top:0!important;line-height:1;letter-spacing:-.027em;mask-image:radial-gradient(ellipse 24% 51% at 50% 105%,rgba(0,0,0,.13) 0%,rgba(0,0,0,.44) 56%,#000 100%)!important;-webkit-mask-image:radial-gradient(ellipse 24% 51% at 50% 105%,rgba(0,0,0,.13) 0%,rgba(0,0,0,.44) 56%,#000 100%)!important}
+ #home #hero-title.hero-title-active .hero-portfolio-word{transform:scaleY(1.62)}
+ #home>.grid{position:relative;bottom:auto;left:auto;right:auto;width:100%;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;align-items:center;margin:0!important}
+ #home .hero-spacer{display:none!important}
+ #home .approved-portrait-column{grid-column:1!important;margin:0!important;align-self:center}
+ #home .approved-portrait.hero-portrait-mask{width:calc(var(--master-font)*1.394)!important;height:auto!important;max-width:100%}
+ #home>.grid>div.hero-project-action{grid-column:1!important;align-items:center!important;justify-content:center!important;padding:0!important;min-width:0;width:100%;justify-self:stretch}
+ #home .hero-project-action .hero-cta{min-height:44px;padding:10px 14px;white-space:nowrap}
+}</style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
   <!-- BEGIN: ECHO. Loading Screen with Orbital Wavy Dot -->
@@ -3146,6 +3163,8 @@ void main() {
     Xe = 1 / 60,
     Ze = 0,
     lastDraw = -Infinity;
+  const onFirstCompleteFrame = n.onReady;
+  let firstCompleteFrame = false;
   function syncVenomFrame() {
     if (c || !We || document.hidden) {
       if (Ye) cancelAnimationFrame(Ye);
@@ -3185,6 +3204,10 @@ void main() {
     if (engaged || e - lastDraw >= 32) {
       Ne();
       lastDraw = e;
+      if (!firstCompleteFrame && g.intro >= 0.985 && w >= 0.95) {
+        firstCompleteFrame = true;
+        onFirstCompleteFrame?.();
+      }
     }
     Xe > 1 / 40 && t < 0.09 ? (Ze += t) : (Ze = 0);
     if (Ze > 2 && N > 0.7) {
@@ -3461,7 +3484,7 @@ Object.assign(sparksCanvas.style,{position:'fixed',inset:'0',width:'100%',height
 document.body.append(sparksCanvas);const stopSparks=startSparks(sparksCanvas);
 const elSelector='.hero-cta,#sem-media-content a[onclick="openContactModal()"],.case-actions a[href*="/releases/"],#works-wheel-open-btn,#contact button[onclick="openContactModal()"],#contact-form button[type="submit"]';
 const style=document.createElement('style');
-style.textContent='.venom-rendered{position:relative!important;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important}.venom-rendered>*:not(.venom-holder){opacity:0!important}.venom-holder{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2}.venom-rendered:focus-visible{outline:2px solid #888;outline-offset:4px}@media(hover:hover) and (pointer:fine){#home:has(.hero-cta.venom-rendered){overflow:visible!important}}';
+style.textContent='.venom-rendered{position:relative!important;overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important}.venom-rendered>*:not(.venom-holder){opacity:0!important}.venom-holder{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2;opacity:0}.venom-rendered .venom-holder{opacity:1}.venom-rendered:focus-visible{outline:2px solid #888;outline-offset:4px}@media(hover:hover) and (pointer:fine){#home:has(.hero-cta.venom-rendered){overflow:visible!important}}';
 document.head.append(style);
 const active=new Map();
 function install(el){
@@ -3480,10 +3503,11 @@ function install(el){
  try{
  instance=Cd(holder,el,{variant:'primary',reducedMotion:false,labelSize,halfHeight,sidePad,
  onLayout:(w,h)=>{if(!el.isConnected)return;el.style.width=Math.ceil(w)+'px';el.style.height=Math.ceil(h)+'px';},
- onFail:fail});
+ onReady:()=>{if(active.has(el))el.classList.add("venom-rendered");},
+  onFail:fail});
  if(!instance){fail();return;}
  active.set(el,{instance,fail});
- Promise.resolve(instance.setLabel(label)).then(()=>{if(active.has(el))el.classList.add('venom-rendered');}).catch(()=>{instance.destroy();fail();});
+ Promise.resolve(instance.setLabel(label)).catch(()=>{instance.destroy();fail();});
  }catch(error){if(instance)instance.destroy();fail();console.warn('3D action fallback',error);}
 }
 const buttons=[...document.querySelectorAll(elSelector)];
