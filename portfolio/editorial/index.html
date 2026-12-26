@@ -533,6 +533,27 @@ html{overflow-x:clip}
 }
 /* Mobile touch and text-size normalization; preserve the desktop master. */
 @media (max-width:767px){html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.case-meta a{display:inline-flex;align-items:center;min-height:44px;margin-top:1px}}
+
+/* Phone layout refinement from physical Brave recording. */
+@media(max-width:639px){
+#about>div{min-height:610px!important}
+#about>div>.container>div{height:610px!important}
+#sem-media-container{width:calc(100% - 32px)!important;height:560px!important;max-height:none!important}
+#sem-media-content p{font-size:12px!important;line-height:1.55!important;letter-spacing:.04em!important}
+#sem-media-content h3{font-size:13px!important;line-height:1.35!important}
+#sem-media-content a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding-inline:13px!important}
+#experience #exp-horizontal-stage>.exp-panel{min-height:0!important;padding:32px 20px!important}
+#projects,#landing-pages,#skills,#services{padding:38px 20px!important}
+#landing-pages>div:first-child,#skills>div:first-child,#services>div:first-child{margin-bottom:20px!important}
+.mobile-experience-rail{gap:12px;padding:6px 0 12px;scrollbar-width:thin;scrollbar-color:#d1d1d1 transparent}
+.mobile-experience-rail::-webkit-scrollbar{height:3px}.mobile-experience-rail::-webkit-scrollbar-thumb{background:#d1d1d1;border-radius:8px}
+.mobile-experience-rail button{flex:0 0 100%;max-width:none;scroll-snap-align:start}
+.mobile-experience-rail img{width:100%;height:auto;object-fit:contain}
+.case-story{gap:10px;margin:18px 0}
+.case-story article{padding:18px}
+.feature-demo{margin:20px 0}
+}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){.hero-cta:not(.venom-rendered):active,#sem-media-content a[onclick="openContactModal()"]:not(.venom-rendered):active,.case-actions a[href*="/releases/"]:not(.venom-rendered):active,#contact button[onclick="openContactModal()"]:not(.venom-rendered):active{transform:scale(.96)}}
 </style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
@@ -1642,7 +1663,9 @@ if(typeof toggleService==='function'){toggleService(0,true);toggleService(1,fals
 (() => {
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const fine=matchMedia('(hover: hover) and (pointer: fine)');
-if(motion.matches||!fine.matches)return;
+const touch=matchMedia('(pointer: coarse)');
+const supportsVenomInput=()=>fine.matches||touch.matches;
+if(motion.matches||!supportsVenomInput())return;
 var sd = 14;
 var cd = 6;
 var ld = 9;
@@ -1703,7 +1726,7 @@ function Cd(e, t, n) {
     premultipliedAlpha: !0,
     depth: !1,
     stencil: !1,
-    powerPreference: `high-performance`,
+    powerPreference: touch.matches ? `low-power` : `high-performance`,
   });
   if (!u) return null;
   e.appendChild(l);
@@ -1738,7 +1761,7 @@ function Cd(e, t, n) {
       press: 0,
       pressV: 0,
       pressTarget: 0,
-      intro: +!!r,
+      intro: touch.matches ? 1 : +!!r,
       introV: 0,
     },
     _ = 25,
@@ -2362,7 +2385,7 @@ void main() {
     } catch {}
     c ||
       (oe(),
-      (w = 0),
+      (w = touch.matches ? 1 : 0),
       (T = 1),
       document.fonts.ready.then(() => {
         c || oe();
@@ -2426,7 +2449,7 @@ void main() {
       n.onLayout?.(g.hw * 2, g.hh * 2));
   }
   function pe() {
-    let e = Math.min(window.devicePixelRatio || 1, 1.5) * N,
+    let e = Math.min(window.devicePixelRatio || 1, touch.matches ? 1 : 1.5) * N,
       t = Math.max(1, Math.round(j * e)),
       n = Math.max(1, Math.round(M * e));
     ((A = t / j),
@@ -3136,6 +3159,7 @@ void main() {
     window.addEventListener(`pointerdown`, Re, {
       passive: !0,
     }),
+    window.addEventListener(`pointercancel`, ze, {passive:true}),
     window.addEventListener(`pointerup`, ze, {
       passive: !0,
     }),
@@ -3204,7 +3228,7 @@ void main() {
       || g.pressTarget || Math.abs(g.press) > 0.01 || Math.abs(g.lift) > 0.01
       || g.intro < 0.995 || Math.abs(w - T) > 0.01
       || p.some(strand => strand.kind !== 'probe') || m.length > 0;
-    if (engaged || e - lastDraw >= 32) {
+    if (engaged || e - lastDraw >= (touch.matches ? 100 : 32)) {
       Ne();
       lastDraw = e;
       if (!firstCompleteFrame && g.intro >= 0.985 && w >= 0.95) {
@@ -3228,6 +3252,7 @@ void main() {
       document.removeEventListener('visibilitychange', syncVenomFrame),
       window.removeEventListener(`pointermove`, Ie),
       window.removeEventListener(`pointerdown`, Re),
+      window.removeEventListener(`pointercancel`, ze),
       window.removeEventListener(`pointerup`, ze),
       window.removeEventListener(`blur`, Le),
       document.documentElement.removeEventListener(`pointerleave`, Le),
@@ -3505,7 +3530,7 @@ function install(el){
  function fail(){el.classList.remove('venom-rendered');el.style.width=oldStyle.width;el.style.height=oldStyle.height;el.style.minWidth=oldStyle.minWidth;holder.remove();active.delete(el);}
  try{
  instance=Cd(holder,el,{variant:'primary',reducedMotion:false,labelSize,halfHeight,sidePad,
- onLayout:(w,h)=>{if(!el.isConnected)return;el.style.width=Math.ceil(w)+'px';el.style.height=Math.ceil(h)+'px';},
+ onLayout:(w,h)=>{if(!el.isConnected||touch.matches)return;el.style.width=Math.ceil(w)+'px';el.style.height=Math.ceil(h)+'px';},
  onReady:()=>{if(active.has(el))el.classList.add("venom-rendered");},
   onFail:fail});
  if(!instance){fail();return;}
@@ -3514,11 +3539,12 @@ function install(el){
  }catch(error){if(instance)instance.destroy();fail();console.warn('3D action fallback',error);}
 }
 const buttons=[...document.querySelectorAll(elSelector)];
-const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){install(entry.target);observer.unobserve(entry.target);}}, {rootMargin:'80px'});
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){install(entry.target);if(!touch.matches)observer.unobserve(entry.target);}else if(touch.matches&&active.has(entry.target)){const {instance,fail}=active.get(entry.target);instance.destroy();fail();}}}, {rootMargin:'80px'});
 buttons.forEach(el=>observer.observe(el));
 function dispose(){observer.disconnect();for(const {instance,fail} of [...active.values()]){instance.destroy();fail();}stopSparks?.();sparksCanvas.remove();style.remove();}
 motion.addEventListener?.('change',()=>{if(motion.matches)dispose();});
-fine.addEventListener?.('change',()=>{if(!fine.matches)dispose();});
+fine.addEventListener?.('change',()=>{if(!supportsVenomInput())dispose();});
+touch.addEventListener?.('change',()=>{if(!supportsVenomInput())dispose();});
 window.addEventListener('pagehide',dispose,{once:true});
 })();
 </script></body>
