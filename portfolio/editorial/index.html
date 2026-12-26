@@ -586,6 +586,13 @@ html{overflow-x:clip}
  #landing-pages.mobile-drum .wheel-mobile-hint{bottom:6px!important;white-space:nowrap;font-size:10px!important}
  #landing-pages.mobile-drum .wheel-mobile-section{min-height:0!important}
 }
+@media(max-width:767px){
+ #contact-modal{top:var(--contact-vv-top,0px)!important;bottom:auto!important;height:var(--contact-vv-height,100dvh)!important;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))!important;overflow-y:auto}
+ #contact-modal-card{max-height:calc(var(--contact-vv-height,100dvh) - 24px)!important;overflow:auto;overscroll-behavior-y:contain}
+ #contact-modal input,#contact-modal select,#contact-modal textarea{font-size:16px!important}
+}
+@media(max-width:767px){.netflix-loader.loader-hidden{transition-duration:.22s!important}}
+@media(max-width:767px){.echo-text{font-size:clamp(1.5rem,8.5vw,3rem)!important}}
 </style></head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]"><a href="#home" class="skip-link">Skip to content</a>
 
@@ -624,6 +631,8 @@ html{overflow-x:clip}
 
       document.body.style.overflow = 'hidden';
 
+      const compactIntro=matchMedia('(max-width:767px)').matches;
+      const reduceIntro=matchMedia('(prefers-reduced-motion:reduce)').matches;
       let dismissed = false;
       function dismissLoader() {
         if (dismissed) return;
@@ -636,8 +645,10 @@ html{overflow-x:clip}
         }
         setTimeout(() => {
           if (loader.parentNode) loader.parentNode.removeChild(loader);
-        }, 550);
+        }, compactIntro ? 220 : 550);
       }
+      if(compactIntro)setTimeout(dismissLoader,1700);
+      if(reduceIntro)setTimeout(dismissLoader,100);
 
       // Step 1: Reveal "ECHO" text first (without dot)
       requestAnimationFrame(() => {
@@ -652,8 +663,8 @@ html{overflow-x:clip}
         staticDot.style.transform = 'scale(1)';
 
         // Step 3: At 1100ms, start the wavy round motion around ECHO
-        setTimeout(startWavyOrbit, 500);
-      }, 600);
+        setTimeout(startWavyOrbit, compactIntro ? 180 : 500);
+      }, compactIntro ? 160 : 600);
 
       function startWavyOrbit() {
         if (dismissed) return;
@@ -675,8 +686,9 @@ html{overflow-x:clip}
         const theta0 = Math.atan2(startY - centerY, startX - centerX);
 
         // Clearance radius to ensure the path stays completely outside 'E' and all letters:
-        const R_orbit = Math.max(halfWidth + 48, R_dot + 16);
-        const waveAmp = Math.max(12, Math.min(18, R_orbit * 0.08));
+        const safeRadius=Math.max(24,Math.min(centerX+sRect.left,innerWidth-(centerX+sRect.left),centerY+sRect.top,innerHeight-(centerY+sRect.top))-18);
+        const R_orbit=compactIntro?Math.max(R_dot,Math.min(Math.max(halfWidth+28,R_dot+12),safeRadius-12)):Math.max(halfWidth+48,R_dot+16);
+        const waveAmp=compactIntro?Math.max(2,Math.min(10,R_orbit*.065,safeRadius-R_orbit-2)):Math.max(12,Math.min(18,R_orbit*.08));
 
         // 10 dynamic wave cycles around the circle
         const N_WAVES = 10;
@@ -727,7 +739,7 @@ html{overflow-x:clip}
         flyingDot.setAttribute('cy', startY);
         flyingDot.style.opacity = '1';
 
-        const duration = 1650; // smooth 1.65s travel duration
+        const duration = compactIntro ? 650 : 1650; // preserve original orbit, shorten phone intro
         let startTime = null;
 
         function easeInOutCubic(t) {
@@ -761,7 +773,7 @@ html{overflow-x:clip}
             pathEl.style.opacity = '0';
 
             // Seamlessly dissolve loading screen to reveal portfolio
-            setTimeout(dismissLoader, 450);
+            setTimeout(dismissLoader, compactIntro ? 120 : 450);
           }
         }
 
@@ -1700,6 +1712,7 @@ if(typeof toggleService==='function'){toggleService(0,false);toggleService(1,fal
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const fine=matchMedia('(hover: hover) and (pointer: fine)');
 const touch=matchMedia('(pointer: coarse)');
+const mobileConstrained=touch.matches&&((navigator.deviceMemory!=null&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency!=null&&navigator.hardwareConcurrency<=4));
 const supportsVenomInput=()=>fine.matches||touch.matches;
 if(motion.matches||!supportsVenomInput())return;
 var sd = 14;
@@ -2485,7 +2498,7 @@ void main() {
       n.onLayout?.(g.hw * 2, g.hh * 2));
   }
   function pe() {
-    let e = Math.min(window.devicePixelRatio || 1, touch.matches ? 1 : 1.5) * N,
+    let e = Math.min(window.devicePixelRatio || 1, touch.matches ? (mobileConstrained?.75:1) : 1.5) * N,
       t = Math.max(1, Math.round(j * e)),
       n = Math.max(1, Math.round(M * e));
     ((A = t / j),
@@ -3268,7 +3281,7 @@ void main() {
       || g.pressTarget || Math.abs(g.press) > 0.01 || Math.abs(g.lift) > 0.01
       || g.intro < 0.995 || Math.abs(w - T) > 0.01
       || p.some(strand => strand.kind !== 'probe') || m.length > 0;
-    if (engaged || e - lastDraw >= (touch.matches ? 100 : 32)) {
+    if ((engaged&&(!mobileConstrained||e-lastDraw>=32)) || e-lastDraw >= (touch.matches ? 100 : 32)) {
       Ne();
       lastDraw = e;
       if (!firstCompleteFrame && g.intro >= 0.985 && w >= 0.95) {
@@ -3538,7 +3551,7 @@ function startSparks(t){
             n.clearRect(0, 0, window.innerWidth, window.innerHeight));
       };
     let sparkTouch=null;
-    const touchSparkStart=e=>{if(e.pointerType!=='touch'||!touch.matches)return;const near=[...document.querySelectorAll('.venom-rendered')].some(el=>{const r=el.getBoundingClientRect();return r.bottom>=0&&r.top<=innerHeight&&e.clientX>=r.left-70&&e.clientX<=r.right+70&&e.clientY>=r.top-70&&e.clientY<=r.bottom+70});if(!near)return;sparkTouch=e.pointerId;c=u=e.clientX;l=d=e.clientY;for(let j=0;j<7;j++)y(c,l,(Math.random()-.5)*16,(Math.random()-.5)*16,.9);b(c,l,.9,false);p=.45;if(!h){h=true;g=performance.now();m=requestAnimationFrame(S)}};
+    const touchSparkStart=e=>{if(e.pointerType!=='touch'||!touch.matches)return;const near=[...document.querySelectorAll(elSelector)].some(el=>{if(el.closest('[id$="-modal"].pointer-events-none'))return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>=0&&r.top<=innerHeight&&e.clientX>=r.left-70&&e.clientX<=r.right+70&&e.clientY>=r.top-70&&e.clientY<=r.bottom+70});if(!near)return;sparkTouch=e.pointerId;c=u=e.clientX;l=d=e.clientY;for(let j=0;j<7;j++)y(c,l,(Math.random()-.5)*16,(Math.random()-.5)*16,.9);b(c,l,.9,false);p=.45;if(!h){h=true;g=performance.now();m=requestAnimationFrame(S)}};
     const touchSparkEnd=e=>{if(e.pointerId===sparkTouch){sparkTouch=null;u=d=-9999;}};
     window.addEventListener('pointerdown',touchSparkStart,{passive:true});window.addEventListener('pointerup',touchSparkEnd,{passive:true});window.addEventListener('pointercancel',touchSparkEnd,{passive:true});
     window.addEventListener(`pointermove`, x, {
@@ -3592,6 +3605,23 @@ function dispose(){observer.disconnect();for(const {instance,fail} of [...active
 motion.addEventListener?.('change',()=>{if(motion.matches)dispose();});
 fine.addEventListener?.('change',()=>{if(!supportsVenomInput())dispose();});
 touch.addEventListener?.('change',()=>{if(!supportsVenomInput())dispose();});
+
+// Touch-only lightweight liquid tendrils when WebGL is unavailable or not ready.
+// The actual 3D renderer remains the first choice; mouse/desktop behavior is unchanged.
+if(touch.matches&&!motion.matches){
+ const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'svg');
+ overlay.id='mobile-venom-touch-fallback';overlay.setAttribute('aria-hidden','true');Object.assign(overlay.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'899',overflow:'hidden',display:'none'});
+ document.body.append(overlay);
+ const strands=Array.from({length:5},(_,i)=>{const p=document.createElementNS(ns,'path');p.setAttribute('fill','none');p.setAttribute('stroke',i===4?'#777':'#171717');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-width',String([6,3.5,2.4,1.5,.9][i]));overlay.append(p);return p});
+ let selected=null,id=null,last={x:0,y:0},raf=0;
+ const closest=(x,y)=>{let best=null,distance=115;for(const e of document.querySelectorAll(elSelector)){if(e.classList.contains('venom-rendered')||e.closest('[id$="-modal"].pointer-events-none'))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(r.width<20||r.height<20||r.bottom<0||r.top>innerHeight||s.visibility==='hidden'||s.display==='none'||Number(s.opacity)===0)continue;const about=e.closest('#sem-media-content');if(about&&Number(getComputedStyle(about).opacity)<.15)continue;let d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<distance){distance=d;best=e}}return best};
+ const draw=(x,y,amount=1)=>{if(!selected||selected.classList.contains('venom-rendered')){overlay.style.display='none';return}const r=selected.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy));let nx=dx/len,ny=dy/len;if(len<2){nx=1;ny=0}const edge=Math.min(r.width/2/Math.max(Math.abs(nx),.01),r.height/2/Math.max(Math.abs(ny),.01));const sx=cx+nx*edge*.91,sy=cy+ny*edge*.91;const reach=Math.min(110,Math.max(8,Math.hypot(x-sx,y-sy)))*amount;const ex=sx+nx*reach,ey=sy+ny*reach;overlay.style.display='block';for(let i=0;i<strands.length;i++){const twist=[-9,6,-4,10,0][i]*amount,offset=(i-2)*2.2;const ax=sx-ny*offset,ay=sy+nx*offset;const tx=ex-ny*twist*.55,ty=ey+nx*twist*.55;strands[i].setAttribute('d','M '+ax+','+ay+' C '+(sx+nx*reach*.30-ny*twist)+','+(sy+ny*reach*.30+nx*twist)+' '+(ex-nx*reach*.24+ny*twist)+','+(ey-ny*reach*.24-nx*twist)+' '+tx+','+ty);strands[i].style.opacity=String(amount*(i===4?.6:1))}};
+ const start=e=>{if(e.pointerType!=='touch')return;cancelAnimationFrame(raf);selected=closest(e.clientX,e.clientY);if(!selected)return;id=e.pointerId;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
+ const move=e=>{if(e.pointerId!==id||!selected)return;last={x:e.clientX,y:e.clientY};draw(last.x,last.y)};
+ const end=e=>{if(e.pointerId!==id)return;id=null;const t=performance.now();const shrink=now=>{const a=Math.max(0,1-(now-t)/220);draw(last.x,last.y,a*a);if(a>0)raf=requestAnimationFrame(shrink);else{overlay.style.display='none';selected=null;raf=0}};raf=requestAnimationFrame(shrink)};
+ addEventListener('pointerdown',start,{passive:true});addEventListener('pointermove',move,{passive:true});addEventListener('pointerup',end,{passive:true});addEventListener('pointercancel',end,{passive:true});addEventListener('pagehide',()=>{cancelAnimationFrame(raf);overlay.remove();removeEventListener('pointerdown',start);removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end)},{once:true});
+}
+
 window.addEventListener('pagehide',dispose,{once:true});
 })();
 </script><script id="mobile-cinematic-interactions">
@@ -3600,6 +3630,8 @@ window.addEventListener('pagehide',dispose,{once:true});
  if(about){about.classList.add('mobile-cinematic');const render=()=>{pending=false;const r=about.getBoundingClientRect(),h=innerHeight;if(r.bottom<0||r.top>h)return;const p=clamp((h*.83-r.top)/(h*.70));const q=p*p*(3-2*p);about.style.setProperty('--about-sx',(0.79+q*.21).toFixed(3));about.style.setProperty('--about-sy',(0.76+q*.24).toFixed(3));about.style.setProperty('--about-split',(q*10).toFixed(1)+'px');about.style.setProperty('--about-content',(0.18+q*.82).toFixed(3));};const tick=()=>{if(!pending){pending=true;requestAnimationFrame(render)}};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});tick();}
  const exp=document.querySelector('#experience'),stage=document.querySelector('#exp-horizontal-stage');if(exp&&stage){const scroll=stage.parentElement,panels=[...stage.querySelectorAll(':scope>.exp-panel')],hud=document.querySelector('#exp-hud-phase'),bar=document.querySelector('#exp-hud-progress'),footer=exp.querySelector('footer>div');if(panels.length===3&&footer){scroll.classList.add('mobile-journey-scroll');scroll.setAttribute('aria-label','Scroll up or down through foundations, education and leadership');const first=document.createElement('button');first.type='button';first.className='exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/15 text-neutral-400';first.textContent='FOUNDATIONS';footer.prepend(first);const buttons=[first,...footer.querySelectorAll('button:not(:first-child)')];exp.classList.add('mobile-cinematic');let raf=0;const update=()=>{raf=0;const r=exp.getBoundingClientRect(),height=innerHeight;if(r.bottom<0||r.top>height)return;const progress=clamp((height*.35-r.top)/Math.max(1,r.height-height*.4));let index=0,best=Infinity;panels.forEach((panel,i)=>{const pr=panel.getBoundingClientRect();const distance=Math.abs(pr.top+pr.height/2-height*.48);if(distance<best){best=distance;index=i}const entry=clamp((height*.94-pr.top)/(height*.45));const q=entry*entry*(3-2*entry);panel.style.setProperty('--journey-enter',((i%2?1:-1)*(1-q)*20).toFixed(1)+'px');panel.style.setProperty('--journey-opacity',(.70+.30*q).toFixed(3));});hud.textContent=['ORIGIN & FOUNDATIONS','EDUCATION','LEADERSHIP'][index];bar.style.width=(progress*100).toFixed(1)+'%';buttons.forEach((b,i)=>{b.classList.toggle('text-white',i===index);b.classList.toggle('bg-white/20',i===index);b.setAttribute('aria-current',i===index?'true':'false')});const top=exp.querySelector('#exp-ticker-top'),bottom=exp.querySelector('#exp-ticker-bottom');if(top)top.style.transform='translate3d('+(-progress*innerWidth*.45).toFixed(1)+'px,0,0)';if(bottom)bottom.style.transform='translate3d('+(progress*innerWidth*.32).toFixed(1)+'px,0,0)';};const tick=()=>{if(!raf)raf=requestAnimationFrame(update)};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});buttons.forEach((b,i)=>b.addEventListener('click',()=>panels[i].scrollIntoView({behavior:'smooth',block:'start'})));tick();}}
 })();
+</script><script id="mobile-contact-keyboard">
+(()=>{const modal=document.querySelector('#contact-modal'),card=document.querySelector('#contact-modal-card'),mobile=matchMedia('(max-width:767px)'),vv=window.visualViewport;if(!modal||!card||!vv)return;let pending=false;const update=()=>{pending=false;if(!mobile.matches){modal.style.removeProperty('--contact-vv-height');modal.style.removeProperty('--contact-vv-top');return;}modal.style.setProperty('--contact-vv-height',Math.round(vv.height)+'px');modal.style.setProperty('--contact-vv-top',Math.round(vv.offsetTop)+'px');const el=document.activeElement;if(card.contains(el)&&el.matches('input,textarea,select')){const a=el.getBoundingClientRect(),b=card.getBoundingClientRect();if(a.bottom>b.bottom-16)card.scrollTop+=a.bottom-b.bottom+16;else if(a.top<b.top+16)card.scrollTop-=b.top+16-a.top;}};const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};vv.addEventListener('resize',schedule,{passive:true});vv.addEventListener('scroll',schedule,{passive:true});modal.addEventListener('focusin',schedule);mobile.addEventListener?.('change',schedule);schedule();})();
 </script></body>
 </html>
 
