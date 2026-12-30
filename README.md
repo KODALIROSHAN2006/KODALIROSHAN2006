@@ -26,7 +26,7 @@ A Windows 11 desktop companion for quick system controls, media, timers, Bluetoo
 
 **Skills and areas of learning:** Python, PyTorch, machine learning, deep learning, NLP/LLMs; HTML/CSS, JavaScript, TypeScript, React, Three.js; FastAPI, Node.js, REST APIs; SQL, PostgreSQL; Git, GitHub, Docker, Vite and Figma.
 
-**Leadership:** IEEE Webmaster (Present); Coding Club core team; former ISTE coordinator.
+**Leadership:** IEEE Webmaster (December 2026 to present); Coding Club core team; former ISTE coordinator.
 
 [Public GitHub activity](https://github.com/KODALIROSHAN2006?tab=overview#js-contribution-activity-description) · [Portfolio](https://kodaliroshan2006.github.io/KODALIROSHAN2006/) · [LinkedIn](https://www.linkedin.com/in/kodali-roshan-b3066640a/)
 
@@ -132,7 +132,7 @@ The baseline separates the PySide6 overlay, shared state, service workers and Wi
 
 <a id="leadership"></a>
 
-<p align="center"><img src="assets/obsidian-gold/05-leadership.svg?v=7" width="100%" alt="Leadership and experience: IEEE Webmaster, present; Coding Club core team, September 2026 to present; ISTE former coordinator, January to August 2026."></p>
+<p align="center"><img src="assets/obsidian-gold/05-leadership.svg?v=8" width="100%" alt="Leadership and experience: IEEE Webmaster, December 2026 to present; Coding Club core team, September 2026 to present; ISTE former coordinator, January to August 2026."></p>
 
 <a id="github-activity"></a>
 
